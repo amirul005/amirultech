@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again | AmirulTech — Amirul Islam</title>
-  <meta name="description" content="Short answer: an n8n workflow watches Gmail, finds PDF invoices and receipts, renames them clearly and files them in Google Drive automatically — with a Google Sheet index, so you never dig through your inbox for a document again. How it works, and how to tell if you need it." />
+  <meta name="description" content="An n8n workflow watches Gmail, renames PDF invoices and receipts, and files them in Google Drive with a searchable Sheet index &mdash; so no document is ever lost." />
   <meta name="author" content="Amirul Islam" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="AmirulTech — Amirul Islam" />
   <meta property="og:title" content="Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again | AmirulTech" />
-  <meta property="og:description" content="Short answer: an n8n workflow watches Gmail, finds PDF invoices and receipts, renames them clearly and files them in Google Drive automatically — with a Google Sheet index, so you never dig through your inbox for a document again. How it works, and how to tell if you need it." />
+  <meta property="og:description" content="An n8n workflow watches Gmail, renames PDF invoices and receipts, and files them in Google Drive with a searchable Sheet index &mdash; so no document is ever lost." />
   <meta property="og:url" content="https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html" />
   <meta property="og:image" content="https://amirultech.vercel.app/assets/blog-gmail-pdf.webp" />
   <meta property="article:published_time" content="2026-11-08" />
@@ -19,7 +19,7 @@
   <meta property="article:section" content="AI Automation" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again | AmirulTech" />
-  <meta name="twitter:description" content="Short answer: an n8n workflow watches Gmail, finds PDF invoices and receipts, renames them clearly and files them in Google Drive automatically — with a Google Sheet index, so you never dig through your inbox for a document again. How it works, and how to tell if you need it." />
+  <meta name="twitter:description" content="An n8n workflow watches Gmail, renames PDF invoices and receipts, and files them in Google Drive with a searchable Sheet index &mdash; so no document is ever lost." />
   <meta name="twitter:image" content="https://amirultech.vercel.app/assets/blog-gmail-pdf.webp" />
   <link rel="icon" href="../assets/favicon.png" type="image/png" />
   <script>!function(){try{var e=localStorage.getItem("theme");("dark"===e||!e&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.documentElement.classList.add("dark")}catch(e){}}();</script>
@@ -75,8 +75,9 @@ article.body li{margin:0 0 8px;font-size:1.02rem}
 footer{border-top:1px solid var(--border);padding:22px 0 34px;font-size:.88rem;color:var(--muted)}
 footer a{text-decoration:none;font-weight:600}
 </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again", "description": "Short answer: an n8n workflow watches Gmail, finds PDF invoices and receipts, renames them clearly and files them in Google Drive automatically \u2014 with a Google Sheet index, so you never dig through your inbox for a document again. How it works, and how to tell if you need it.", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "articleSection": "AI Automation", "inLanguage": "en", "url": "https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html"}, "author": {"@type": "Person", "@id": "https://amirultech.vercel.app/#person", "name": "Amirul Islam", "url": "https://amirultech.vercel.app/"}, "publisher": {"@type": "Organization", "@id": "https://amirultech.vercel.app/#organization", "name": "AmirulTech", "url": "https://amirultech.vercel.app/"}, "image": "https://amirultech.vercel.app/assets/blog-gmail-pdf.webp"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://amirultech.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://amirultech.vercel.app/#blog"}, {"@type": "ListItem", "position": 3, "name": "Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again", "item": "https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again", "description": "An n8n workflow watches Gmail, renames PDF invoices and receipts, and files them in Google Drive with a searchable Sheet index — so no document is ever lost.", "datePublished": "2026-11-08", "dateModified": "2026-12-07", "articleSection": "AI Automation", "inLanguage": "en", "url": "https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html"}, "author": {"@type": "Person", "@id": "https://amirultech.vercel.app/#person", "name": "Amirul Islam", "url": "https://amirultech.vercel.app/"}, "publisher": {"@type": "Organization", "@id": "https://amirultech.vercel.app/#organization", "name": "AmirulTech", "url": "https://amirultech.vercel.app/"}, "image": "https://amirultech.vercel.app/assets/blog-gmail-pdf.webp"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Gmail PDF filtering automation?", "acceptedAnswer": {"@type": "Answer", "text": "It is an n8n workflow that watches your Gmail for emails with PDF attachments, downloads them, renames them clearly, files them in Google Drive, and logs them in a Google Sheet index — so you never dig through your inbox for a document again."}}, {"@type": "Question", "name": "Which documents can it handle?", "acceptedAnswer": {"@type": "Answer", "text": "Invoices, receipts, reports, contracts and any other document that arrives as a PDF attachment. You choose which senders and document types the workflow watches for."}}, {"@type": "Question", "name": "What if a PDF arrives as a link instead of an attachment?", "acceptedAnswer": {"@type": "Answer", "text": "The workflow handles attachments. A document that arrives only as a download link needs a different step to fetch it, which can be added — but it is not part of the basic attachment workflow."}}, {"@type": "Question", "name": "What happens if the same invoice arrives twice?", "acceptedAnswer": {"@type": "Answer", "text": "The workflow checks the Sheet index before filing. If the same sender, date and file already have a row, it flags the duplicate instead of filing it again."}}, {"@type": "Question", "name": "Is my financial data safe?", "acceptedAnswer": {"@type": "Answer", "text": "The files stay in your own Google account — Gmail, Drive and Sheets — in folders with access limited to the people who need them. The workflow moves files between your own services and does not send them anywhere else."}}, {"@type": "Question", "name": "Do I need to change how I use Gmail?", "acceptedAnswer": {"@type": "Answer", "text": "No. The workflow watches in the background and files documents as they arrive. Your inbox works exactly as before."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://amirultech.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://amirultech.vercel.app/#blog"}, {"@type": "ListItem", "position": 3, "name": "Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again", "item": "https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html"}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -86,69 +87,165 @@ footer a{text-decoration:none;font-weight:600}
     </div>
   </header>
   <main class="wrap">
-    <figure class="post-img"><img src="../assets/blog-gmail-pdf.webp" alt="Illustration of PDF documents flying from an overflowing email inbox along a glowing path into neat Drive folders and a spreadsheet index with a checkmark" width="800" height="450" loading="lazy" decoding="async" /><figcaption>PDF invoices leave the messy inbox on their own — renamed, filed in Drive and indexed in a Sheet.</figcaption></figure>
+    <figure class="post-img"><img src="../assets/blog-gmail-pdf.webp" alt="Gmail PDF filtering workflow automatically filing invoice PDFs into Google Drive folders" width="800" height="450" loading="lazy" decoding="async" /><figcaption>PDF invoices leave the messy inbox on their own — renamed, filed in Drive and indexed in a Sheet.</figcaption></figure>
     <div class="meta">
       <span class="chip">AI Automation</span>
-      <span><time datetime="2026-11-08">Nov 8, 2026</time> &middot; 4 min read &middot; By Amirul Islam</span>
+      <span><time datetime="2026-12-07">Dec 7, 2026</time> &middot; 14 min read &middot; By Amirul Islam</span>
     </div>
     <h1>Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again</h1>
-    <p class="lede">Short answer: an n8n workflow watches Gmail, finds PDF invoices and receipts, renames them clearly and files them in Google Drive automatically — with a Google Sheet index, so you never dig through your inbox for a document again. How it works, and how to tell if you need it.</p>
-    <article class="body">
-          <div class="benefit">
-            <h2>The short answer</h2>
-            <p>Invoices, receipts and reports arrive in Gmail all month — and at tax time, someone has to hunt through hundreds of emails to find them. This workflow removes that job completely: every PDF is found, renamed and filed as it arrives.</p>
-            <p>It is a small automation, but it is the kind that saves a little time every single day and a lot of stress at the end of the month. The rest of this article shows exactly what it does, the ways to set it up, and the checks that show whether it is working.</p>
-          </div>
-          <h2>Why the inbox is the wrong filing cabinet</h2>
-          <p>Email is built for messages, not for records. A PDF invoice sitting inside an email thread is effectively hidden: to find it, someone has to remember roughly when it arrived, who sent it, and what the subject line said — then open emails one by one until it turns up.</p>
-          <p>Multiply that by a month of invoices, receipts and reports, and the end of the month becomes an excavation. The documents were never lost. They were just filed in the one place nobody can search properly.</p>
-          <h2>What it actually does for you</h2>
+    <p class="lede">An n8n workflow watches Gmail, renames PDF invoices and receipts, and files them in Google Drive with a searchable Sheet index &mdash; so no document is ever lost.</p>
+        <article class="body">
+          <nav class="toc" aria-label="Table of contents">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#introduction">Introduction</a></li>
+              <li><a href="#the-problem">The Problem: Your Inbox Is the Wrong Filing Cabinet</a></li>
+              <li><a href="#what-is-it">What Is Gmail PDF Filtering Automation?</a></li>
+              <li><a href="#how-it-works">How Does It Work?</a></li>
+              <li><a href="#features-benefits">Key Features &amp; Benefits</a></li>
+              <li><a href="#tools-technologies">Tools &amp; Technologies</a></li>
+              <li><a href="#real-world-example">Real-World Example: Month End Without the Hunt</a></li>
+              <li><a href="#step-by-step-workflow">Step-by-Step Workflow (n8n)</a></li>
+              <li><a href="#challenges-solutions">Challenges &amp; Solutions</a></li>
+              <li><a href="#cost-requirements">Cost &amp; Requirements</a></li>
+              <li><a href="#best-practices">Best Practices</a></li>
+              <li><a href="#conclusion">Conclusion</a></li>
+              <li><a href="#call-to-action">Call to Action</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#about-the-author">About the Author</a></li>
+              <li><a href="#sources-references">Sources &amp; References</a></li>
+            </ol>
+          </nav>
+          <h2 id="introduction">1. Introduction</h2>
+          <p>Invoices, receipts and reports arrive in Gmail all month &mdash; and at the end of the month, someone has to hunt through hundreds of emails to find them. The document you need is in there somewhere. You remember roughly when it arrived, and roughly who sent it. Then you open emails one by one until it turns up.</p>
+          <p>That is the job Gmail PDF filtering automation removes. An n8n workflow watches your inbox, finds PDF invoices and receipts the moment they arrive, renames them clearly, files them in the right Google Drive folder, and logs them in a Google Sheet index. You never open an email to find a document again.</p>
+          <p>It is a small automation, but it saves a little time every day and a lot of stress at month end. This article explains what it is, how it works, the tools it uses, and the exact workflow behind it.</p>
+          <h2 id="the-problem">2. The Problem: Your Inbox Is the Wrong Filing Cabinet</h2>
+          <p>Business owners face the same problem with email documents, every month:</p>
+          <p><strong>Email is built for messages, not for records.</strong> A PDF invoice sitting inside an email thread is effectively hidden. To find it, someone has to remember roughly when it arrived, who sent it, and what the subject line said &mdash; then open emails one by one until it turns up.</p>
+          <p><strong>The hunt repeats every month.</strong> Invoices, receipts and reports arrive all month long. At month end, the same search happens again: which supplier sent the March invoice, where is the hosting receipt, which email had the report? The documents were never lost. They were just filed in the one place nobody can search properly.</p>
+          <p><strong>Filenames tell you nothing.</strong> A PDF usually arrives named whatever the sender&rsquo;s system called it &mdash; a string of numbers, a generic name like &ldquo;invoice.pdf&rdquo;, or a code that means nothing to you. Months later, that filename is no help at all.</p>
+          <p><strong>Manual filing does not scale.</strong> Labelling invoice emails and saving the PDFs by hand works when there are a handful of documents. At real business volume, it is a daily chore that gets skipped &mdash; and the backlog becomes the month-end excavation.</p>
+          <h2 id="what-is-it">3. What Is Gmail PDF Filtering Automation?</h2>
+          <p>Gmail PDF filtering automation is a system that watches your Gmail inbox for emails with PDF attachments &mdash; invoices, receipts, reports and similar documents &mdash; and files them for you, automatically, as they arrive.</p>
+          <p>In plain terms: when a PDF invoice lands in your inbox, the system downloads it, renames it with a consistent pattern, saves it to the right folder in Google Drive, and adds a row to a Google Sheet with the date, the sender, the file name and a link to the file. From then on, every document is one search away &mdash; in Drive, or in the Sheet &mdash; without opening a single email.</p>
+          <p>It is not a new inbox, and it does not change how you use Gmail. It is a filing assistant that works in the background: the email stays where it is, and the document gets a proper home.</p>
+          <h2 id="how-it-works">4. How Does It Work?</h2>
+          <p>A Gmail PDF filtering system follows the same steps for every document:</p>
+          <p><strong>Step 1 &mdash; Watch.</strong> The workflow keeps an eye on Gmail for new emails with PDF attachments. It can watch the whole inbox, or only the senders and subjects you choose &mdash; for example, your suppliers and your subscription services.</p>
+          <p><strong>Step 2 &mdash; Download.</strong> The moment a matching email arrives, the workflow downloads the PDF attachment. No one has to notice the email first.</p>
+          <p><strong>Step 3 &mdash; Rename.</strong> The file is renamed with a clear, consistent pattern &mdash; date, sender and subject &mdash; replacing whatever filename it arrived with. A name you can understand at a glance, months later.</p>
+          <p><strong>Step 4 &mdash; File.</strong> The renamed PDF is saved to the right folder in Google Drive automatically &mdash; invoices to the invoices folder, receipts to the receipts folder &mdash; not left in the thread, and not dumped in one pile.</p>
+          <p><strong>Step 5 &mdash; Index.</strong> A row is added to a Google Sheet with the date, the sender, the file name and a link to the file in Drive. The Sheet is the searchable register of every document the system has filed.</p>
+          <p><strong>Step 6 &mdash; Confirm.</strong> The owner can receive a short note that a document was filed, so nothing happens silently. If a step fails, the workflow reports it instead of failing quietly.</p>
+          <h2 id="features-benefits">5. Key Features &amp; Benefits</h2>
+          <p><strong>Every document filed as it arrives.</strong> No backlog, no month-end excavation. The filing happens the moment the email lands.</p>
+          <p><strong>Clear, consistent filenames.</strong> A date–sender–subject pattern replaces random filenames, so a file is findable months later by name alone.</p>
+          <p><strong>The right folder, every time.</strong> Invoices, receipts and reports go where they belong, without a human choosing each time.</p>
+          <p><strong>A searchable index.</strong> The Google Sheet row &mdash; date, sender, file name and Drive link &mdash; turns a folder of files into a register you can search in seconds.</p>
+          <p><strong>Nothing to remember.</strong> No one has to remember when a document arrived or what the subject line said. The index remembers for you.</p>
+          <p><strong>Less daily admin.</strong> A little time saved every day, and the stress gone when it matters &mdash; at month end, at tax time, or when a supplier asks for a copy.</p>
+          <h2 id="tools-technologies">6. Tools &amp; Technologies</h2>
+          <p>A Gmail PDF filtering system is built from tools that each do one job well, connected into one workflow:</p>
+          <table>
+            <thead><tr><th>Tool</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td><strong>n8n</strong></td><td>The workflow engine. It watches Gmail, moves the files, and talks to Drive and Sheets.</td></tr>
+              <tr><td><strong>Gmail</strong></td><td>Where the documents arrive &mdash; the inbox the workflow watches.</td></tr>
+              <tr><td><strong>Google Drive</strong></td><td>Where the renamed PDFs are stored, in folders you choose.</td></tr>
+              <tr><td><strong>Google Sheets</strong></td><td>The searchable index: one row per document, with date, sender, file name and Drive link.</td></tr>
+              <tr><td><strong>ChatGPT / OpenAI (optional)</strong></td><td>Reads a PDF and classifies it &mdash; invoice, receipt, report or contract &mdash; or pulls out key details such as the sender and the date, when the filename alone is not enough.</td></tr>
+            </tbody>
+          </table>
+          <p>n8n sits in the middle. It receives the email, decides what happens next, and talks to the other tools. That is why it is the core of the system: change one tool later, and the workflow still works.</p>
+          <h2 id="real-world-example">7. Real-World Example: Month End Without the Hunt</h2>
+          <p><em>The following is an illustrative example of how the workflow runs. It describes the process, not measured results from a specific project.</em></p>
+          <p>Consider a small online store owner. Supplier invoices, payment receipts, shipping reports and subscription renewals arrive in Gmail all month &mdash; from a dozen different senders, with a dozen different filename habits. Before automation, month end means an evening of searching: scrolling through the inbox, opening emails, downloading the same file twice, and still wondering whether one invoice is missing.</p>
+          <p>With Gmail PDF filtering automation, the picture changes. A supplier invoice arrives on a Tuesday morning. Within moments, the workflow downloads it, renames it with the date, the supplier&rsquo;s name and the subject, saves it to the Invoices folder in Drive, and adds a row to the Sheet. The owner never opens the email.</p>
+          <p>At month end, the owner opens the Sheet instead of the inbox. Every document that arrived is listed &mdash; date, sender, file name, Drive link. The invoices are in the Invoices folder, the receipts in the Receipts folder, each under a name that makes sense at a glance. The month-end job is now a review, not a hunt.</p>
+          <h2 id="step-by-step-workflow">8. Step-by-Step Workflow (n8n)</h2>
+          <p>Here is the full workflow, as it runs in n8n. Each step is one node, or a small group of nodes:</p>
+          <p><strong>1. Trigger &mdash; Gmail.</strong> The workflow watches Gmail for new emails. It can run on a schedule &mdash; checking for new mail at set intervals &mdash; or start when a new email arrives.</p>
+          <p><strong>2. Filter &mdash; Is it a document that matters?</strong> The workflow checks the email: does it have a PDF attachment, and does it match the rules you set &mdash; the right senders, the right subjects, the right document types? Everything else is left alone. This step is what keeps the Drive free of clutter.</p>
+          <p><strong>3. Download &mdash; Get the PDF.</strong> The workflow downloads the PDF attachment from the email.</p>
+          <p><strong>4. Classify (optional) &mdash; What kind of document is it?</strong> If the filename does not say enough, an AI step can read the PDF and classify it &mdash; invoice, receipt, report or contract &mdash; so the workflow knows which folder it belongs in.</p>
+          <p><strong>5. Rename &mdash; Date, sender, subject.</strong> The file is renamed with the consistent pattern you chose &mdash; the date, the sender&rsquo;s name and the subject of the email. The rename is what makes the file findable months later.</p>
+          <p><strong>6. Upload &mdash; Google Drive.</strong> The renamed PDF is saved to the right Drive folder &mdash; invoices to Invoices, receipts to Receipts, reports to Reports.</p>
+          <p><strong>7. Index &mdash; Google Sheets.</strong> A row is added to the Sheet: date, sender, file name, document type, and the Drive link. The index is complete only when every filed document has its row.</p>
+          <p><strong>8. Confirm &mdash; Notify the owner.</strong> A short note confirms the document was filed, or reports a problem if a step failed.</p>
+          <p><strong>9. Error handling &mdash; Fail loudly, not quietly.</strong> If a file cannot be downloaded, a folder is missing, or a row cannot be written, the workflow stops that document and alerts the owner.</p>
+          <p>Once built, this workflow runs on its own. The owner&rsquo;s only job is the occasional check of the Sheet.</p>
+          <h2 id="challenges-solutions">9. Challenges &amp; Solutions</h2>
+          <p><strong>Keeping the original filenames.</strong> A PDF called whatever the sender named it is unfindable by pattern. Solution: the consistent rename &mdash; date, sender, subject &mdash; is not decoration; it is the system. Never skip it.</p>
+          <p><strong>Filing without an index.</strong> Files in Drive with no Sheet register means opening folders and guessing. Solution: the index row is written for every filed document, and the weekly check confirms the index is complete.</p>
+          <p><strong>Watching every attachment.</strong> If the workflow files every attachment it sees, the Drive fills with clutter and the real invoices hide again. Solution: point it at the documents that matter &mdash; the senders, subjects and document types you listed &mdash; and leave the rest alone.</p>
+          <p><strong>The same document arriving twice.</strong> A supplier may resend an invoice, or an email may be forwarded. Solution: check the Sheet before filing &mdash; if the same sender, date and file already have a row, flag the duplicate instead of filing it again.</p>
+          <p><strong>Password-protected or unreadable PDFs.</strong> Some senders protect their PDFs, and a protected file cannot be read or classified. Solution: the workflow flags it for the owner instead of failing silently, and the owner handles that one by hand.</p>
+          <p><strong>Privacy of financial documents.</strong> Invoices and receipts are sensitive. Solution: the files stay in your own Google account, in folders with access limited to the people who need them. The workflow moves files between your own services; it does not send them anywhere else.</p>
+          <h2 id="cost-requirements">10. Cost &amp; Requirements</h2>
+          <p>No specific pricing is listed in this article, because the cost of a Gmail PDF filtering system depends on the setup. What affects it:</p>
           <ul>
-            <li><strong>Watches the inbox</strong> — n8n keeps an eye on Gmail for new emails with PDF attachments.</li>
-            <li><strong>Downloads the PDF</strong> the moment one arrives — no one has to notice the email first.</li>
-            <li><strong>Renames it properly</strong> — a clear, consistent pattern of date, sender and subject replaces whatever filename it arrived with.</li>
-            <li><strong>Files it in Google Drive</strong> — saved to the right folder automatically, not left in the thread.</li>
-            <li><strong>Builds a searchable index</strong> — a row is added to a Google Sheet with the date, sender, file name and Drive link, so every document can be found without opening a single email.</li>
+            <li><strong>Document volume.</strong> A handful of invoices a month is a lighter workflow than hundreds of documents from many senders.</li>
+            <li><strong>How much the workflow does.</strong> Simple filing &mdash; download, rename, store, index &mdash; is the simplest version. Adding AI classification, or handling many document types with different folder rules, is a bigger build.</li>
+            <li><strong>n8n hosting.</strong> n8n can be self-hosted, or run on its cloud service.</li>
+            <li><strong>Google storage.</strong> The PDFs live in your Google Drive, so the storage you need depends on how many documents you keep and for how long.</li>
           </ul>
-          <h2>Ways to get it set up</h2>
-          <p>There are three common ways businesses handle this job:</p>
-          <p><strong>1. Gmail labels and manual filing.</strong> You label invoice emails and file the PDFs yourself. It works at very low volume — and it is still you doing the hunting, just with better labels.</p>
-          <p><strong>2. One-off freelancer setup.</strong> A freelancer builds the n8n workflow as a single job and hands it over — quick to start, but you own the upkeep afterwards.</p>
-          <p><strong>3. Done-for-you build.</strong> A specialist builds the workflow around your inbox — your naming pattern, your Drive folders, your Sheet index — tests it with real invoices, and stays accountable for keeping it working.</p>
-          <h2>What makes one setup different from another</h2>
+          <p>What you need to start:</p>
           <ul>
-            <li><strong>The naming pattern.</strong> A consistent pattern — date, sender, subject — is what makes files findable months later. PDFs saved under their original, random filenames are barely better than PDFs left in the inbox.</li>
-            <li><strong>The folder it files into.</strong> The right Drive folder, every time, without a human choosing. A workflow that dumps everything in one place has moved the mess, not removed it.</li>
-            <li><strong>The index.</strong> The Google Sheet row — date, sender, file name and Drive link — turns a folder of files into a searchable register. Without it, you have tidy storage and no map.</li>
-            <li><strong>What it watches for.</strong> Set up for the PDFs you actually receive — invoices, receipts, reports — rather than every attachment in the inbox, so the system files documents, not clutter.</li>
+            <li>A Gmail account where the documents arrive.</li>
+            <li>A Google Drive account with the folder structure decided in advance.</li>
+            <li>A Google Sheet for the index, with columns for date, sender, file name and Drive link.</li>
+            <li>An n8n setup, self-hosted or cloud.</li>
+            <li>A list of the documents you hunt for most &mdash; invoices, receipts, reports &mdash; and the senders they come from.</li>
+            <li>An AI account, only if you want the classification step.</li>
           </ul>
-          <h2>How to tell if it is worth it</h2>
-          <p>Four checks before and after you set it up:</p>
-          <p><strong>1. Do the find-it test in your head.</strong> Pick a document from two months ago and imagine finding it now. If the honest answer involves scrolling through hundreds of emails, you already know the size of the problem.</p>
-          <p><strong>2. Check the index after a week.</strong> Open the Google Sheet. Every PDF that arrived should be there — date, sender, file name, working Drive link. If the index is complete, the system is doing the whole job, not half of it.</p>
-          <p><strong>3. Open a filed PDF.</strong> Is it in the right Drive folder, under a name you understand at a glance? The rename and the folder are where the time is saved — verify them, not just the fact that a file moved.</p>
-          <p><strong>4. Judge it at month end.</strong> The real test is the end of the month: documents ready, nothing to hunt for. A little time saved every day, and the stress gone when it matters.</p>
-          <h2>Common mistakes that waste the effort</h2>
-          <ul>
-            <li><strong>Keeping the original filenames.</strong> A PDF called whatever the sender named it is unfindable by pattern. The consistent rename — date, sender, subject — is not decoration; it is the system.</li>
-            <li><strong>Filing without an index.</strong> Files in Drive with no Sheet register means opening folders and guessing. The index row is what makes every document one search away.</li>
-            <li><strong>Watching every attachment.</strong> If the workflow files every attachment it sees, the Drive fills with clutter and the real invoices hide again. Point it at the documents that matter.</li>
-            <li><strong>Never checking the output.</strong> Run it on real invoices and open the results before you trust it. A workflow that files to the wrong folder fails quietly for months if nobody looks.</li>
-          </ul>
-          <h2>Checklist: before you start</h2>
-          <ul>
-            <li>List the documents you hunt for most — invoices, receipts, reports.</li>
-            <li>Decide the naming pattern: date, sender and subject, used every time.</li>
-            <li>Decide the Drive folder structure before the workflow is built.</li>
-            <li>Set up the Google Sheet index: date, sender, file name and Drive link.</li>
-            <li>Point the workflow at PDF attachments in Gmail — the documents that matter.</li>
-            <li>Test it with real invoices and open the filed results.</li>
-            <li>Check the index is complete after the first week.</li>
-            <li>Decide how you will judge it: month end, with nothing left to hunt for.</li>
-          </ul>
-          <h2>How AmirulTech can help</h2>
-          <p>This is one of the small, high-value workflows I build at AmirulTech: n8n watches your Gmail, downloads each PDF invoice or receipt, renames it with a consistent date–sender–subject pattern, files it in the right Google Drive folder, and logs it in a Google Sheet index.</p>
+          <p>The exact scope and setup are agreed before work starts, so there are no surprises.</p>
+          <h2 id="best-practices">11. Best Practices</h2>
+          <p><strong>List the documents you hunt for most first.</strong> Invoices, receipts, reports &mdash; write them down before the workflow is built, so it watches for the right things.</p>
+          <p><strong>Decide the naming pattern before you start.</strong> Date, sender and subject, used every time. A pattern decided later means renaming everything twice.</p>
+          <p><strong>Decide the Drive folder structure before the workflow is built.</strong> Invoices, receipts, reports &mdash; the folders exist first, and the workflow files into them.</p>
+          <p><strong>Point the workflow at the documents that matter.</strong> The senders and subjects you listed &mdash; not every attachment in the inbox.</p>
+          <p><strong>Test it with real invoices and open the filed results.</strong> Is the PDF in the right folder, under a name you understand at a glance? The rename and the folder are where the time is saved &mdash; verify them, not just the fact that a file moved.</p>
+          <p><strong>Check the index is complete after the first week.</strong> Open the Google Sheet. Every PDF that arrived should be there &mdash; date, sender, file name, working Drive link. If the index is complete, the system is doing the whole job, not half of it.</p>
+          <p><strong>Decide how you will judge it.</strong> The real test is the end of the month: documents ready, nothing to hunt for.</p>
+          <h2 id="conclusion">12. Conclusion</h2>
+          <p>Email is built for messages, not for records &mdash; and a PDF invoice sitting inside an email thread is effectively hidden. The hunt for it repeats every month, the filenames tell you nothing, and manual filing does not scale.</p>
+          <p>Gmail PDF filtering automation closes that gap. An n8n workflow watches the inbox, downloads each PDF as it arrives, renames it with a clear date–sender–subject pattern, files it in the right Google Drive folder, and logs it in a Google Sheet index. The email stays where it is; the document gets a proper home.</p>
+          <p>Start with the documents you hunt for most, decide the naming pattern and folders first, and test the workflow on real invoices before you trust it.</p>
+          <h2 id="call-to-action">13. Call to Action</h2>
+          <p>Want a Gmail PDF filtering workflow like the one in this article for your business? I build it with n8n, connected to your Gmail, Google Drive and Google Sheets &mdash; so every invoice, receipt and report is renamed, filed and indexed automatically.</p>
           <p>If your month end means digging through your inbox for documents, start with a free audit. Tell me which documents you hunt for most, and I will map out the filing workflow around your inbox and your Drive.</p>
+          <p>Contact me:</p>
+          <ul>
+            <li><strong>Website:</strong> https://amirultech.vercel.app</li>
+            <li><strong>WhatsApp:</strong> +880 1313-332061</li>
+            <li><strong>Facebook:</strong> Amirul Islam</li>
+            <li><strong>LinkedIn:</strong> Amirul Islam</li>
+          </ul>
+          <h2 id="faq">14. FAQ</h2>
+          <p><strong>What is Gmail PDF filtering automation?</strong><br />It is an n8n workflow that watches your Gmail for emails with PDF attachments, downloads them, renames them clearly, files them in Google Drive, and logs them in a Google Sheet index &mdash; so you never dig through your inbox for a document again.</p>
+          <p><strong>Which documents can it handle?</strong><br />Invoices, receipts, reports, contracts and any other document that arrives as a PDF attachment. You choose which senders and document types the workflow watches for.</p>
+          <p><strong>What if a PDF arrives as a link instead of an attachment?</strong><br />The workflow handles attachments. A document that arrives only as a download link needs a different step to fetch it, which can be added &mdash; but it is not part of the basic attachment workflow.</p>
+          <p><strong>What happens if the same invoice arrives twice?</strong><br />The workflow checks the Sheet index before filing. If the same sender, date and file already have a row, it flags the duplicate instead of filing it again.</p>
+          <p><strong>Is my financial data safe?</strong><br />The files stay in your own Google account &mdash; Gmail, Drive and Sheets &mdash; in folders with access limited to the people who need them. The workflow moves files between your own services and does not send them anywhere else.</p>
+          <p><strong>Do I need to change how I use Gmail?</strong><br />No. The workflow watches in the background and files documents as they arrive. Your inbox works exactly as before.</p>
+          <h2 id="about-the-author">15. About the Author</h2>
+          <p><strong>Amirul Islam</strong> is a Web Developer &amp; AI Automation Specialist. He builds WordPress websites and n8n automation systems &mdash; including AI chatbots, WhatsApp automation, and lead generation workflows &mdash; for businesses that want less manual work and more customers. View his work at <a href="https://amirultech.vercel.app">AmirulTech</a>.</p>
+          <h2 id="sources-references">16. Sources &amp; References</h2>
+          <ul>
+            <li><a href="https://docs.n8n.io" rel="noopener">n8n Documentation</a></li>
+            <li><a href="https://support.google.com/mail" rel="noopener">Gmail Help</a></li>
+            <li><a href="https://support.google.com/drive" rel="noopener">Google Drive Help</a></li>
+            <li><a href="https://support.google.com/sheets" rel="noopener">Google Sheets Help</a></li>
+            <li><a href="https://n8n.io" rel="noopener">n8n</a></li>
+          </ul>
+          <p>Internal links:</p>
+          <ul>
+            <li><a href="https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html" rel="noopener">n8n Basics: Triggers, Nodes and Your First Workflow</a></li>
+            <li><a href="https://amirultech.vercel.app/blog/blog-content-automation.html" rel="noopener">Blog Content Automation</a></li>
+            <li><a href="https://amirultech.vercel.app/blog/lead-generation-automation.html" rel="noopener">Lead Generation Automation</a></li>
+            <li><a href="https://amirultech.vercel.app/blog/whatsapp-ai-sales-agent.html" rel="noopener">WhatsApp AI Sales Agent</a></li>
+          </ul>
     </article>
     <div class="author">
       <img src="../assets/profile.jpg" alt="Portrait of Amirul Islam, Web Developer and AI Automation Specialist" width="56" height="56" loading="lazy" />

@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>n8n Basics: Triggers, Nodes and Your First Workflow | AmirulTech — Amirul Islam</title>
-  <meta name="description" content="Short answer: every n8n workflow is a trigger — the event that starts it — followed by nodes, small blocks that each do one job, with data flowing from one node to the next. Learn those two ideas and you can build a first workflow that does something useful. How to start, and the mistakes beginners make." />
+  <meta name="description" content="Learn n8n basics: what triggers and nodes are, how data flows between them, and how to build your first workflow step by step, with no coding needed at all." />
   <meta name="author" content="Amirul Islam" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="AmirulTech — Amirul Islam" />
   <meta property="og:title" content="n8n Basics: Triggers, Nodes and Your First Workflow | AmirulTech" />
-  <meta property="og:description" content="Short answer: every n8n workflow is a trigger — the event that starts it — followed by nodes, small blocks that each do one job, with data flowing from one node to the next. Learn those two ideas and you can build a first workflow that does something useful. How to start, and the mistakes beginners make." />
+  <meta property="og:description" content="Learn n8n basics: what triggers and nodes are, how data flows between them, and how to build your first workflow step by step, with no coding needed at all." />
   <meta property="og:url" content="https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html" />
   <meta property="og:image" content="https://amirultech.vercel.app/assets/blog-n8n-basics.webp" />
   <meta property="article:published_time" content="2026-11-02" />
@@ -19,7 +19,7 @@
   <meta property="article:section" content="n8n" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="n8n Basics: Triggers, Nodes and Your First Workflow | AmirulTech" />
-  <meta name="twitter:description" content="Short answer: every n8n workflow is a trigger — the event that starts it — followed by nodes, small blocks that each do one job, with data flowing from one node to the next. Learn those two ideas and you can build a first workflow that does something useful. How to start, and the mistakes beginners make." />
+  <meta name="twitter:description" content="Learn n8n basics: what triggers and nodes are, how data flows between them, and how to build your first workflow step by step, with no coding needed at all." />
   <meta name="twitter:image" content="https://amirultech.vercel.app/assets/blog-n8n-basics.webp" />
   <link rel="icon" href="../assets/favicon.png" type="image/png" />
   <script>!function(){try{var e=localStorage.getItem("theme");("dark"===e||!e&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.documentElement.classList.add("dark")}catch(e){}}();</script>
@@ -75,8 +75,9 @@ article.body li{margin:0 0 8px;font-size:1.02rem}
 footer{border-top:1px solid var(--border);padding:22px 0 34px;font-size:.88rem;color:var(--muted)}
 footer a{text-decoration:none;font-weight:600}
 </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "n8n Basics: Triggers, Nodes and Your First Workflow", "description": "Short answer: every n8n workflow is a trigger \u2014 the event that starts it \u2014 followed by nodes, small blocks that each do one job, with data flowing from one node to the next. Learn those two ideas and you can build a first workflow that does something useful. How to start, and the mistakes beginners make.", "datePublished": "2026-11-02", "dateModified": "2026-11-02", "articleSection": "n8n", "inLanguage": "en", "url": "https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html"}, "author": {"@type": "Person", "@id": "https://amirultech.vercel.app/#person", "name": "Amirul Islam", "url": "https://amirultech.vercel.app/"}, "publisher": {"@type": "Organization", "@id": "https://amirultech.vercel.app/#organization", "name": "AmirulTech", "url": "https://amirultech.vercel.app/"}, "image": "https://amirultech.vercel.app/assets/blog-n8n-basics.webp"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://amirultech.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://amirultech.vercel.app/#blog"}, {"@type": "ListItem", "position": 3, "name": "n8n Basics: Triggers, Nodes and Your First Workflow", "item": "https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "n8n Basics: Triggers, Nodes and Your First Workflow", "description": "Learn n8n basics: what triggers and nodes are, how data flows between them, and how to build your first workflow step by step, with no coding needed at all.", "datePublished": "2026-11-02", "dateModified": "2026-12-07", "articleSection": "n8n", "inLanguage": "en", "url": "https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html"}, "author": {"@type": "Person", "@id": "https://amirultech.vercel.app/#person", "name": "Amirul Islam", "url": "https://amirultech.vercel.app/"}, "publisher": {"@type": "Organization", "@id": "https://amirultech.vercel.app/#organization", "name": "AmirulTech", "url": "https://amirultech.vercel.app/"}, "image": "https://amirultech.vercel.app/assets/blog-n8n-basics.webp"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is n8n?", "acceptedAnswer": {"@type": "Answer", "text": "n8n is a workflow automation tool. It connects your apps so that when something happens in one app, something happens in another — automatically."}}, {"@type": "Question", "name": "Do I need to know how to code to use n8n?", "acceptedAnswer": {"@type": "Answer", "text": "No. You connect blocks on a visual canvas and describe the process — \"when this happens, do that\" — and n8n follows it."}}, {"@type": "Question", "name": "What is a trigger?", "acceptedAnswer": {"@type": "Answer", "text": "The trigger is the event that starts a workflow: a schedule, a webhook, or an app event such as a new email. No trigger, no run."}}, {"@type": "Question", "name": "What is a node?", "acceptedAnswer": {"@type": "Answer", "text": "A node is a small block that does one job: reading a spreadsheet row, sending a message, or asking an AI model a question."}}, {"@type": "Question", "name": "Can n8n connect to WhatsApp and WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. n8n connects to WhatsApp, WordPress, Google Sheets and Gmail, and to many other apps and APIs."}}, {"@type": "Question", "name": "How do I start my first workflow?", "acceptedAnswer": {"@type": "Answer", "text": "Open n8n, create an empty workflow, add a Manual Trigger and a Set node with a test message, run it, and check the output."}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://amirultech.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://amirultech.vercel.app/#blog"}, {"@type": "ListItem", "position": 3, "name": "n8n Basics: Triggers, Nodes and Your First Workflow", "item": "https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html"}]}</script>
 </head>
 <body>
   <header class="topbar">
@@ -86,69 +87,131 @@ footer a{text-decoration:none;font-weight:600}
     </div>
   </header>
   <main class="wrap">
-    <figure class="post-img"><img src="../assets/blog-n8n-basics.webp" alt="Illustration of an n8n workflow canvas with a glowing lightning trigger connected to simple nodes — email, data grid, chat and run — showing triggers and nodes for beginners" width="800" height="450" loading="lazy" decoding="async" /><figcaption>A trigger starts the workflow; each node does one job; data flows to the next.</figcaption></figure>
+    <figure class="post-img"><img src="../assets/blog-n8n-basics.webp" alt="n8n workflow canvas showing a trigger connected to nodes that pass data along" width="800" height="450" loading="lazy" decoding="async" /><figcaption>A trigger starts the workflow; each node does one job; data flows to the next.</figcaption></figure>
     <div class="meta">
       <span class="chip">n8n</span>
-      <span><time datetime="2026-11-02">Nov 2, 2026</time> &middot; 6 min read &middot; By Amirul Islam</span>
+      <span><time datetime="2026-12-07">Dec 7, 2026</time> &middot; 8 min read &middot; By Amirul Islam</span>
     </div>
     <h1>n8n Basics: Triggers, Nodes and Your First Workflow</h1>
-    <p class="lede">Short answer: every n8n workflow is a trigger — the event that starts it — followed by nodes, small blocks that each do one job, with data flowing from one node to the next. Learn those two ideas and you can build a first workflow that does something useful. How to start, and the mistakes beginners make.</p>
-    <article class="body">
-          <div class="benefit">
-            <h2>The short answer</h2>
-            <p>n8n is a workflow automation tool: it connects your apps and services so work happens automatically. Instead of writing a full program, you build a workflow — a chain of steps on a visual canvas. Every workflow starts with a trigger, and after the trigger come nodes.</p>
-            <p>That really is the whole foundation. A good first workflow is a Manual Trigger connected to a Set node holding a test message — run it, check the output, and the idea clicks. Then you swap the manual trigger for a real one, and you have your first real automation. The rest of this article walks through each piece.</p>
-          </div>
-          <h2>Why these two ideas are enough to start</h2>
-          <p>Beginners often stall because n8n looks like a tool for programmers. It is not — it is a tool for describing a process. If you can say &ldquo;when this happens, do that, then that&rdquo;, you already think the way a workflow is built. The trigger is the &ldquo;when&rdquo;, and the nodes are the &ldquo;do that&rdquo;.</p>
-          <p>Learning triggers and nodes first also protects you later: every advanced workflow — AI agents, API integrations, multi-step automations — is still just a trigger followed by nodes passing data along. There is nothing else hiding underneath.</p>
-          <h2>What triggers and nodes actually do</h2>
+    <p class="lede">Learn n8n basics: what triggers and nodes are, how data flows between them, and how to build your first workflow step by step, with no coding needed at all.</p>
+        <article class="body">
+          <nav class="toc" aria-label="Table of contents">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#introduction">Introduction</a></li>
+              <li><a href="#the-problem">The Problem: Repetitive Work That Eats the Day</a></li>
+              <li><a href="#what-is-it">What Is n8n?</a></li>
+              <li><a href="#how-it-works">How Does It Work?</a></li>
+              <li><a href="#features-benefits">Key Features &amp; Benefits</a></li>
+              <li><a href="#tools-technologies">Tools &amp; Technologies</a></li>
+              <li><a href="#real-world-example">Real-World Example: From a Form to a Follow-Up</a></li>
+              <li><a href="#step-by-step-workflow">Step-by-Step Workflow: Your First Workflow</a></li>
+              <li><a href="#challenges-solutions">Challenges &amp; Solutions</a></li>
+              <li><a href="#cost-requirements">Cost &amp; Requirements</a></li>
+              <li><a href="#best-practices">Best Practices</a></li>
+              <li><a href="#conclusion">Conclusion</a></li>
+              <li><a href="#call-to-action">Call to Action</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#about-the-author">About the Author</a></li>
+              <li><a href="#sources-references">Sources &amp; References</a></li>
+            </ol>
+          </nav>
+          <h2 id="introduction">1. Introduction</h2>
+          <p>Every business runs on repetitive work: a form is filled in and someone copies the details into a spreadsheet; a new email arrives and someone replies with the same information again. n8n is a workflow automation tool that takes that work over, connecting your apps so tasks happen automatically, without writing a full program. Every workflow is built from two ideas: a trigger, the event that starts it, and nodes, small blocks that each do one job.</p>
+          <h2 id="the-problem">2. The Problem: Repetitive Work That Eats the Day</h2>
+          <p><strong>Copying data between apps.</strong> A name from a form is retyped into a spreadsheet, then into a CRM. Every copy is a chance for a mistake.</p>
+          <p><strong>Slow, forgotten follow-ups.</strong> &ldquo;I will reply tomorrow&rdquo; is a promise made in a busy day. Tomorrow brings new work, and the reply never goes out.</p>
+          <p><strong>The same answers, over and over.</strong> Common questions arrive again and again, each answered by hand as if it were the first time.</p>
+          <p><strong>Beginners stall before they start.</strong> n8n looks like a tool for programmers, but it is a tool for describing a process.</p>
+          <h2 id="what-is-it">3. What Is n8n?</h2>
+          <p>n8n is a workflow automation tool. It connects your apps &mdash; forms, email, spreadsheets, messaging and calendars &mdash; so that when something happens in one app, something happens in another, automatically.</p>
+          <p>A <strong>workflow</strong> is a chain of steps on a visual canvas. You connect blocks in order, and n8n runs them.</p>
+          <p>Every workflow has two kinds of pieces. A <strong>trigger</strong> is the event that starts it: a schedule, a webhook such as a form submission, or an app event such as a new email. No trigger, no run. <strong>Nodes</strong> are small blocks that each do one job, such as reading a spreadsheet row or sending a message.</p>
+          <h2 id="how-it-works">4. How Does It Work?</h2>
+          <p><strong>Step 1 &mdash; The trigger fires.</strong> A form is submitted, a new email arrives, or the scheduled time comes.</p>
+          <p><strong>Step 2 &mdash; The first node runs.</strong> The trigger passes its data to the first node.</p>
+          <p><strong>Step 3 &mdash; Data flows from node to node.</strong> Each node can use what the previous ones produced.</p>
+          <p><strong>Step 4 &mdash; You check the output.</strong> After the workflow runs, open any node and see what it produced.</p>
+          <p>The trigger is the &ldquo;when&rdquo;, and the nodes are the &ldquo;do that&rdquo;.</p>
+          <h2 id="features-benefits">5. Key Features &amp; Benefits</h2>
+          <p><strong>A visual builder, no coding needed.</strong> Connect blocks on a canvas. You describe the process; you do not write a program.</p>
+          <p><strong>Connects the apps you already use.</strong> Forms, email, spreadsheets, messaging and calendars can all be part of one workflow.</p>
+          <p><strong>Runs on events or on a schedule.</strong> A workflow can start because something happened, or because the time came.</p>
+          <p><strong>Every step can be inspected.</strong> Open any node after a run and see exactly what it produced.</p>
+          <p><strong>Small steps, easy to fix.</strong> Each node does one job, so a wrong result points to the exact node that produced it.</p>
+          <h2 id="tools-technologies">6. Tools &amp; Technologies</h2>
+          <table>
+            <thead><tr><th>Tool</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td><strong>n8n</strong></td><td>The workflow engine.</td></tr>
+              <tr><td><strong>Manual Trigger</strong></td><td>Starts the workflow when you click run.</td></tr>
+              <tr><td><strong>Set node</strong></td><td>Holds values you define, like a test message.</td></tr>
+              <tr><td><strong>Webhook</strong></td><td>Starts a workflow when another app sends data.</td></tr>
+              <tr><td><strong>Google Sheets</strong></td><td>Logs data, such as new enquiries.</td></tr>
+              <tr><td><strong>Gmail</strong></td><td>Sends notifications and follow-ups.</td></tr>
+              <tr><td><strong>WhatsApp</strong></td><td>Sends confirmations to customers.</td></tr>
+              <tr><td><strong>ChatGPT / OpenAI</strong></td><td>Drafts replies and summarises text.</td></tr>
+            </tbody>
+          </table>
+          <h2 id="real-world-example">7. Real-World Example: From a Form to a Follow-Up</h2>
+          <p><em>The following is an illustrative example of how the workflow runs. It describes the process, not measured results from a specific project.</em></p>
+          <p>Consider a small service business. Enquiries arrive through the website contact form. Before automation, the owner checks the inbox when there is time, copies each enquiry into a spreadsheet by hand, and replies from memory. Some wait a day. A few are never answered.</p>
+          <p>With a first n8n workflow, the picture changes. A customer fills in the form at 8 pm. The form sends the details to n8n through a webhook. The first node logs the enquiry in a Google Sheet. The next sends a WhatsApp confirmation. The next emails the owner. The next morning, the owner opens one list and sees the new enquiry with everything attached.</p>
+          <p>The work is the same as before &mdash; but no step depends on memory.</p>
+          <h2 id="step-by-step-workflow">8. Step-by-Step Workflow: Your First Workflow</h2>
+          <p><strong>1. Open n8n and create a new, empty workflow.</strong> Start with a blank canvas, not a template.</p>
+          <p><strong>2. Add a Manual Trigger.</strong> The simplest trigger: it starts the workflow when you click run.</p>
+          <p><strong>3. Connect a Set node holding a test message.</strong> Put in a test message.</p>
+          <p><strong>4. Execute the workflow.</strong> Click run. The trigger fires and the Set node produces your test message.</p>
+          <p><strong>5. Check the Set node&rsquo;s output.</strong> Open the node. Can you see your test message there?</p>
+          <p><strong>6. Change the message, predict the output, run again.</strong> Right predictions mean the mental model is in place.</p>
+          <p><strong>7. Swap the Manual Trigger for a real one.</strong> Replace it with a schedule, a form submission, or a new email.</p>
+          <p><strong>8. Add one more node that does a real job.</strong> Log the data in a Google Sheet or send a message.</p>
+          <h2 id="challenges-solutions">9. Challenges &amp; Solutions</h2>
+          <p><strong>Skipping the simple first workflow.</strong> Jumping straight to a big automation means learning ten things at once. Start with the Manual Trigger and Set node.</p>
+          <p><strong>Never checking the output.</strong> A workflow that &ldquo;ran without errors&rdquo; can still produce the wrong data. Inspect what each node produced after every run.</p>
+          <p><strong>Building nodes that do too much.</strong> One node, one job. When a node does five jobs, a wrong result gives you no clue which job failed.</p>
+          <p><strong>Forgetting the trigger is the design.</strong> No trigger, no run. Choose the event first.</p>
+          <p><strong>Data in the wrong shape.</strong> A name in one field, a date in another format &mdash; the next node cannot use it. Use a Set node to shape the data.</p>
+          <h2 id="cost-requirements">10. Cost &amp; Requirements</h2>
+          <p>The cost of using n8n depends on the setup, so no specific pricing is listed here. What affects it: how you run n8n (self-hosted, or its cloud service); how much the workflows run; which apps you connect; and AI usage, if a workflow asks an AI model to draft replies.</p>
+          <p>What you need to start: an n8n setup; accounts for the apps you want to connect, such as Google for Sheets and Gmail; and one real task to automate.</p>
+          <h2 id="best-practices">11. Best Practices</h2>
+          <p><strong>Start with the manual first workflow.</strong> Manual Trigger plus Set node.</p>
+          <p><strong>One node, one job.</strong> When a node does one thing, its output is easy to check and its failures are easy to find.</p>
+          <p><strong>Check the output after every run.</strong> Do not trust a green &ldquo;success&rdquo; &mdash; open the nodes and read what they produced.</p>
+          <p><strong>Predict before you run.</strong> Change an input, say what the output will be, then run it.</p>
+          <p><strong>Choose the trigger first.</strong> Decide the &ldquo;when&rdquo; before building the &ldquo;what&rdquo;.</p>
+          <p><strong>Test with real data.</strong> Before a workflow goes live, send a real form submission through it.</p>
+          <h2 id="conclusion">12. Conclusion</h2>
+          <p>n8n looks like a tool for programmers, but it is a tool for describing a process, built from two ideas. A trigger is the &ldquo;when&rdquo;: the event that starts the workflow. Nodes are the &ldquo;do that&rdquo;: small blocks that each do one job, with data flowing from one to the next.</p>
+          <p>Learn those two ideas on a small first workflow.</p>
+          <h2 id="call-to-action">13. Call to Action</h2>
+          <p>Want your first n8n workflow built for your business? I build n8n automations &mdash; from first form-to-follow-up workflows to AI agents and WhatsApp automation.</p>
+          <p>Start with a free audit. Tell me the task you want automated, and I will build the first version with you &mdash; so you see exactly how it works.</p>
+          <h2 id="faq">14. FAQ</h2>
+          <p><strong>What is n8n?</strong><br />n8n is a workflow automation tool. It connects your apps so that when something happens in one app, something happens in another &mdash; automatically.</p>
+          <p><strong>Do I need to know how to code to use n8n?</strong><br />No. You connect blocks on a visual canvas and describe the process &mdash; &ldquo;when this happens, do that&rdquo; &mdash; and n8n follows it.</p>
+          <p><strong>What is a trigger?</strong><br />The trigger is the event that starts a workflow: a schedule, a webhook, or an app event such as a new email. No trigger, no run.</p>
+          <p><strong>What is a node?</strong><br />A node is a small block that does one job: reading a spreadsheet row, sending a message, or asking an AI model a question.</p>
+          <p><strong>Can n8n connect to WhatsApp and WordPress?</strong><br />Yes. n8n connects to WhatsApp, WordPress, Google Sheets and Gmail, and to many other apps and APIs.</p>
+          <p><strong>How do I start my first workflow?</strong><br />Open n8n, create an empty workflow, add a Manual Trigger and a Set node with a test message, run it, and check the output.</p>
+          <h2 id="about-the-author">15. About the Author</h2>
+          <p><strong>Amirul Islam</strong> is a Web Developer &amp; AI Automation Specialist. He builds WordPress websites and n8n automation systems &mdash; including AI chatbots, WhatsApp automation, and lead generation workflows &mdash; for businesses that want less manual work and more customers. View his work at <a href="https://amirultech.vercel.app">AmirulTech</a>.</p>
+          <h2 id="sources-references">16. Sources &amp; References</h2>
           <ul>
-            <li><strong>The trigger starts everything</strong> — the event that sets the workflow off: a schedule (every morning at 9), a webhook (a form was submitted), or an app event (a new email arrived). No trigger, no run — the workflow simply waits.</li>
-            <li><strong>Nodes each do one job</strong> — reading a Google Sheet row, sending a message, calling an API, or asking an AI model a question.</li>
-            <li><strong>Data flows from node to node</strong> — each node can use what the previous ones produced, so a name captured in step one can be used in a message in step three.</li>
-            <li><strong>The Set node shapes your data</strong> — it holds values you define, like a test message, so you can see exactly what a workflow passes along.</li>
-            <li><strong>Running and checking output is the learning loop</strong> — you execute the workflow and inspect what each node produced, which is how you know it works.</li>
+            <li><a href="https://docs.n8n.io" rel="noopener">n8n Documentation</a></li>
+            <li><a href="https://n8n.io" rel="noopener">n8n</a></li>
+            <li><a href="https://workspace.google.com/products/sheets/" rel="noopener">Google Sheets</a></li>
+            <li><a href="https://openai.com" rel="noopener">OpenAI</a></li>
           </ul>
-          <h2>Ways to build your first workflow</h2>
-          <p>There are three sensible ways to take the first steps:</p>
-          <p><strong>1. Follow the manual first workflow.</strong> Start with a Manual Trigger connected to a Set node holding a test message. Run it and check the output. It is deliberately simple — and it teaches you how a workflow runs.</p>
-          <p><strong>2. Swap in a real trigger.</strong> Once the manual version makes sense, replace the Manual Trigger with a real one — a form submission, a schedule, a new email — and add a node that does something with it. Now it is a real automation.</p>
-          <p><strong>3. Have your first workflow built with you.</strong> A specialist builds a first real workflow for your business while you watch the trigger-and-node pattern in action — you learn the basics on a workflow you will actually keep.</p>
-          <h2>What makes one first workflow different from another</h2>
+          <p>Internal links:</p>
           <ul>
-            <li><strong>The trigger you choose.</strong> A schedule trigger runs whether or not anything happened. A webhook or app-event trigger runs because something happened. Picking the right &ldquo;when&rdquo; is the first real design decision.</li>
-            <li><strong>How many jobs each node does.</strong> Good workflows keep nodes small — one job each — so output is easy to check. One giant node doing five jobs hides where things go wrong.</li>
-            <li><strong>Whether you check the output.</strong> Two beginners can build the same workflow; the one who runs it and inspects each node&rsquo;s output understands it. The other just has a picture of one.</li>
-            <li><strong>What the data does between nodes.</strong> Workflows differ in how data is shaped as it flows — the Set node exists for exactly this. Clean data in, useful result out.</li>
+            <li><a href="https://amirultech.vercel.app/blog/telegram-ai-assistant-n8n.html" rel="noopener">Telegram AI Assistant with n8n</a></li>
+            <li><a href="https://amirultech.vercel.app/blog/lead-generation-automation.html" rel="noopener">Lead Generation Automation</a></li>
+            <li><a href="https://amirultech.vercel.app/blog/whatsapp-ai-sales-agent.html" rel="noopener">WhatsApp AI Sales Agent</a></li>
+            <li><a href="https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html" rel="noopener">Gmail PDF Filtering Automation</a></li>
           </ul>
-          <h2>How to tell if you have understood it</h2>
-          <p>Four checks as you learn:</p>
-          <p><strong>1. Run it and read the output.</strong> After executing your Manual Trigger and Set node workflow, open the Set node&rsquo;s output. Can you see your test message there, exactly as you set it? If yes, you understand the core loop: trigger fires, node produces data.</p>
-          <p><strong>2. Predict before you run.</strong> Change the test message and predict what the output will show before you execute. When your predictions are right, the mental model is in place.</p>
-          <p><strong>3. Swap the trigger.</strong> Replace the manual trigger with a schedule, a form or a new email. If the workflow still makes sense to you, you are ready to build real automations.</p>
-          <p><strong>4. Explain it in one sentence.</strong> &ldquo;When X happens, the workflow does Y, then Z.&rdquo; If you can say that about your workflow, you have understood triggers and nodes — everything else is detail.</p>
-          <h2>Common mistakes beginners make</h2>
-          <ul>
-            <li><strong>Skipping the simple first workflow.</strong> Jumping straight to a big automation means learning ten things at once when one breaks. The Manual Trigger and Set node exist so the first lesson is small.</li>
-            <li><strong>Never checking the output.</strong> A workflow that &ldquo;ran without errors&rdquo; can still produce the wrong data. Inspect what each node produced — that inspection is the skill.</li>
-            <li><strong>Building nodes that do too much.</strong> One node, one job. When a node does five jobs, a wrong result gives you no clue which job failed.</li>
-            <li><strong>Forgetting the trigger is the design.</strong> Beginners decorate the middle of a workflow and rush the start. No trigger, no run — choose the event carefully and the rest follows.</li>
-          </ul>
-          <h2>Checklist: your first workflow</h2>
-          <ul>
-            <li>Open n8n and create a new, empty workflow.</li>
-            <li>Add a Manual Trigger as the starting node.</li>
-            <li>Connect a Set node holding a test message.</li>
-            <li>Execute the workflow and check the Set node&rsquo;s output shows your message.</li>
-            <li>Change the message, predict the output, run again and confirm.</li>
-            <li>Swap the Manual Trigger for a real one — a schedule, a form submission or a new email.</li>
-            <li>Add one more node that does a real job with the data.</li>
-            <li>Describe your workflow in one sentence: when this happens, it does that.</li>
-          </ul>
-          <h2>How AmirulTech can help</h2>
-          <p>This is where I start every client workflow at AmirulTech, too: a trigger chosen carefully, then small nodes each doing one job, with the output checked at every step. The WhatsApp agents, lead workflows and reporting automations on this blog are all built from these same two ideas.</p>
-          <p>If you would rather learn on a workflow your business will actually use, start with a free audit. Tell me the task you want automated, and I will build the first version with you — trigger, nodes and checked output — so you see exactly how it works.</p>
     </article>
     <div class="author">
       <img src="../assets/profile.jpg" alt="Portrait of Amirul Islam, Web Developer and AI Automation Specialist" width="56" height="56" loading="lazy" />
