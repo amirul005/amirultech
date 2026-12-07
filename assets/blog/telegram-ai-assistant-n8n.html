@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram AI Assistant &amp; Image Generator with n8n | AmirulTech — Amirul Islam</title>
+  <meta name="description" content="Short answer: one Telegram bot, built as an n8n workflow, that chats with AI, remembers the conversation, and generates an image when a message asks for one — the workflow routes each message to the right skill. How the routing works, where else the pattern fits, and how to tell if a bot is built well." />
+  <meta name="author" content="Amirul Islam" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://amirultech.vercel.app/blog/telegram-ai-assistant-n8n.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AmirulTech — Amirul Islam" />
+  <meta property="og:title" content="Telegram AI Assistant &amp; Image Generator with n8n | AmirulTech" />
+  <meta property="og:description" content="Short answer: one Telegram bot, built as an n8n workflow, that chats with AI, remembers the conversation, and generates an image when a message asks for one — the workflow routes each message to the right skill. How the routing works, where else the pattern fits, and how to tell if a bot is built well." />
+  <meta property="og:url" content="https://amirultech.vercel.app/blog/telegram-ai-assistant-n8n.html" />
+  <meta property="og:image" content="https://amirultech.vercel.app/assets/blog-telegram-assistant.webp" />
+  <meta property="article:published_time" content="2026-11-22" />
+  <meta property="article:author" content="Amirul Islam" />
+  <meta property="article:section" content="n8n" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Telegram AI Assistant &amp; Image Generator with n8n | AmirulTech" />
+  <meta name="twitter:description" content="Short answer: one Telegram bot, built as an n8n workflow, that chats with AI, remembers the conversation, and generates an image when a message asks for one — the workflow routes each message to the right skill. How the routing works, where else the pattern fits, and how to tell if a bot is built well." />
+  <meta name="twitter:image" content="https://amirultech.vercel.app/assets/blog-telegram-assistant.webp" />
+  <link rel="icon" href="../../assets/favicon.png" type="image/png" />
+  <script>!function(){try{var e=localStorage.getItem("theme");("dark"===e||!e&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.documentElement.classList.add("dark")}catch(e){}}();</script>
+  <style>
+:root{--primary:#2563EB;--secondary:#06B6D4;--ink:#0F172A;--body:#334155;--muted:#64748B;--bg:#F8FAFC;--surface:#FFFFFF;--border:#E2E8F0;color-scheme:light}
+.dark{--ink:#F8FAFC;--body:#CBD5E1;--muted:#94A3B8;--bg:#0F172A;--surface:#1E293B;--border:#334155;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../../assets/fonts/inter.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600 800;font-display:swap;src:url(../../assets/fonts/montserrat.woff2) format('woff2')}
+h1,h2{font-family:'Montserrat','Inter',system-ui,sans-serif;color:var(--ink);line-height:1.25;letter-spacing:-0.01em}
+a{color:var(--primary)}
+.dark a{color:var(--secondary)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:var(--surface)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.brand span{color:var(--primary)}
+.backlink{font-size:.9rem;font-weight:600;text-decoration:none}
+.hero{border-radius:20px;margin:28px 0 8px;padding:44px 24px;display:flex;align-items:center;justify-content:center;color:#fff}
+.hero svg{width:72px;height:72px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 10px;font-size:.85rem;color:var(--muted)}
+.chip{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 10px;border-radius:999px;background:rgba(37,99,235,.1);color:var(--primary)}
+.dark .chip{color:var(--secondary)}
+h1{font-size:2rem;margin:6px 0 14px}
+@media(min-width:640px){h1{font-size:2.5rem}}
+.lede{font-size:1.08rem;color:var(--muted);margin:0 0 8px}
+figure.post-img{margin:26px 0 6px}
+figure.post-img img{display:block;width:100%;max-width:100%;height:auto;border-radius:16px}
+figure.post-img figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+article.body h2{font-size:1.35rem;margin:34px 0 10px}
+article.body p{margin:0 0 16px;font-size:1.02rem}
+article.body strong{color:var(--ink)}
+article.body ul{margin:0 0 16px;padding-left:22px}
+article.body li{margin:0 0 8px;font-size:1.02rem}
+.benefit{margin:26px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 24px}
+.benefit h2{margin:0 0 10px;font-size:1.2rem}
+.benefit p{margin:0 0 10px}
+.benefit p:last-child{margin-bottom:0}
+.cta{margin:40px 0 8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+.cta h2{margin:0 0 8px;font-size:1.25rem}
+.cta p{margin:0 0 16px}
+.btn{display:inline-block;background:var(--primary);color:#fff !important;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:10px;margin-right:10px}
+.btn.ghost{background:transparent;color:var(--primary) !important;border:1px solid var(--border)}
+.author{display:flex;gap:14px;align-items:center;margin:28px 0 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 24px}
+.author img{width:56px;height:56px;border-radius:999px;object-fit:cover}
+.author .n{font-weight:700;color:var(--ink)}
+.author .r{font-size:.88rem;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 44px}
+.pager a{flex:1;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:.9rem;font-weight:600}
+.pager a.next{text-align:right}
+.pager .lbl{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:4px}
+footer{border-top:1px solid var(--border);padding:22px 0 34px;font-size:.88rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Telegram AI Assistant & Image Generator with n8n", "description": "Short answer: one Telegram bot, built as an n8n workflow, that chats with AI, remembers the conversation, and generates an image when a message asks for one \u2014 the workflow routes each message to the right skill. How the routing works, where else the pattern fits, and how to tell if a bot is built well.", "datePublished": "2026-11-22", "dateModified": "2026-11-22", "articleSection": "n8n", "inLanguage": "en", "url": "https://amirultech.vercel.app/blog/telegram-ai-assistant-n8n.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://amirultech.vercel.app/blog/telegram-ai-assistant-n8n.html"}, "author": {"@type": "Person", "@id": "https://amirultech.vercel.app/#person", "name": "Amirul Islam", "url": "https://amirultech.vercel.app/"}, "publisher": {"@type": "Organization", "@id": "https://amirultech.vercel.app/#organization", "name": "AmirulTech", "url": "https://amirultech.vercel.app/"}, "image": "https://amirultech.vercel.app/assets/blog-telegram-assistant.webp"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://amirultech.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://amirultech.vercel.app/#blog"}, {"@type": "ListItem", "position": 3, "name": "Telegram AI Assistant & Image Generator with n8n", "item": "https://amirultech.vercel.app/blog/telegram-ai-assistant-n8n.html"}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../../index.html">Amirul<span>Tech</span></a>
+      <a class="backlink" href="../../index.html#blog">&larr; All articles</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <figure class="post-img"><img src="../../assets/blog-telegram-assistant.webp" alt="Illustration of a Telegram-style chat on a smartphone where an AI bot replies and generates a mountain picture inside the conversation, connected to workflow nodes" width="800" height="450" loading="lazy" decoding="async" /><figcaption>One Telegram bot, two skills — chat replies and generated images in the same conversation.</figcaption></figure>
+    <div class="meta">
+      <span class="chip">n8n</span>
+      <span><time datetime="2026-11-22">Nov 22, 2026</time> &middot; 4 min read &middot; By Amirul Islam</span>
+    </div>
+    <h1>Telegram AI Assistant &amp; Image Generator with n8n</h1>
+    <p class="lede">Short answer: one Telegram bot, built as an n8n workflow, that chats with AI, remembers the conversation, and generates an image when a message asks for one — the workflow routes each message to the right skill. How the routing works, where else the pattern fits, and how to tell if a bot is built well.</p>
+    <article class="body">
+          <div class="benefit">
+            <h2>The short answer</h2>
+            <p>Telegram is where a lot of my clients already talk to their customers, so the assistant lives right there: send a message, get an AI reply; send an image idea, get a generated image back. One bot, two skills — and the n8n workflow decides which one each message needs.</p>
+            <p>Underneath, it is a simple pattern: a Telegram trigger starts the workflow, text messages go to an AI chat model with conversation memory so follow-up questions make sense in context, and image requests are routed to an image-generation step that sends the picture back into the same chat.</p>
+          </div>
+          <h2>Why one bot with two skills matters</h2>
+          <p>People do not want a different app for every job. A bot that only chats is useful; a bot that only makes images is a novelty. Put both behind one conversation — in the app your customers already open — and the assistant becomes something people actually return to.</p>
+          <p>It is also a good example of what n8n does best: connecting a chat app, an AI model and your own logic without building a whole app from scratch. The routing is the product — everything else is a service n8n already knows how to talk to.</p>
+          <h2>What it actually does for you</h2>
+          <ul>
+            <li><strong>Receives every message</strong> through a Telegram trigger in n8n — the workflow starts the moment a message arrives.</li>
+            <li><strong>Chats with memory</strong> — text messages go to an AI chat model with conversation memory, so follow-up questions make sense in context instead of starting over.</li>
+            <li><strong>Generates images from a text prompt</strong> — when a message asks for an image, the workflow routes it to an image-generation step.</li>
+            <li><strong>Replies in the same chat</strong> — the picture is sent back into the same conversation, not a separate tool or inbox.</li>
+            <li><strong>Routes each message to the right skill</strong> — chat for questions, image generation for image ideas. One bot, two skills.</li>
+          </ul>
+          <h2>Ways to get one</h2>
+          <p>There are three common ways to get a Telegram assistant like this:</p>
+          <p><strong>1. Build it yourself in n8n.</strong> You connect the Telegram trigger, the AI chat model with memory, and the image step, and write the routing logic. The pattern is simple, and you learn exactly how your bot behaves.</p>
+          <p><strong>2. One-off freelancer setup.</strong> A freelancer builds the bot as a single job and hands it over — quick to start, but you own the upkeep afterwards.</p>
+          <p><strong>3. Done-for-you build.</strong> A specialist builds the assistant around your use — support, content help or an internal team tool — tests the routing with real messages, and stays accountable for keeping it working.</p>
+          <h2>What makes one setup different from another</h2>
+          <ul>
+            <li><strong>The routing.</strong> The whole value sits in one decision: does this message need a chat reply or an image? A setup that routes reliably feels intelligent; one that guesses wrong feels broken.</li>
+            <li><strong>The memory.</strong> An assistant with conversation memory handles follow-up questions in context. Without memory, every message is treated as the first — and users feel it immediately.</li>
+            <li><strong>What it is pointed at.</strong> The same pattern works for support bots, content helpers and internal team assistants. What changes is what the bot is for — the trigger, routing and memory stay the same.</li>
+            <li><strong>How it is connected.</strong> Built on n8n, the bot connects a chat app, an AI model and your own logic without a whole app being built from scratch — so changing a step does not mean rebuilding the product.</li>
+          </ul>
+          <h2>How to tell if it is worth it</h2>
+          <p>Four checks before you rely on it:</p>
+          <p><strong>1. Test the routing yourself.</strong> Send it a normal question, then an image idea, then a follow-up question about the chat. Each message should reach the right skill — and the follow-up should make sense in context.</p>
+          <p><strong>2. Check the memory.</strong> Ask a question, then a follow-up that only makes sense if it remembers the first. If the reply treats it as a brand-new conversation, the memory is not working.</p>
+          <p><strong>3. Judge it inside the real chat.</strong> The assistant lives where your customers or team already talk. If people have to change apps to use it, the main advantage is gone.</p>
+          <p><strong>4. Count what it handles.</strong> After some real use, look at what the bot dealt with on its own — questions answered, images delivered — versus what still needed you. That ratio is the honest measure.</p>
+          <h2>Common mistakes that waste the effort</h2>
+          <ul>
+            <li><strong>Building two separate bots.</strong> One bot with routing is simpler to use and to run. Splitting chat and images into separate bots doubles the upkeep and confuses the user.</li>
+            <li><strong>Forgetting the memory.</strong> An AI chat without conversation memory frustrates users within a few messages. Follow-ups are normal conversation — build for them from the start.</li>
+            <li><strong>Routing on guesses.</strong> If the workflow cannot tell a chat message from an image request reliably, users get pictures when they asked questions. Test the routing with real, messy messages.</li>
+            <li><strong>Building a whole app instead.</strong> The point of the n8n pattern is that the chat app, the AI model and your logic already exist. Rebuilding them from scratch adds work and removes none of the real task — the routing.</li>
+          </ul>
+          <h2>Checklist: before you start</h2>
+          <ul>
+            <li>Decide what the bot is for: customer support, content help, or an internal team assistant.</li>
+            <li>Confirm it lives in Telegram, where your customers or team already talk.</li>
+            <li>Make sure text messages go to an AI chat model with conversation memory.</li>
+            <li>Make sure image requests are routed to an image-generation step, with the picture returned to the same chat.</li>
+            <li>Test the routing with real messages — questions, image ideas and follow-ups.</li>
+            <li>Check that follow-up questions are answered in context.</li>
+            <li>Decide how you will judge it: what it handles on its own versus what still needs you.</li>
+          </ul>
+          <h2>How AmirulTech can help</h2>
+          <p>This is a pattern I build at AmirulTech: a Telegram trigger in n8n, an AI chat model with memory for conversation, an image-generation step for picture requests, and routing logic that sends each message to the right skill — the same pattern I adapt for support bots, content helpers and internal team assistants.</p>
+          <p>If your customers or team already live on Telegram, start with a free audit. Tell me what you want the assistant to handle, and I will map out the bot — chat, images and routing — around that job.</p>
+    </article>
+    <div class="author">
+      <img src="../../assets/profile.jpg" alt="Portrait of Amirul Islam, Web Developer and AI Automation Specialist" width="56" height="56" loading="lazy" />
+      <div>
+        <div class="n">Amirul Islam</div>
+        <div class="r">Web Developer &amp; AI Automation Specialist — Rangpur, Bangladesh. WordPress, n8n automation, AI agents and API integration.</div>
+      </div>
+    </div>
+    <section class="cta" aria-label="Start a project">
+      <h2>Want this kind of automation or website for your business?</h2>
+      <p>Tell me which task takes most of your time, or send your website link — I will suggest a simple, practical place to start.</p>
+      <a class="btn" href="../../index.html#contact">Start a Project</a>
+      <a class="btn ghost" href="../../index.html#blog">More articles</a>
+    </section>
+    <nav class="pager" aria-label="More articles"><a href="blog-content-automation.html"><span class="lbl">Previous article</span>Blog Content Automation: From One Keyword to a WordPress Draft</a><a class="next" href="wordpress-business-websites.html"><span class="lbl">Next article</span>WordPress for Business Websites: Fast, Flexible and Built to Convert</a></nav>
+  </main>
+  <footer>
+    <div class="wrap">&copy; 2026 Amirul Islam (AmirulTech) &middot; <a href="../../index.html">Homepage</a> &middot; <a href="../../index.html#blog">Blog</a> &middot; <a href="../../index.html#services">Services</a> &middot; <a href="../../index.html#contact">Contact</a></div>
+  </footer>
+</body>
+</html>

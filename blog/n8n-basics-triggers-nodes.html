@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>n8n Basics: Triggers, Nodes and Your First Workflow | AmirulTech — Amirul Islam</title>
+  <meta name="description" content="Short answer: every n8n workflow is a trigger — the event that starts it — followed by nodes, small blocks that each do one job, with data flowing from one node to the next. Learn those two ideas and you can build a first workflow that does something useful. How to start, and the mistakes beginners make." />
+  <meta name="author" content="Amirul Islam" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AmirulTech — Amirul Islam" />
+  <meta property="og:title" content="n8n Basics: Triggers, Nodes and Your First Workflow | AmirulTech" />
+  <meta property="og:description" content="Short answer: every n8n workflow is a trigger — the event that starts it — followed by nodes, small blocks that each do one job, with data flowing from one node to the next. Learn those two ideas and you can build a first workflow that does something useful. How to start, and the mistakes beginners make." />
+  <meta property="og:url" content="https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html" />
+  <meta property="og:image" content="https://amirultech.vercel.app/assets/blog-n8n-basics.webp" />
+  <meta property="article:published_time" content="2026-11-02" />
+  <meta property="article:author" content="Amirul Islam" />
+  <meta property="article:section" content="n8n" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="n8n Basics: Triggers, Nodes and Your First Workflow | AmirulTech" />
+  <meta name="twitter:description" content="Short answer: every n8n workflow is a trigger — the event that starts it — followed by nodes, small blocks that each do one job, with data flowing from one node to the next. Learn those two ideas and you can build a first workflow that does something useful. How to start, and the mistakes beginners make." />
+  <meta name="twitter:image" content="https://amirultech.vercel.app/assets/blog-n8n-basics.webp" />
+  <link rel="icon" href="../assets/favicon.png" type="image/png" />
+  <script>!function(){try{var e=localStorage.getItem("theme");("dark"===e||!e&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.documentElement.classList.add("dark")}catch(e){}}();</script>
+  <style>
+:root{--primary:#2563EB;--secondary:#06B6D4;--ink:#0F172A;--body:#334155;--muted:#64748B;--bg:#F8FAFC;--surface:#FFFFFF;--border:#E2E8F0;color-scheme:light}
+.dark{--ink:#F8FAFC;--body:#CBD5E1;--muted:#94A3B8;--bg:#0F172A;--surface:#1E293B;--border:#334155;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/fonts/inter.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600 800;font-display:swap;src:url(../assets/fonts/montserrat.woff2) format('woff2')}
+h1,h2{font-family:'Montserrat','Inter',system-ui,sans-serif;color:var(--ink);line-height:1.25;letter-spacing:-0.01em}
+a{color:var(--primary)}
+.dark a{color:var(--secondary)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:var(--surface)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.brand span{color:var(--primary)}
+.backlink{font-size:.9rem;font-weight:600;text-decoration:none}
+.hero{border-radius:20px;margin:28px 0 8px;padding:44px 24px;display:flex;align-items:center;justify-content:center;color:#fff}
+.hero svg{width:72px;height:72px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 10px;font-size:.85rem;color:var(--muted)}
+.chip{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 10px;border-radius:999px;background:rgba(37,99,235,.1);color:var(--primary)}
+.dark .chip{color:var(--secondary)}
+h1{font-size:2rem;margin:6px 0 14px}
+@media(min-width:640px){h1{font-size:2.5rem}}
+.lede{font-size:1.08rem;color:var(--muted);margin:0 0 8px}
+figure.post-img{margin:26px 0 6px}
+figure.post-img img{display:block;width:100%;max-width:100%;height:auto;border-radius:16px}
+figure.post-img figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+article.body h2{font-size:1.35rem;margin:34px 0 10px}
+article.body p{margin:0 0 16px;font-size:1.02rem}
+article.body strong{color:var(--ink)}
+article.body ul{margin:0 0 16px;padding-left:22px}
+article.body li{margin:0 0 8px;font-size:1.02rem}
+.benefit{margin:26px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 24px}
+.benefit h2{margin:0 0 10px;font-size:1.2rem}
+.benefit p{margin:0 0 10px}
+.benefit p:last-child{margin-bottom:0}
+.cta{margin:40px 0 8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+.cta h2{margin:0 0 8px;font-size:1.25rem}
+.cta p{margin:0 0 16px}
+.btn{display:inline-block;background:var(--primary);color:#fff !important;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:10px;margin-right:10px}
+.btn.ghost{background:transparent;color:var(--primary) !important;border:1px solid var(--border)}
+.author{display:flex;gap:14px;align-items:center;margin:28px 0 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 24px}
+.author img{width:56px;height:56px;border-radius:999px;object-fit:cover}
+.author .n{font-weight:700;color:var(--ink)}
+.author .r{font-size:.88rem;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 44px}
+.pager a{flex:1;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:.9rem;font-weight:600}
+.pager a.next{text-align:right}
+.pager .lbl{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:4px}
+footer{border-top:1px solid var(--border);padding:22px 0 34px;font-size:.88rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "n8n Basics: Triggers, Nodes and Your First Workflow", "description": "Short answer: every n8n workflow is a trigger \u2014 the event that starts it \u2014 followed by nodes, small blocks that each do one job, with data flowing from one node to the next. Learn those two ideas and you can build a first workflow that does something useful. How to start, and the mistakes beginners make.", "datePublished": "2026-11-02", "dateModified": "2026-11-02", "articleSection": "n8n", "inLanguage": "en", "url": "https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html"}, "author": {"@type": "Person", "@id": "https://amirultech.vercel.app/#person", "name": "Amirul Islam", "url": "https://amirultech.vercel.app/"}, "publisher": {"@type": "Organization", "@id": "https://amirultech.vercel.app/#organization", "name": "AmirulTech", "url": "https://amirultech.vercel.app/"}, "image": "https://amirultech.vercel.app/assets/blog-n8n-basics.webp"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://amirultech.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://amirultech.vercel.app/#blog"}, {"@type": "ListItem", "position": 3, "name": "n8n Basics: Triggers, Nodes and Your First Workflow", "item": "https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html"}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Amirul<span>Tech</span></a>
+      <a class="backlink" href="../index.html#blog">&larr; All articles</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <figure class="post-img"><img src="../assets/blog-n8n-basics.webp" alt="Illustration of an n8n workflow canvas with a glowing lightning trigger connected to simple nodes — email, data grid, chat and run — showing triggers and nodes for beginners" width="800" height="450" loading="lazy" decoding="async" /><figcaption>A trigger starts the workflow; each node does one job; data flows to the next.</figcaption></figure>
+    <div class="meta">
+      <span class="chip">n8n</span>
+      <span><time datetime="2026-11-02">Nov 2, 2026</time> &middot; 6 min read &middot; By Amirul Islam</span>
+    </div>
+    <h1>n8n Basics: Triggers, Nodes and Your First Workflow</h1>
+    <p class="lede">Short answer: every n8n workflow is a trigger — the event that starts it — followed by nodes, small blocks that each do one job, with data flowing from one node to the next. Learn those two ideas and you can build a first workflow that does something useful. How to start, and the mistakes beginners make.</p>
+    <article class="body">
+          <div class="benefit">
+            <h2>The short answer</h2>
+            <p>n8n is a workflow automation tool: it connects your apps and services so work happens automatically. Instead of writing a full program, you build a workflow — a chain of steps on a visual canvas. Every workflow starts with a trigger, and after the trigger come nodes.</p>
+            <p>That really is the whole foundation. A good first workflow is a Manual Trigger connected to a Set node holding a test message — run it, check the output, and the idea clicks. Then you swap the manual trigger for a real one, and you have your first real automation. The rest of this article walks through each piece.</p>
+          </div>
+          <h2>Why these two ideas are enough to start</h2>
+          <p>Beginners often stall because n8n looks like a tool for programmers. It is not — it is a tool for describing a process. If you can say &ldquo;when this happens, do that, then that&rdquo;, you already think the way a workflow is built. The trigger is the &ldquo;when&rdquo;, and the nodes are the &ldquo;do that&rdquo;.</p>
+          <p>Learning triggers and nodes first also protects you later: every advanced workflow — AI agents, API integrations, multi-step automations — is still just a trigger followed by nodes passing data along. There is nothing else hiding underneath.</p>
+          <h2>What triggers and nodes actually do</h2>
+          <ul>
+            <li><strong>The trigger starts everything</strong> — the event that sets the workflow off: a schedule (every morning at 9), a webhook (a form was submitted), or an app event (a new email arrived). No trigger, no run — the workflow simply waits.</li>
+            <li><strong>Nodes each do one job</strong> — reading a Google Sheet row, sending a message, calling an API, or asking an AI model a question.</li>
+            <li><strong>Data flows from node to node</strong> — each node can use what the previous ones produced, so a name captured in step one can be used in a message in step three.</li>
+            <li><strong>The Set node shapes your data</strong> — it holds values you define, like a test message, so you can see exactly what a workflow passes along.</li>
+            <li><strong>Running and checking output is the learning loop</strong> — you execute the workflow and inspect what each node produced, which is how you know it works.</li>
+          </ul>
+          <h2>Ways to build your first workflow</h2>
+          <p>There are three sensible ways to take the first steps:</p>
+          <p><strong>1. Follow the manual first workflow.</strong> Start with a Manual Trigger connected to a Set node holding a test message. Run it and check the output. It is deliberately simple — and it teaches you how a workflow runs.</p>
+          <p><strong>2. Swap in a real trigger.</strong> Once the manual version makes sense, replace the Manual Trigger with a real one — a form submission, a schedule, a new email — and add a node that does something with it. Now it is a real automation.</p>
+          <p><strong>3. Have your first workflow built with you.</strong> A specialist builds a first real workflow for your business while you watch the trigger-and-node pattern in action — you learn the basics on a workflow you will actually keep.</p>
+          <h2>What makes one first workflow different from another</h2>
+          <ul>
+            <li><strong>The trigger you choose.</strong> A schedule trigger runs whether or not anything happened. A webhook or app-event trigger runs because something happened. Picking the right &ldquo;when&rdquo; is the first real design decision.</li>
+            <li><strong>How many jobs each node does.</strong> Good workflows keep nodes small — one job each — so output is easy to check. One giant node doing five jobs hides where things go wrong.</li>
+            <li><strong>Whether you check the output.</strong> Two beginners can build the same workflow; the one who runs it and inspects each node&rsquo;s output understands it. The other just has a picture of one.</li>
+            <li><strong>What the data does between nodes.</strong> Workflows differ in how data is shaped as it flows — the Set node exists for exactly this. Clean data in, useful result out.</li>
+          </ul>
+          <h2>How to tell if you have understood it</h2>
+          <p>Four checks as you learn:</p>
+          <p><strong>1. Run it and read the output.</strong> After executing your Manual Trigger and Set node workflow, open the Set node&rsquo;s output. Can you see your test message there, exactly as you set it? If yes, you understand the core loop: trigger fires, node produces data.</p>
+          <p><strong>2. Predict before you run.</strong> Change the test message and predict what the output will show before you execute. When your predictions are right, the mental model is in place.</p>
+          <p><strong>3. Swap the trigger.</strong> Replace the manual trigger with a schedule, a form or a new email. If the workflow still makes sense to you, you are ready to build real automations.</p>
+          <p><strong>4. Explain it in one sentence.</strong> &ldquo;When X happens, the workflow does Y, then Z.&rdquo; If you can say that about your workflow, you have understood triggers and nodes — everything else is detail.</p>
+          <h2>Common mistakes beginners make</h2>
+          <ul>
+            <li><strong>Skipping the simple first workflow.</strong> Jumping straight to a big automation means learning ten things at once when one breaks. The Manual Trigger and Set node exist so the first lesson is small.</li>
+            <li><strong>Never checking the output.</strong> A workflow that &ldquo;ran without errors&rdquo; can still produce the wrong data. Inspect what each node produced — that inspection is the skill.</li>
+            <li><strong>Building nodes that do too much.</strong> One node, one job. When a node does five jobs, a wrong result gives you no clue which job failed.</li>
+            <li><strong>Forgetting the trigger is the design.</strong> Beginners decorate the middle of a workflow and rush the start. No trigger, no run — choose the event carefully and the rest follows.</li>
+          </ul>
+          <h2>Checklist: your first workflow</h2>
+          <ul>
+            <li>Open n8n and create a new, empty workflow.</li>
+            <li>Add a Manual Trigger as the starting node.</li>
+            <li>Connect a Set node holding a test message.</li>
+            <li>Execute the workflow and check the Set node&rsquo;s output shows your message.</li>
+            <li>Change the message, predict the output, run again and confirm.</li>
+            <li>Swap the Manual Trigger for a real one — a schedule, a form submission or a new email.</li>
+            <li>Add one more node that does a real job with the data.</li>
+            <li>Describe your workflow in one sentence: when this happens, it does that.</li>
+          </ul>
+          <h2>How AmirulTech can help</h2>
+          <p>This is where I start every client workflow at AmirulTech, too: a trigger chosen carefully, then small nodes each doing one job, with the output checked at every step. The WhatsApp agents, lead workflows and reporting automations on this blog are all built from these same two ideas.</p>
+          <p>If you would rather learn on a workflow your business will actually use, start with a free audit. Tell me the task you want automated, and I will build the first version with you — trigger, nodes and checked output — so you see exactly how it works.</p>
+    </article>
+    <div class="author">
+      <img src="../assets/profile.jpg" alt="Portrait of Amirul Islam, Web Developer and AI Automation Specialist" width="56" height="56" loading="lazy" />
+      <div>
+        <div class="n">Amirul Islam</div>
+        <div class="r">Web Developer &amp; AI Automation Specialist — Rangpur, Bangladesh. WordPress, n8n automation, AI agents and API integration.</div>
+      </div>
+    </div>
+    <section class="cta" aria-label="Start a project">
+      <h2>Want this kind of automation or website for your business?</h2>
+      <p>Tell me which task takes most of your time, or send your website link — I will suggest a simple, practical place to start.</p>
+      <a class="btn" href="../index.html#contact">Start a Project</a>
+      <a class="btn ghost" href="../index.html#blog">More articles</a>
+    </section>
+    <nav class="pager" aria-label="More articles"><a href="gmail-pdf-filtering-automation.html"><span class="lbl">Previous article</span>Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again</a><a class="next" href="../index.html#blog"><span class="lbl">Back</span>All articles on the homepage</a></nav>
+  </main>
+  <footer>
+    <div class="wrap">&copy; 2026 Amirul Islam (AmirulTech) &middot; <a href="../index.html">Homepage</a> &middot; <a href="../index.html#blog">Blog</a> &middot; <a href="../index.html#services">Services</a> &middot; <a href="../index.html#contact">Contact</a></div>
+  </footer>
+</body>
+</html>

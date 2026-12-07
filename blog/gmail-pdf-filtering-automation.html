@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again | AmirulTech — Amirul Islam</title>
+  <meta name="description" content="Short answer: an n8n workflow watches Gmail, finds PDF invoices and receipts, renames them clearly and files them in Google Drive automatically — with a Google Sheet index, so you never dig through your inbox for a document again. How it works, and how to tell if you need it." />
+  <meta name="author" content="Amirul Islam" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AmirulTech — Amirul Islam" />
+  <meta property="og:title" content="Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again | AmirulTech" />
+  <meta property="og:description" content="Short answer: an n8n workflow watches Gmail, finds PDF invoices and receipts, renames them clearly and files them in Google Drive automatically — with a Google Sheet index, so you never dig through your inbox for a document again. How it works, and how to tell if you need it." />
+  <meta property="og:url" content="https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html" />
+  <meta property="og:image" content="https://amirultech.vercel.app/assets/blog-gmail-pdf.webp" />
+  <meta property="article:published_time" content="2026-11-08" />
+  <meta property="article:author" content="Amirul Islam" />
+  <meta property="article:section" content="AI Automation" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again | AmirulTech" />
+  <meta name="twitter:description" content="Short answer: an n8n workflow watches Gmail, finds PDF invoices and receipts, renames them clearly and files them in Google Drive automatically — with a Google Sheet index, so you never dig through your inbox for a document again. How it works, and how to tell if you need it." />
+  <meta name="twitter:image" content="https://amirultech.vercel.app/assets/blog-gmail-pdf.webp" />
+  <link rel="icon" href="../assets/favicon.png" type="image/png" />
+  <script>!function(){try{var e=localStorage.getItem("theme");("dark"===e||!e&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.documentElement.classList.add("dark")}catch(e){}}();</script>
+  <style>
+:root{--primary:#2563EB;--secondary:#06B6D4;--ink:#0F172A;--body:#334155;--muted:#64748B;--bg:#F8FAFC;--surface:#FFFFFF;--border:#E2E8F0;color-scheme:light}
+.dark{--ink:#F8FAFC;--body:#CBD5E1;--muted:#94A3B8;--bg:#0F172A;--surface:#1E293B;--border:#334155;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/fonts/inter.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600 800;font-display:swap;src:url(../assets/fonts/montserrat.woff2) format('woff2')}
+h1,h2{font-family:'Montserrat','Inter',system-ui,sans-serif;color:var(--ink);line-height:1.25;letter-spacing:-0.01em}
+a{color:var(--primary)}
+.dark a{color:var(--secondary)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:var(--surface)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.brand span{color:var(--primary)}
+.backlink{font-size:.9rem;font-weight:600;text-decoration:none}
+.hero{border-radius:20px;margin:28px 0 8px;padding:44px 24px;display:flex;align-items:center;justify-content:center;color:#fff}
+.hero svg{width:72px;height:72px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 10px;font-size:.85rem;color:var(--muted)}
+.chip{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 10px;border-radius:999px;background:rgba(37,99,235,.1);color:var(--primary)}
+.dark .chip{color:var(--secondary)}
+h1{font-size:2rem;margin:6px 0 14px}
+@media(min-width:640px){h1{font-size:2.5rem}}
+.lede{font-size:1.08rem;color:var(--muted);margin:0 0 8px}
+figure.post-img{margin:26px 0 6px}
+figure.post-img img{display:block;width:100%;max-width:100%;height:auto;border-radius:16px}
+figure.post-img figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+article.body h2{font-size:1.35rem;margin:34px 0 10px}
+article.body p{margin:0 0 16px;font-size:1.02rem}
+article.body strong{color:var(--ink)}
+article.body ul{margin:0 0 16px;padding-left:22px}
+article.body li{margin:0 0 8px;font-size:1.02rem}
+.benefit{margin:26px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 24px}
+.benefit h2{margin:0 0 10px;font-size:1.2rem}
+.benefit p{margin:0 0 10px}
+.benefit p:last-child{margin-bottom:0}
+.cta{margin:40px 0 8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+.cta h2{margin:0 0 8px;font-size:1.25rem}
+.cta p{margin:0 0 16px}
+.btn{display:inline-block;background:var(--primary);color:#fff !important;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:10px;margin-right:10px}
+.btn.ghost{background:transparent;color:var(--primary) !important;border:1px solid var(--border)}
+.author{display:flex;gap:14px;align-items:center;margin:28px 0 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 24px}
+.author img{width:56px;height:56px;border-radius:999px;object-fit:cover}
+.author .n{font-weight:700;color:var(--ink)}
+.author .r{font-size:.88rem;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 44px}
+.pager a{flex:1;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:.9rem;font-weight:600}
+.pager a.next{text-align:right}
+.pager .lbl{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:4px}
+footer{border-top:1px solid var(--border);padding:22px 0 34px;font-size:.88rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again", "description": "Short answer: an n8n workflow watches Gmail, finds PDF invoices and receipts, renames them clearly and files them in Google Drive automatically \u2014 with a Google Sheet index, so you never dig through your inbox for a document again. How it works, and how to tell if you need it.", "datePublished": "2026-11-08", "dateModified": "2026-11-08", "articleSection": "AI Automation", "inLanguage": "en", "url": "https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html"}, "author": {"@type": "Person", "@id": "https://amirultech.vercel.app/#person", "name": "Amirul Islam", "url": "https://amirultech.vercel.app/"}, "publisher": {"@type": "Organization", "@id": "https://amirultech.vercel.app/#organization", "name": "AmirulTech", "url": "https://amirultech.vercel.app/"}, "image": "https://amirultech.vercel.app/assets/blog-gmail-pdf.webp"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://amirultech.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://amirultech.vercel.app/#blog"}, {"@type": "ListItem", "position": 3, "name": "Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again", "item": "https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html"}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Amirul<span>Tech</span></a>
+      <a class="backlink" href="../index.html#blog">&larr; All articles</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <figure class="post-img"><img src="../assets/blog-gmail-pdf.webp" alt="Illustration of PDF documents flying from an overflowing email inbox along a glowing path into neat Drive folders and a spreadsheet index with a checkmark" width="800" height="450" loading="lazy" decoding="async" /><figcaption>PDF invoices leave the messy inbox on their own — renamed, filed in Drive and indexed in a Sheet.</figcaption></figure>
+    <div class="meta">
+      <span class="chip">AI Automation</span>
+      <span><time datetime="2026-11-08">Nov 8, 2026</time> &middot; 4 min read &middot; By Amirul Islam</span>
+    </div>
+    <h1>Gmail PDF Filtering: Never Dig Through Your Inbox for an Invoice Again</h1>
+    <p class="lede">Short answer: an n8n workflow watches Gmail, finds PDF invoices and receipts, renames them clearly and files them in Google Drive automatically — with a Google Sheet index, so you never dig through your inbox for a document again. How it works, and how to tell if you need it.</p>
+    <article class="body">
+          <div class="benefit">
+            <h2>The short answer</h2>
+            <p>Invoices, receipts and reports arrive in Gmail all month — and at tax time, someone has to hunt through hundreds of emails to find them. This workflow removes that job completely: every PDF is found, renamed and filed as it arrives.</p>
+            <p>It is a small automation, but it is the kind that saves a little time every single day and a lot of stress at the end of the month. The rest of this article shows exactly what it does, the ways to set it up, and the checks that show whether it is working.</p>
+          </div>
+          <h2>Why the inbox is the wrong filing cabinet</h2>
+          <p>Email is built for messages, not for records. A PDF invoice sitting inside an email thread is effectively hidden: to find it, someone has to remember roughly when it arrived, who sent it, and what the subject line said — then open emails one by one until it turns up.</p>
+          <p>Multiply that by a month of invoices, receipts and reports, and the end of the month becomes an excavation. The documents were never lost. They were just filed in the one place nobody can search properly.</p>
+          <h2>What it actually does for you</h2>
+          <ul>
+            <li><strong>Watches the inbox</strong> — n8n keeps an eye on Gmail for new emails with PDF attachments.</li>
+            <li><strong>Downloads the PDF</strong> the moment one arrives — no one has to notice the email first.</li>
+            <li><strong>Renames it properly</strong> — a clear, consistent pattern of date, sender and subject replaces whatever filename it arrived with.</li>
+            <li><strong>Files it in Google Drive</strong> — saved to the right folder automatically, not left in the thread.</li>
+            <li><strong>Builds a searchable index</strong> — a row is added to a Google Sheet with the date, sender, file name and Drive link, so every document can be found without opening a single email.</li>
+          </ul>
+          <h2>Ways to get it set up</h2>
+          <p>There are three common ways businesses handle this job:</p>
+          <p><strong>1. Gmail labels and manual filing.</strong> You label invoice emails and file the PDFs yourself. It works at very low volume — and it is still you doing the hunting, just with better labels.</p>
+          <p><strong>2. One-off freelancer setup.</strong> A freelancer builds the n8n workflow as a single job and hands it over — quick to start, but you own the upkeep afterwards.</p>
+          <p><strong>3. Done-for-you build.</strong> A specialist builds the workflow around your inbox — your naming pattern, your Drive folders, your Sheet index — tests it with real invoices, and stays accountable for keeping it working.</p>
+          <h2>What makes one setup different from another</h2>
+          <ul>
+            <li><strong>The naming pattern.</strong> A consistent pattern — date, sender, subject — is what makes files findable months later. PDFs saved under their original, random filenames are barely better than PDFs left in the inbox.</li>
+            <li><strong>The folder it files into.</strong> The right Drive folder, every time, without a human choosing. A workflow that dumps everything in one place has moved the mess, not removed it.</li>
+            <li><strong>The index.</strong> The Google Sheet row — date, sender, file name and Drive link — turns a folder of files into a searchable register. Without it, you have tidy storage and no map.</li>
+            <li><strong>What it watches for.</strong> Set up for the PDFs you actually receive — invoices, receipts, reports — rather than every attachment in the inbox, so the system files documents, not clutter.</li>
+          </ul>
+          <h2>How to tell if it is worth it</h2>
+          <p>Four checks before and after you set it up:</p>
+          <p><strong>1. Do the find-it test in your head.</strong> Pick a document from two months ago and imagine finding it now. If the honest answer involves scrolling through hundreds of emails, you already know the size of the problem.</p>
+          <p><strong>2. Check the index after a week.</strong> Open the Google Sheet. Every PDF that arrived should be there — date, sender, file name, working Drive link. If the index is complete, the system is doing the whole job, not half of it.</p>
+          <p><strong>3. Open a filed PDF.</strong> Is it in the right Drive folder, under a name you understand at a glance? The rename and the folder are where the time is saved — verify them, not just the fact that a file moved.</p>
+          <p><strong>4. Judge it at month end.</strong> The real test is the end of the month: documents ready, nothing to hunt for. A little time saved every day, and the stress gone when it matters.</p>
+          <h2>Common mistakes that waste the effort</h2>
+          <ul>
+            <li><strong>Keeping the original filenames.</strong> A PDF called whatever the sender named it is unfindable by pattern. The consistent rename — date, sender, subject — is not decoration; it is the system.</li>
+            <li><strong>Filing without an index.</strong> Files in Drive with no Sheet register means opening folders and guessing. The index row is what makes every document one search away.</li>
+            <li><strong>Watching every attachment.</strong> If the workflow files every attachment it sees, the Drive fills with clutter and the real invoices hide again. Point it at the documents that matter.</li>
+            <li><strong>Never checking the output.</strong> Run it on real invoices and open the results before you trust it. A workflow that files to the wrong folder fails quietly for months if nobody looks.</li>
+          </ul>
+          <h2>Checklist: before you start</h2>
+          <ul>
+            <li>List the documents you hunt for most — invoices, receipts, reports.</li>
+            <li>Decide the naming pattern: date, sender and subject, used every time.</li>
+            <li>Decide the Drive folder structure before the workflow is built.</li>
+            <li>Set up the Google Sheet index: date, sender, file name and Drive link.</li>
+            <li>Point the workflow at PDF attachments in Gmail — the documents that matter.</li>
+            <li>Test it with real invoices and open the filed results.</li>
+            <li>Check the index is complete after the first week.</li>
+            <li>Decide how you will judge it: month end, with nothing left to hunt for.</li>
+          </ul>
+          <h2>How AmirulTech can help</h2>
+          <p>This is one of the small, high-value workflows I build at AmirulTech: n8n watches your Gmail, downloads each PDF invoice or receipt, renames it with a consistent date–sender–subject pattern, files it in the right Google Drive folder, and logs it in a Google Sheet index.</p>
+          <p>If your month end means digging through your inbox for documents, start with a free audit. Tell me which documents you hunt for most, and I will map out the filing workflow around your inbox and your Drive.</p>
+    </article>
+    <div class="author">
+      <img src="../assets/profile.jpg" alt="Portrait of Amirul Islam, Web Developer and AI Automation Specialist" width="56" height="56" loading="lazy" />
+      <div>
+        <div class="n">Amirul Islam</div>
+        <div class="r">Web Developer &amp; AI Automation Specialist — Rangpur, Bangladesh. WordPress, n8n automation, AI agents and API integration.</div>
+      </div>
+    </div>
+    <section class="cta" aria-label="Start a project">
+      <h2>Want this kind of automation or website for your business?</h2>
+      <p>Tell me which task takes most of your time, or send your website link — I will suggest a simple, practical place to start.</p>
+      <a class="btn" href="../index.html#contact">Start a Project</a>
+      <a class="btn ghost" href="../index.html#blog">More articles</a>
+    </section>
+    <nav class="pager" aria-label="More articles"><a href="wordpress-business-websites.html"><span class="lbl">Previous article</span>WordPress for Business Websites: Fast, Flexible and Built to Convert</a><a class="next" href="n8n-basics-triggers-nodes.html"><span class="lbl">Next article</span>n8n Basics: Triggers, Nodes and Your First Workflow</a></nav>
+  </main>
+  <footer>
+    <div class="wrap">&copy; 2026 Amirul Islam (AmirulTech) &middot; <a href="../index.html">Homepage</a> &middot; <a href="../index.html#blog">Blog</a> &middot; <a href="../index.html#services">Services</a> &middot; <a href="../index.html#contact">Contact</a></div>
+  </footer>
+</body>
+</html>

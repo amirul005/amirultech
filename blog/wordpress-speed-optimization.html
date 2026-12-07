@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordPress Speed Optimization: Make Your Website Load Faster | AmirulTech — Amirul Islam</title>
+  <meta name="description" content="Short answer: measure with PageSpeed Insights first, then fix in order — images, caching, plugin weight, hosting and updates — and measure again. The practical checklist I use on every project, what makes one site slower than another, and how to tell if yours is actually faster." />
+  <meta name="author" content="Amirul Islam" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://amirultech.vercel.app/blog/wordpress-speed-optimization.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AmirulTech — Amirul Islam" />
+  <meta property="og:title" content="WordPress Speed Optimization: Make Your Website Load Faster | AmirulTech" />
+  <meta property="og:description" content="Short answer: measure with PageSpeed Insights first, then fix in order — images, caching, plugin weight, hosting and updates — and measure again. The practical checklist I use on every project, what makes one site slower than another, and how to tell if yours is actually faster." />
+  <meta property="og:url" content="https://amirultech.vercel.app/blog/wordpress-speed-optimization.html" />
+  <meta property="og:image" content="https://amirultech.vercel.app/assets/blog-wordpress-speed.webp" />
+  <meta property="article:published_time" content="2026-11-24" />
+  <meta property="article:author" content="Amirul Islam" />
+  <meta property="article:section" content="WordPress" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WordPress Speed Optimization: Make Your Website Load Faster | AmirulTech" />
+  <meta name="twitter:description" content="Short answer: measure with PageSpeed Insights first, then fix in order — images, caching, plugin weight, hosting and updates — and measure again. The practical checklist I use on every project, what makes one site slower than another, and how to tell if yours is actually faster." />
+  <meta name="twitter:image" content="https://amirultech.vercel.app/assets/blog-wordpress-speed.webp" />
+  <link rel="icon" href="../assets/favicon.png" type="image/png" />
+  <script>!function(){try{var e=localStorage.getItem("theme");("dark"===e||!e&&window.matchMedia("(prefers-color-scheme: dark)").matches)&&document.documentElement.classList.add("dark")}catch(e){}}();</script>
+  <style>
+:root{--primary:#2563EB;--secondary:#06B6D4;--ink:#0F172A;--body:#334155;--muted:#64748B;--bg:#F8FAFC;--surface:#FFFFFF;--border:#E2E8F0;color-scheme:light}
+.dark{--ink:#F8FAFC;--body:#CBD5E1;--muted:#94A3B8;--bg:#0F172A;--surface:#1E293B;--border:#334155;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/fonts/inter.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600 800;font-display:swap;src:url(../assets/fonts/montserrat.woff2) format('woff2')}
+h1,h2{font-family:'Montserrat','Inter',system-ui,sans-serif;color:var(--ink);line-height:1.25;letter-spacing:-0.01em}
+a{color:var(--primary)}
+.dark a{color:var(--secondary)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--border);background:var(--surface)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.brand span{color:var(--primary)}
+.backlink{font-size:.9rem;font-weight:600;text-decoration:none}
+.hero{border-radius:20px;margin:28px 0 8px;padding:44px 24px;display:flex;align-items:center;justify-content:center;color:#fff}
+.hero svg{width:72px;height:72px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 10px;font-size:.85rem;color:var(--muted)}
+.chip{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 10px;border-radius:999px;background:rgba(37,99,235,.1);color:var(--primary)}
+.dark .chip{color:var(--secondary)}
+h1{font-size:2rem;margin:6px 0 14px}
+@media(min-width:640px){h1{font-size:2.5rem}}
+.lede{font-size:1.08rem;color:var(--muted);margin:0 0 8px}
+figure.post-img{margin:26px 0 6px}
+figure.post-img img{display:block;width:100%;max-width:100%;height:auto;border-radius:16px}
+figure.post-img figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+article.body h2{font-size:1.35rem;margin:34px 0 10px}
+article.body p{margin:0 0 16px;font-size:1.02rem}
+article.body strong{color:var(--ink)}
+article.body ul{margin:0 0 16px;padding-left:22px}
+article.body li{margin:0 0 8px;font-size:1.02rem}
+.benefit{margin:26px 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 24px}
+.benefit h2{margin:0 0 10px;font-size:1.2rem}
+.benefit p{margin:0 0 10px}
+.benefit p:last-child{margin-bottom:0}
+.cta{margin:40px 0 8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+.cta h2{margin:0 0 8px;font-size:1.25rem}
+.cta p{margin:0 0 16px}
+.btn{display:inline-block;background:var(--primary);color:#fff !important;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:10px;margin-right:10px}
+.btn.ghost{background:transparent;color:var(--primary) !important;border:1px solid var(--border)}
+.author{display:flex;gap:14px;align-items:center;margin:28px 0 0;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 24px}
+.author img{width:56px;height:56px;border-radius:999px;object-fit:cover}
+.author .n{font-weight:700;color:var(--ink)}
+.author .r{font-size:.88rem;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 44px}
+.pager a{flex:1;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:.9rem;font-weight:600}
+.pager a.next{text-align:right}
+.pager .lbl{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:4px}
+footer{border-top:1px solid var(--border);padding:22px 0 34px;font-size:.88rem;color:var(--muted)}
+footer a{text-decoration:none;font-weight:600}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "WordPress Speed Optimization: Make Your Website Load Faster", "description": "Short answer: measure with PageSpeed Insights first, then fix in order \u2014 images, caching, plugin weight, hosting and updates \u2014 and measure again. The practical checklist I use on every project, what makes one site slower than another, and how to tell if yours is actually faster.", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "articleSection": "WordPress", "inLanguage": "en", "url": "https://amirultech.vercel.app/blog/wordpress-speed-optimization.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://amirultech.vercel.app/blog/wordpress-speed-optimization.html"}, "author": {"@type": "Person", "@id": "https://amirultech.vercel.app/#person", "name": "Amirul Islam", "url": "https://amirultech.vercel.app/"}, "publisher": {"@type": "Organization", "@id": "https://amirultech.vercel.app/#organization", "name": "AmirulTech", "url": "https://amirultech.vercel.app/"}, "image": "https://amirultech.vercel.app/assets/blog-wordpress-speed.webp"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://amirultech.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://amirultech.vercel.app/#blog"}, {"@type": "ListItem", "position": 3, "name": "WordPress Speed Optimization: Make Your Website Load Faster", "item": "https://amirultech.vercel.app/blog/wordpress-speed-optimization.html"}]}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Amirul<span>Tech</span></a>
+      <a class="backlink" href="../index.html#blog">&larr; All articles</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <figure class="post-img"><img src="../assets/blog-wordpress-speed.webp" alt="Illustration of a speedometer needle in the green zone beside a smartphone loading a website fast with a rocket and shrinking image icons, for WordPress speed optimization" width="800" height="450" loading="lazy" decoding="async" /><figcaption>A faster WordPress site: speed in the green, images optimized, pages loading instantly on mobile.</figcaption></figure>
+    <div class="meta">
+      <span class="chip">WordPress</span>
+      <span><time datetime="2026-11-24">Nov 24, 2026</time> &middot; 7 min read &middot; By Amirul Islam</span>
+    </div>
+    <h1>WordPress Speed Optimization: Make Your Website Load Faster</h1>
+    <p class="lede">Short answer: measure with PageSpeed Insights first, then fix in order — images, caching, plugin weight, hosting and updates — and measure again. The practical checklist I use on every project, what makes one site slower than another, and how to tell if yours is actually faster.</p>
+    <article class="body">
+          <div class="benefit">
+            <h2>The short answer</h2>
+            <p>If your WordPress website takes more than a few seconds to open, most visitors will not wait. They tap back, open a competitor, and you lose the enquiry or the sale — often without ever knowing it happened. Speed is not a technical detail; it is the first impression of your business.</p>
+            <p>The good news: almost every slow WordPress site is slowed by the same short list of causes, and they can be fixed in a sensible order — measure, fix images, set up caching, lighten plugins, check hosting, keep everything updated, then measure again. The rest of this article is that order, explained.</p>
+          </div>
+          <h2>Why speed matters for visitors and for Google</h2>
+          <p>People browse on phones, often on slow mobile connections. A fast page feels trustworthy and professional; a slow page feels broken. Google knows this, which is why page experience — including loading speed — is part of how it ranks websites.</p>
+          <p>A slow site can still rank, but it starts every search with a disadvantage, and visitors who do arrive are less likely to contact you or buy. Speed work is therefore not maintenance — it is the difference between a website that brings work in and one that quietly leaks it.</p>
+          <h2>What speed optimization actually involves</h2>
+          <p>Work through the causes in this order — it is the order I use on every project:</p>
+          <ul>
+            <li><strong>Measure first</strong> — PageSpeed Insights tests the real mobile experience and lists specific issues in order. The Core Web Vitals to watch are LCP (how fast the main content appears — aim for 2.5 seconds or less), INP (how quickly the page responds to a tap or click — aim for 200 milliseconds or less) and CLS (whether the layout jumps while loading — aim for 0.1 or less). GTmetrix is a useful second opinion, with a waterfall view of exactly which files load slowly.</li>
+            <li><strong>Optimize images — usually the biggest win</strong> — resize images to the size they actually display at, compress them (plugins like ShortPixel or Imagify, or a free tool like TinyPNG), and use modern formats such as WebP where possible. Lazy-load images below the fold, and set the hero image to load eagerly, because that image is your LCP.</li>
+            <li><strong>Turn on caching</strong> — a caching plugin (for example WP Rocket, LiteSpeed Cache on LiteSpeed servers, or W3 Total Cache) saves a ready-made copy of each page and serves that instead of rebuilding it from the database on every visit. Add browser caching for returning visitors, and a CDN such as Cloudflare if your audience is spread across different places.</li>
+            <li><strong>Keep plugins light</strong> — remove plugins you no longer use (deactivate and delete), replace several single-purpose plugins with one well-built tool where you can, avoid running two plugins that do the same job, and be careful with heavy page-builder add-ons, sliders and pop-up tools that load on every page.</li>
+            <li><strong>Choose good hosting</strong> — SSD or NVMe storage, a recent PHP version (PHP 8.2 or newer is noticeably faster than old versions), enough memory for WordPress and WooCommerce, and a server location close to most of your visitors. Managed WordPress hosting adds built-in caching, updates and support that usually save time and trouble.</li>
+            <li><strong>Stay updated</strong> — update WordPress core, your theme and your plugins regularly and safely: take a backup first, update one group at a time on a busy or WooCommerce site, and check the key pages afterwards. Delete themes you do not use (keep the default theme as a fallback), and clear out old post revisions and transients from the database from time to time.</li>
+          </ul>
+          <h2>Ways to get your site optimized</h2>
+          <p>There are three common ways site owners get this done:</p>
+          <p><strong>1. Work through the checklist yourself.</strong> Measure, fix images, set up caching, clean up plugins, check hosting. The order in this article is the whole method — start at the top and work down.</p>
+          <p><strong>2. One-off optimization job.</strong> A specialist runs the full checklist on your site as a single project — measure, fix, measure again — and hands back a faster site with the before-and-after scores.</p>
+          <p><strong>3. Ongoing care.</strong> Optimization plus regular updates, backups and checks, handled for you — because speed drifts as plugins, content and hosting change, and staying fast is a habit, not an event.</p>
+          <h2>What makes one site slower than another</h2>
+          <ul>
+            <li><strong>Image weight.</strong> On most WordPress sites I check, heavy images are the number one cause of a slow homepage — a photo uploaded straight from a phone can be several megabytes when the page only needs a fraction of that.</li>
+            <li><strong>Caching — or the lack of it.</strong> Without caching, WordPress rebuilds every page from the database on every visit — slow and wasteful. With it, visitors get a ready-made copy. Few single changes make a bigger difference.</li>
+            <li><strong>Plugin weight, not plugin count.</strong> I do not follow a magic plugin count — what matters is weight and quality. One heavy slider loading on every page slows a site more than several light plugins doing real work.</li>
+            <li><strong>The hosting underneath.</strong> Very cheap shared hosting packs many websites onto one server, and your site slows down whenever a neighbour gets busy. No plugin can fully fix slow hosting.</li>
+            <li><strong>How current the site is.</strong> Outdated core, theme and plugins carry older, slower code — and updates regularly include performance improvements, not just security fixes.</li>
+          </ul>
+          <h2>How to tell if it is worth it</h2>
+          <p>Five checks as you work:</p>
+          <p><strong>1. Measure before you touch anything.</strong> Run your homepage and your most important inner page through PageSpeed Insights and note the Core Web Vitals. Without a before score, &ldquo;faster&rdquo; is a feeling, not a result.</p>
+          <p><strong>2. Fix the biggest issue first.</strong> The report lists problems in order, so you fix the biggest problem first instead of changing things at random. Work from the top of the list.</p>
+          <p><strong>3. Re-measure after each group of fixes.</strong> Images done? Measure. Caching on? Measure. If your scores stay poor after image and caching fixes, hosting is the next place to look — the numbers tell you where to go next.</p>
+          <p><strong>4. Test the site like a visitor afterwards.</strong> After any clean-up, check contact forms, checkout and menus properly before calling it done. A fast site with a broken form has traded one lost enquiry for another.</p>
+          <p><strong>5. Judge it on the phone experience.</strong> Mobile scores are what matter most — that is how most visitors arrive, and PageSpeed tests the real mobile experience. A strong desktop score with a struggling mobile score is not a finished job.</p>
+          <h2>Common mistakes that waste the effort</h2>
+          <ul>
+            <li><strong>Guessing instead of measuring.</strong> Never guess where the problem is. Changing settings at random without a PageSpeed report wastes hours and can make things worse — the report names the problems in order.</li>
+            <li><strong>Leaving images heavy.</strong> Uploading phone photos at full size and skipping compression, WebP and lazy loading keeps the biggest cause of slowness in place while smaller things get polished.</li>
+            <li><strong>Lazy-loading the hero image.</strong> Images below the fold should wait; the hero image is your LCP and must load eagerly. Getting this backwards slows the exact moment visitors judge.</li>
+            <li><strong>Hoarding plugins.</strong> Leaving unused plugins installed, running two that do the same job, or loading heavy add-ons on every page adds weight to every single visit.</li>
+            <li><strong>Updating everything at once, with no backup.</strong> On a busy or WooCommerce site, update one group at a time after a backup, and check the key pages afterwards. The careless version of this step is how fast sites become broken sites.</li>
+          </ul>
+          <h2>Checklist: speed optimization in order</h2>
+          <ul>
+            <li>Run PageSpeed Insights on your homepage and most important inner page; note LCP, INP and CLS.</li>
+            <li>Resize and compress images; use WebP where possible.</li>
+            <li>Lazy-load images below the fold; set the hero image to load eagerly.</li>
+            <li>Turn on page caching and browser caching; add a CDN such as Cloudflare if your audience is spread out.</li>
+            <li>Delete plugins you no longer use; remove duplicates and heavy every-page add-ons.</li>
+            <li>Check hosting: SSD or NVMe storage, PHP 8.2 or newer, enough memory, server near your visitors.</li>
+            <li>Back up, then update WordPress core, theme and plugins — one group at a time, checking key pages after.</li>
+            <li>Delete unused themes (keep the default as a fallback) and clear old revisions and transients.</li>
+            <li>Measure again and compare with your starting scores.</li>
+          </ul>
+          <h2>How AmirulTech can help</h2>
+          <p>This is the checklist I work through at AmirulTech on every optimization: measure with PageSpeed Insights, fix images first, set up caching, remove heavy or unused plugins, check the hosting and PHP version, update safely — then measure again, so you can see the difference in numbers, not just feel it.</p>
+          <p>If your website feels slow and you are not sure where to start, start with a free audit. Send me your website link, and I will check what is actually slowing it down and optimize it properly — images, caching, plugins and hosting setup — so your visitors get a fast site and Google gets the signals it wants to see.</p>
+    </article>
+    <div class="author">
+      <img src="../assets/profile.jpg" alt="Portrait of Amirul Islam, Web Developer and AI Automation Specialist" width="56" height="56" loading="lazy" />
+      <div>
+        <div class="n">Amirul Islam</div>
+        <div class="r">Web Developer &amp; AI Automation Specialist — Rangpur, Bangladesh. WordPress, n8n automation, AI agents and API integration.</div>
+      </div>
+    </div>
+    <section class="cta" aria-label="Start a project">
+      <h2>Want this kind of automation or website for your business?</h2>
+      <p>Tell me which task takes most of your time, or send your website link — I will suggest a simple, practical place to start.</p>
+      <a class="btn" href="../index.html#contact">Start a Project</a>
+      <a class="btn ghost" href="../index.html#blog">More articles</a>
+    </section>
+    <nav class="pager" aria-label="More articles"><a href="ai-automation-small-business.html"><span class="lbl">Previous article</span>AI Automation for Small Businesses: 5 Easy Steps to Get Started</a><a class="next" href="whatsapp-ai-sales-agent.html"><span class="lbl">Next article</span>WhatsApp AI Sales Agent: Answer Customers While You Sleep</a></nav>
+  </main>
+  <footer>
+    <div class="wrap">&copy; 2026 Amirul Islam (AmirulTech) &middot; <a href="../index.html">Homepage</a> &middot; <a href="../index.html#blog">Blog</a> &middot; <a href="../index.html#services">Services</a> &middot; <a href="../index.html#contact">Contact</a></div>
+  </footer>
+</body>
+</html>
