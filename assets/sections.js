@@ -86,3 +86,76 @@ const counters=document.querySelectorAll(".counter");let countersAnimated=!1;fun
       .finally(function () { if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; } });
   });
 })();
+
+// Client reviews: load approved reviews from the Google Sheet (Apps Script)
+// and submit new reviews (saved as Pending + emailed to Amirul).
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbwBJpZ5h9iSyD0Pk-ZDGPzEbnqHfh5oF4WczxsbIolaiAxJsbHN_b6DMOE0Z9aVPA-V/exec";
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function stars(n) { var s = ""; for (var i = 1; i <= 5; i++) s += i <= n ? "★" : "☆"; return s; }
+  var grid = document.getElementById("reviews-grid");
+  var loading = document.getElementById("reviews-loading");
+  var empty = document.getElementById("reviews-empty");
+  if (grid) {
+    fetch(API).then(function (r) { return r.json(); }).then(function (d) {
+      var list = (d && d.reviews) || [];
+      if (loading) loading.classList.add("hidden");
+      if (!list.length) { if (empty) empty.classList.remove("hidden"); return; }
+      grid.innerHTML = list.map(function (rv) {
+        var init = (rv.name || "?").trim().charAt(0).toUpperCase();
+        var meta = [rv.service, rv.date].filter(Boolean).join(" · ");
+        return '<article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm"><div class="flex items-center gap-3 mb-3"><span class="flex items-center justify-center w-11 h-11 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-bold text-lg">' + esc(init) + '</span><div><h3 class="font-bold text-dark dark:text-white leading-tight">' + esc(rv.name) + '</h3>' + (meta ? '<p class="text-xs text-slate-500 dark:text-slate-400">' + esc(meta) + '</p>' : '') + '</div></div><p class="text-amber-400 text-lg leading-none mb-3" aria-label="' + (rv.rating || 5) + ' out of 5 stars">' + stars(rv.rating || 5) + '</p><p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">' + esc(rv.review) + '</p></article>';
+      }).join("");
+    }).catch(function () { if (loading) loading.textContent = "Reviews could not be loaded right now — please try again later."; });
+  }
+  var starWrap = document.getElementById("review-stars");
+  var ratingInput = document.getElementById("review-rating");
+  function paintStars(n) {
+    if (!starWrap) return;
+    starWrap.querySelectorAll(".review-star").forEach(function (b) {
+      var v = parseInt(b.getAttribute("data-rating"), 10);
+      b.classList.toggle("text-amber-400", v <= n);
+      b.classList.toggle("text-slate-300", v > n);
+      b.classList.toggle("dark:text-slate-600", v > n);
+    });
+  }
+  if (starWrap) {
+    starWrap.querySelectorAll(".review-star").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = parseInt(b.getAttribute("data-rating"), 10);
+        if (ratingInput) ratingInput.value = String(v);
+        paintStars(v);
+      });
+    });
+    paintStars(5);
+  }
+  var form = document.getElementById("review-form");
+  if (form) {
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var name = form.querySelector("#review-name");
+      var service = form.querySelector("#review-service");
+      var text = form.querySelector("#review-text");
+      var success = document.getElementById("review-success");
+      var note = document.getElementById("review-note");
+      var ok = true;
+      form.querySelectorAll(".review-error").forEach(function (el) { el.classList.add("hidden"); });
+      form.querySelectorAll("input, select, textarea").forEach(function (el) { el.classList.remove("border-red-500"); });
+      if (!name.value.trim()) { name.classList.add("border-red-500"); name.nextElementSibling.classList.remove("hidden"); ok = false; }
+      if (!text.value.trim()) { text.classList.add("border-red-500"); text.nextElementSibling.classList.remove("hidden"); ok = false; }
+      if (!ok) return;
+      var btn = form.querySelector('button[type="submit"]');
+      var btnHtml = btn ? btn.innerHTML : "";
+      if (success) success.classList.add("hidden");
+      if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+      fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ name: name.value.trim(), service: service ? service.value : "", rating: ratingInput ? parseInt(ratingInput.value, 10) : 5, review: text.value.trim() }) })
+        .then(function (r) { return r.json(); }).then(function (d) {
+          if (!d.ok) throw new Error(d.error || "Send failed");
+          form.reset(); if (ratingInput) ratingInput.value = "5"; paintStars(5);
+          if (success) success.classList.remove("hidden");
+        })
+        .catch(function () { if (note) note.textContent = "Sorry — your review could not be sent. Please try again."; })
+        .finally(function () { if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; } });
+    });
+  }
+})();

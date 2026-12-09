@@ -1549,6 +1549,66 @@
     </div>
   </div>
 
+  <!-- ========== CLIENT REVIEWS ========== -->
+  <section id="reviews" class="py-20 md:py-28" aria-label="Client reviews for Amirul Islam">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <p class="text-primary dark:text-secondary font-semibold text-sm uppercase tracking-wider mb-2">Client Reviews</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-dark dark:text-white mb-4">What Clients Say</h2>
+        <p class="text-slate-600 dark:text-slate-400">Real reviews from businesses I have worked with. Every review below was submitted by a client and is shown here only after I approve it.</p>
+      </div>
+
+      <p id="reviews-loading" class="text-center text-slate-500 dark:text-slate-400 mb-10">Loading reviews…</p>
+      <p id="reviews-empty" class="hidden text-center text-slate-500 dark:text-slate-400 mb-10">No reviews yet — be the first to share your experience below.</p>
+      <div id="reviews-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14"></div>
+
+      <!-- Leave a review -->
+      <div id="review-form-card" class="max-w-2xl mx-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg shadow-slate-200/50 dark:shadow-none p-6 sm:p-8">
+        <h3 class="text-xl font-bold text-dark dark:text-white mb-1">Leave a Review</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Worked with me? Tell others about your experience. Your review will appear above after I approve it.</p>
+        <form id="review-form" novalidate>
+          <div class="grid sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="review-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your name *</label>
+              <input type="text" id="review-name" name="name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition" placeholder="Your name" />
+              <p class="review-error text-xs text-red-500 mt-1 hidden">Please enter your name</p>
+            </div>
+            <div>
+              <label for="review-service" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Service</label>
+              <select id="review-service" name="service" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition">
+                <option>WordPress Website</option>
+                <option>WooCommerce Store</option>
+                <option>AI Automation</option>
+                <option>n8n Workflow</option>
+                <option>SEO</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-4">
+            <span class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Rating *</span>
+            <div class="flex items-center gap-1" id="review-stars" role="radiogroup" aria-label="Your rating">
+              <button type="button" data-rating="1" aria-label="1 star" class="review-star text-2xl text-amber-400 hover:scale-110 transition">★</button>
+              <button type="button" data-rating="2" aria-label="2 stars" class="review-star text-2xl text-amber-400 hover:scale-110 transition">★</button>
+              <button type="button" data-rating="3" aria-label="3 stars" class="review-star text-2xl text-amber-400 hover:scale-110 transition">★</button>
+              <button type="button" data-rating="4" aria-label="4 stars" class="review-star text-2xl text-amber-400 hover:scale-110 transition">★</button>
+              <button type="button" data-rating="5" aria-label="5 stars" class="review-star text-2xl text-amber-400 hover:scale-110 transition">★</button>
+            </div>
+            <input type="hidden" id="review-rating" value="5" />
+          </div>
+          <div class="mb-5">
+            <label for="review-text" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your review *</label>
+            <textarea id="review-text" name="review" required rows="4" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-dark dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition resize-y" placeholder="How was working with Amirul?"></textarea>
+            <p class="review-error text-xs text-red-500 mt-1 hidden">Please write your review</p>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold shadow-lg shadow-cyan-500/25 transition hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0">Submit Review</button>
+          <p id="review-success" class="hidden text-sm text-green-600 dark:text-green-400 font-medium mt-4">Thank you! Your review has been received — it will appear here after approval.</p>
+          <p id="review-note" class="text-xs text-slate-500 dark:text-slate-400 mt-3">Your review is saved to Amirul's sheet and sent to him for approval before it appears here.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== BLOG ========== -->
   <section id="blog" class="py-20 md:py-28 bg-slate-50 dark:bg-slate-900/40" aria-label="AmirulTech blog: AI automation, n8n workflow and WordPress articles">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
