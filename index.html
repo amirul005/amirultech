@@ -76,7 +76,7 @@
        markup). The webfont builds kept arriving as empty boxes in the
        browser: the published page rewrites the stylesheet's webfont URLs,
        so the font files never loaded. Inline SVG needs no font file at all. -->
-  <style>.fa-ic{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;flex:none}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/inter.woff2) format('woff2')}@font-face{font-family:'Montserrat';font-style:normal;font-weight:600 800;font-display:swap;src:url(assets/fonts/montserrat.woff2) format('woff2')}</style>
+  <style>.fa-ic{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;flex:none}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/inter.woff2) format('woff2')}@font-face{font-family:'Montserrat';font-style:normal;font-weight:600 800;font-display:swap;src:url(assets/fonts/montserrat.woff2) format('woff2')}.text-yellow-400{color:#facc15}.text-cyan-600{color:#0891b2}.dark\:text-cyan-400:is(.dark *){color:#22d3ee}.dark\:text-slate-600:is(.dark *){color:#475569}.bg-cyan-500\/15{background-color:rgba(6,182,212,.15)}</style>
 
   <!-- Tailwind utilities, pre-built and inlined: the Play CDN's runtime
        compiler was the page's biggest speed blocker, so it is gone. -->
@@ -1591,11 +1591,11 @@
           <div class="mb-4">
             <span class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Rating *</span>
             <div class="flex items-center gap-1" id="review-stars" role="radiogroup" aria-label="Your rating">
-              <button type="button" data-rating="1" aria-label="1 star" class="review-star text-2xl text-amber-400 hover:scale-110 transition">★</button>
-              <button type="button" data-rating="2" aria-label="2 stars" class="review-star text-2xl text-amber-400 hover:scale-110 transition">★</button>
-              <button type="button" data-rating="3" aria-label="3 stars" class="review-star text-2xl text-amber-400 hover:scale-110 transition">★</button>
-              <button type="button" data-rating="4" aria-label="4 stars" class="review-star text-2xl text-amber-400 hover:scale-110 transition">★</button>
-              <button type="button" data-rating="5" aria-label="5 stars" class="review-star text-2xl text-amber-400 hover:scale-110 transition">★</button>
+              <button type="button" data-rating="1" aria-label="1 star" class="review-star text-2xl text-yellow-400 hover:scale-110 transition">★</button>
+              <button type="button" data-rating="2" aria-label="2 stars" class="review-star text-2xl text-yellow-400 hover:scale-110 transition">★</button>
+              <button type="button" data-rating="3" aria-label="3 stars" class="review-star text-2xl text-yellow-400 hover:scale-110 transition">★</button>
+              <button type="button" data-rating="4" aria-label="4 stars" class="review-star text-2xl text-yellow-400 hover:scale-110 transition">★</button>
+              <button type="button" data-rating="5" aria-label="5 stars" class="review-star text-2xl text-yellow-400 hover:scale-110 transition">★</button>
             </div>
             <input type="hidden" id="review-rating" value="5" />
           </div>

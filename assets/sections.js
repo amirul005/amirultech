@@ -108,7 +108,7 @@ const counters=document.querySelectorAll(".counter");let countersAnimated=!1;fun
       grid.innerHTML = list.map(function (rv) {
         var init = (rv.name || "?").trim().charAt(0).toUpperCase();
         var meta = [rv.service, rv.date].filter(Boolean).join(" · ");
-        return '<article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm"><div class="flex items-center gap-3 mb-3"><span class="flex items-center justify-center w-11 h-11 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-bold text-lg">' + esc(init) + '</span><div><h3 class="font-bold text-dark dark:text-white leading-tight">' + esc(rv.name) + '</h3>' + (meta ? '<p class="text-xs text-slate-500 dark:text-slate-400">' + esc(meta) + '</p>' : '') + '</div></div><p class="text-amber-400 text-lg leading-none mb-3" aria-label="' + (rv.rating || 5) + ' out of 5 stars">' + stars(rv.rating || 5) + '</p><p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">' + esc(rv.review) + '</p></article>';
+        return '<article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm"><div class="flex items-center gap-3 mb-3"><span class="flex items-center justify-center w-11 h-11 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-bold text-lg">' + esc(init) + '</span><div><h3 class="font-bold text-dark dark:text-white leading-tight">' + esc(rv.name) + '</h3>' + (meta ? '<p class="text-xs text-slate-500 dark:text-slate-400">' + esc(meta) + '</p>' : '') + '</div></div><p class="text-yellow-400 text-lg leading-none mb-3" aria-label="' + (rv.rating || 5) + ' out of 5 stars">' + stars(rv.rating || 5) + '</p><p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">' + esc(rv.review) + '</p></article>';
       }).join("");
     }).catch(function () { if (loading) loading.textContent = "Reviews could not be loaded right now — please try again later."; });
   }
@@ -119,7 +119,7 @@ const counters=document.querySelectorAll(".counter");let countersAnimated=!1;fun
     if (!starWrap) return;
     starWrap.querySelectorAll(".review-star").forEach(function (b) {
       var v = parseInt(b.getAttribute("data-rating"), 10);
-      b.classList.toggle("text-amber-400", v <= n);
+      b.classList.toggle("text-yellow-400", v <= n);
       b.classList.toggle("text-slate-300", v > n);
       b.classList.toggle("dark:text-slate-600", v > n);
     });
