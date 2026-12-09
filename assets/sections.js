@@ -87,8 +87,10 @@ const counters=document.querySelectorAll(".counter");let countersAnimated=!1;fun
   });
 })();
 
-// Client reviews: load approved reviews from the Google Sheet (Apps Script)
-// and submit new reviews (saved as Pending + emailed to Amirul).
+// Client reviews: load all reviews from the Google Sheet (Apps Script)
+// and submit new reviews (saved to the sheet + emailed to Amirul).
+// Every submitted review shows on the site right away; Amirul removes
+// one by deleting its row in the sheet.
 (function () {
   var API = "https://script.google.com/macros/s/AKfycbwBJpZ5h9iSyD0Pk-ZDGPzEbnqHfh5oF4WczxsbIolaiAxJsbHN_b6DMOE0Z9aVPA-V/exec";
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -96,11 +98,13 @@ const counters=document.querySelectorAll(".counter");let countersAnimated=!1;fun
   var grid = document.getElementById("reviews-grid");
   var loading = document.getElementById("reviews-loading");
   var empty = document.getElementById("reviews-empty");
-  if (grid) {
+  function loadReviews() {
+    if (!grid) return;
     fetch(API).then(function (r) { return r.json(); }).then(function (d) {
       var list = (d && d.reviews) || [];
       if (loading) loading.classList.add("hidden");
-      if (!list.length) { if (empty) empty.classList.remove("hidden"); return; }
+      if (!list.length) { if (empty) empty.classList.remove("hidden"); grid.innerHTML = ""; return; }
+      if (empty) empty.classList.add("hidden");
       grid.innerHTML = list.map(function (rv) {
         var init = (rv.name || "?").trim().charAt(0).toUpperCase();
         var meta = [rv.service, rv.date].filter(Boolean).join(" · ");
@@ -108,6 +112,7 @@ const counters=document.querySelectorAll(".counter");let countersAnimated=!1;fun
       }).join("");
     }).catch(function () { if (loading) loading.textContent = "Reviews could not be loaded right now — please try again later."; });
   }
+  loadReviews();
   var starWrap = document.getElementById("review-stars");
   var ratingInput = document.getElementById("review-rating");
   function paintStars(n) {
@@ -152,7 +157,8 @@ const counters=document.querySelectorAll(".counter");let countersAnimated=!1;fun
         .then(function (r) { return r.json(); }).then(function (d) {
           if (!d.ok) throw new Error(d.error || "Send failed");
           form.reset(); if (ratingInput) ratingInput.value = "5"; paintStars(5);
-          if (success) success.classList.remove("hidden");
+          if (success) { success.textContent = "Thank you! Your review is now live on the website."; success.classList.remove("hidden"); }
+          loadReviews();
         })
         .catch(function () { if (note) note.textContent = "Sorry — your review could not be sent. Please try again."; })
         .finally(function () { if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; } });
