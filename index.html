@@ -76,7 +76,7 @@
        markup). The webfont builds kept arriving as empty boxes in the
        browser: the published page rewrites the stylesheet's webfont URLs,
        so the font files never loaded. Inline SVG needs no font file at all. -->
-  <style>.fa-ic{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;flex:none}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/inter.woff2) format('woff2')}@font-face{font-family:'Montserrat';font-style:normal;font-weight:600 800;font-display:swap;src:url(assets/fonts/montserrat.woff2) format('woff2')}.text-yellow-400{color:#facc15}.text-cyan-600{color:#0891b2}.dark\:text-cyan-400:is(.dark *){color:#22d3ee}.dark\:text-slate-600:is(.dark *){color:#475569}.bg-cyan-500\/15{background-color:rgba(6,182,212,.15)}</style>
+  <style>.fa-ic{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;flex:none}@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/inter.woff2) format('woff2')}@font-face{font-family:'Montserrat';font-style:normal;font-weight:600 800;font-display:swap;src:url(assets/fonts/montserrat.woff2) format('woff2')}.text-yellow-400{color:#facc15}.text-cyan-600{color:#0891b2}.dark\:text-cyan-400:is(.dark *){color:#22d3ee}.dark\:text-slate-600:is(.dark *){color:#475569}.bg-cyan-500\/15{background-color:rgba(6,182,212,.15)}.bg-white\/20{background-color:rgba(255,255,255,.2)}</style>
 
   <!-- Tailwind utilities, pre-built and inlined: the Play CDN's runtime
        compiler was the page's biggest speed blocker, so it is gone. -->
@@ -1507,6 +1507,9 @@
             </div>
           </div>
         </article>
+      </div>
+      <div class="text-center mt-10">
+        <button id="portfolio-more-btn" type="button" class="hidden inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold shadow-lg shadow-cyan-500/25 transition hover:-translate-y-0.5">Load More Projects <span id="portfolio-more-count" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-white/20"></span></button>
       </div>
     </div>
   </section>
