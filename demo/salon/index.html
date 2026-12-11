@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Live demo of a beauty salon website with services, prices and online booking, built by AmirulTech.">
+<title>Glow Studio Salon — Demo Website by AmirulTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#b76e79;--rose-dark:#96555f;--cream:#fdf8f4;--blush:#f7e8e4;--ink:#3a2a2e;--muted:#8a7378}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--ink)}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.sub{color:var(--rose);letter-spacing:4px;font-size:13px;font-weight:600;text-transform:uppercase}
+.btn{display:inline-block;background:var(--rose);color:#fff;font-weight:600;padding:14px 36px;border-radius:50px;font-size:14px;letter-spacing:1px;border:none;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--rose-dark)}
+.btn.ghost{background:transparent;border:2px solid var(--rose);color:var(--rose)}
+.btn.ghost:hover{background:var(--rose);color:#fff}
+header{position:sticky;top:0;z-index:99;background:rgba(253,248,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--blush)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:700}
+.logo span{color:var(--rose)}
+nav ul{display:flex;gap:32px;list-style:none}
+nav ul a{font-size:15px;font-weight:500;transition:.3s}
+nav ul a:hover{color:var(--rose)}
+.hamburger{display:none;color:var(--rose);font-size:26px;background:none;border:none;cursor:pointer}
+.hero{padding:70px 0 60px;background:linear-gradient(120deg,var(--cream) 55%,var(--blush))}
+.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.hero h1{font-size:54px;line-height:1.15;margin:16px 0}
+.hero h1 em{color:var(--rose)}
+.hero p{color:var(--muted);max-width:460px;margin-bottom:32px}
+.hero .actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero img{border-radius:200px 200px 24px 24px;width:100%;height:540px;object-fit:cover;box-shadow:0 24px 50px rgba(183,110,121,.25)}
+section{padding:80px 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 48px}
+.sec-head h2{font-size:40px;margin:12px 0}
+.sec-head p{color:var(--muted)}
+.services{background:#fff}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.svc{background:var(--cream);border:1px solid var(--blush);border-radius:24px;overflow:hidden;transition:.3s}
+.svc:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(183,110,121,.18)}
+.svc img{height:210px;width:100%;object-fit:cover}
+.svc .body{padding:26px}
+.svc h3{font-size:22px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.svc .row{display:flex;justify-content:space-between;align-items:center}
+.price{font-family:'Playfair Display',serif;font-size:24px;color:var(--rose);font-weight:700}
+.book-link{color:var(--rose);font-weight:600;font-size:14px}
+.about .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about img{border-radius:24px;height:460px;width:100%;object-fit:cover}
+.about h2{font-size:40px;margin:12px 0 16px}
+.about p{color:var(--muted);margin-bottom:16px}
+.stats{display:flex;gap:40px;margin:28px 0}
+.stat .num{font-family:'Playfair Display',serif;font-size:36px;color:var(--rose);font-weight:700}
+.stat .lbl{font-size:13px;color:var(--muted)}
+.gallery{background:var(--blush)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gal-grid img{height:260px;width:100%;object-fit:cover;border-radius:18px;transition:.3s}
+.gal-grid img:hover{transform:scale(1.03)}
+.booking .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.booking h2{font-size:40px;margin:12px 0 16px}
+.booking p{color:var(--muted)}
+.hours{list-style:none;margin-top:24px}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--blush);max-width:420px}
+form{background:#fff;border:1px solid var(--blush);border-radius:24px;padding:36px;box-shadow:0 20px 44px rgba(183,110,121,.14)}
+form h3{font-size:26px;margin-bottom:20px}
+form label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+form input,form select{width:100%;padding:13px 16px;border:1px solid var(--blush);border-radius:12px;font-family:inherit;font-size:15px;background:var(--cream)}
+form .btn{width:100%;margin-top:22px}
+.testi{background:#fff;text-align:center}
+.testi-card{max-width:700px;margin:0 auto;background:var(--cream);border:1px solid var(--blush);border-radius:24px;padding:44px}
+.avatar{width:76px;height:76px;border-radius:50%;margin:0 auto;background:var(--rose);color:#fff;font-size:28px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.stars{color:#e8a13a;font-size:20px;margin:14px 0;letter-spacing:3px}
+.testi-nav{margin-top:24px;display:flex;gap:12px;justify-content:center}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--blush);cursor:pointer}
+.dot.active{background:var(--rose)}
+footer{background:#2e2024;color:#d8c3c8;padding:70px 0 0}
+footer h3,footer h4{color:#fff}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px}
+footer ul{list-style:none}
+footer ul li{margin-bottom:12px}
+footer a:hover{color:var(--rose)}
+.copyright{border-top:1px solid #453137;margin-top:50px;padding:22px 0;text-align:center;font-size:14px}
+@media(max-width:900px){
+.hero .grid,.about .grid,.booking .grid{grid-template-columns:1fr}
+.svc-grid{grid-template-columns:1fr}
+.gal-grid{grid-template-columns:repeat(2,1fr)}
+footer .cols{grid-template-columns:1fr}
+.hero h1{font-size:38px}
+.hero img{height:380px}
+nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:24px;gap:18px;border-bottom:1px solid var(--blush)}
+nav ul.open{display:flex}
+.hamburger{display:block}
+}
+</style>
+</head>
+<body>
+<div style="background:#1A7A28;color:#fff;text-align:center;padding:10px 16px;font-family:Arial,sans-serif;font-size:14px;position:relative;z-index:9999">
+  Demo website by <strong>AmirulTech</strong> — Want a salon website like this for your business?
+  <a href="https://wa.me/8801313332061?text=Hi%20Amirul%2C%20I%20saw%20your%20salon%20demo%20website%20and%20I%20want%20one%20like%20it" target="_blank" rel="noopener" style="color:#fff;font-weight:bold;text-decoration:underline">Chat on WhatsApp</a>
+  &nbsp;|&nbsp; <a href="https://amirultech.vercel.app/#portfolio" style="color:#fff;text-decoration:underline">Back to portfolio</a>
+</div>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">Glow<span>Studio</span></a>
+      <ul id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div>
+        <a href="#booking" class="btn" style="padding:11px 28px">BOOK NOW</a>
+        <button class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('open')">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container grid">
+    <div>
+      <span class="sub">★ Welcome to Glow Studio</span>
+      <h1>Look Beautiful, <em>Feel Confident</em> Every Day</h1>
+      <p>Hair, nails, skin and bridal styling by expert beauticians — in a calm, elegant space made for you. Book your appointment online in one minute.</p>
+      <div class="actions">
+        <a href="#booking" class="btn">BOOK APPOINTMENT</a>
+        <a href="#services" class="btn ghost">OUR SERVICES</a>
+      </div>
+    </div>
+    <img src="images/hair-styling.webp" alt="Hair styling at Glow Studio Salon">
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sub">★ Our Services</span>
+      <h2>Beauty Services &amp; Prices</h2>
+      <p>Transparent prices, premium products and stylists who listen first. Choose your service and book instantly.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <img src="images/hair-styling.webp" alt="Hair cut and styling">
+        <div class="body">
+          <h3>Hair Cut &amp; Styling</h3>
+          <p>Consultation, wash, precision cut and blow-dry finish for every hair type.</p>
+          <div class="row"><span class="price">from $25</span><a class="book-link" href="#booking">Book →</a></div>
+        </div>
+      </div>
+      <div class="svc">
+        <img src="images/manicure.webp" alt="Manicure and pedicure">
+        <div class="body">
+          <h3>Manicure &amp; Pedicure</h3>
+          <p>Soak, shape, cuticle care and long-lasting gel polish in your favorite shade.</p>
+          <div class="row"><span class="price">from $18</span><a class="book-link" href="#booking">Book →</a></div>
+        </div>
+      </div>
+      <div class="svc">
+        <img src="images/facial.webp" alt="Facial and skin care">
+        <div class="body">
+          <h3>Facial &amp; Skin Care</h3>
+          <p>Deep-cleansing and glow facials matched to your skin, with gentle massage.</p>
+          <div class="row"><span class="price">from $35</span><a class="book-link" href="#booking">Book →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container grid">
+    <img src="images/salon-interior.webp" alt="Inside Glow Studio Salon">
+    <div>
+      <span class="sub">★ About Us</span>
+      <h2>A Calm Space, Made for Your Glow</h2>
+      <p>Glow Studio started with one chair and a simple promise: honest advice, gentle products and results you can see in the mirror. Today our team of stylists and beauticians serves hundreds of happy clients every month.</p>
+      <div class="stats">
+        <div class="stat"><div class="num">10+</div><div class="lbl">Years Experience</div></div>
+        <div class="stat"><div class="num">5k+</div><div class="lbl">Happy Clients</div></div>
+        <div class="stat"><div class="num">12</div><div class="lbl">Expert Stylists</div></div>
+      </div>
+      <a href="#booking" class="btn">BOOK YOUR VISIT</a>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sub">★ Gallery</span>
+      <h2>Inside Glow Studio</h2>
+    </div>
+    <div class="gal-grid">
+      <img src="images/salon-interior.webp" alt="Salon interior">
+      <img src="images/hair-styling.webp" alt="Hair styling">
+      <img src="images/manicure.webp" alt="Manicure">
+      <img src="images/facial.webp" alt="Facial treatment">
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="container grid">
+    <div>
+      <span class="sub">★ Book Online</span>
+      <h2>Reserve Your Chair</h2>
+      <p>Pick a service, date and time — we confirm on WhatsApp within minutes. No waiting, no phone calls.</p>
+      <ul class="hours">
+        <li><span>Monday – Friday</span><b>9:00 AM – 8:00 PM</b></li>
+        <li><span>Saturday</span><b>9:00 AM – 9:00 PM</b></li>
+        <li><span>Sunday</span><b>10:00 AM – 6:00 PM</b></li>
+      </ul>
+    </div>
+    <form id="bookForm">
+      <h3>Book an Appointment</h3>
+      <label>Your Name</label>
+      <input type="text" id="bkName" placeholder="e.g. Sarah Ahmed" required>
+      <label>Service</label>
+      <select id="bkService">
+        <option>Hair Cut &amp; Styling</option>
+        <option>Manicure &amp; Pedicure</option>
+        <option>Facial &amp; Skin Care</option>
+        <option>Bridal Package</option>
+      </select>
+      <label>Preferred Date</label>
+      <input type="date" id="bkDate" required>
+      <label>Preferred Time</label>
+      <select id="bkTime">
+        <option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option>
+        <option>4:00 PM</option><option>6:00 PM</option>
+      </select>
+      <button class="btn" type="submit">CONFIRM ON WHATSAPP</button>
+    </form>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sub">★ Testimonials</span>
+      <h2>What Our Clients Say</h2>
+    </div>
+    <div class="testi-card" id="testiCard"></div>
+    <div class="testi-nav" id="testiNav"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#home" style="color:#fff">Glow<span>Studio</span></a>
+        <p style="margin-top:16px">Hair, nails, skin and bridal styling in a calm, elegant space. Walk in tired, walk out glowing.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#booking">Book Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Hair Styling</a></li>
+          <li><a href="#services">Manicure &amp; Pedicure</a></li>
+          <li><a href="#services">Facial &amp; Skin</a></li>
+          <li><a href="#services">Bridal Package</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get In Touch</h4>
+        <ul>
+          <li>📍 City Center, Main Road</li>
+          <li>📞 <a href="tel:+8801313332061">+880 1313-332061</a></li>
+          <li>✉ <a href="mailto:amirulislamtuhin2005@gmail.com">amirulislamtuhin2005@gmail.com</a></li>
+          <li>🕒 Open 7 days a week</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Glow Studio Salon. All rights reserved. Website by <a href="https://amirultech.vercel.app/" style="color:var(--rose);font-weight:700">Amirul Islam</a></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('bookForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var name=document.getElementById('bkName').value;
+ var svc=document.getElementById('bkService').value;
+ var date=document.getElementById('bkDate').value;
+ var time=document.getElementById('bkTime').value;
+ var msg='Hi Glow Studio! I am '+name+'. I want to book: '+svc+' on '+date+' at '+time+'.';
+ window.open('https://wa.me/8801313332061?text='+encodeURIComponent(msg),'_blank');
+});
+const testis=[
+ {name:'Sarah Ahmed',role:'Regular Client',text:'Best haircut I have had in years. They listened, suggested honestly, and the blow-dry lasted all week.'},
+ {name:'Nusrat Jahan',role:'Bridal Client',text:'Booked the bridal package online in one minute. On the day, everything was calm and I felt beautiful.'},
+ {name:'Emily Carter',role:'Facial Client',text:'The glow facial is my monthly treat now. Clean space, gentle hands, visible results.'}
+];
+let ti=0;
+function renderTesti(){
+ const t=testis[ti];
+ const initials=t.name.split(' ').map(w=>w[0]).join('');
+ document.getElementById('testiCard').innerHTML=`<div class="avatar">${initials}</div><div class="stars">★★★★★</div><p style="margin-bottom:18px">"${t.text}"</p><h3>${t.name}</h3><span style="color:var(--rose);font-size:14px">${t.role}</span>`;
+ document.getElementById('testiNav').innerHTML=testis.map((_,i)=>`<div class="dot ${i===ti?'active':''}" onclick="ti=${i};renderTesti()"></div>`).join('');
+}
+renderTesti();
+setInterval(()=>{ti=(ti+1)%testis.length;renderTesti();},5000);
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+ document.getElementById('navMenu').classList.remove('open');
+}));
+</script>
+</body>
+</html>
