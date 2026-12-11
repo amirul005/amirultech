@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Live demo of a cleaning service website with services, prices and online quote booking, built by AmirulTech.">
+<title>SparkleClean — Cleaning Service Demo Website by AmirulTech</title>
+<style>
+:root{--blue:#0b7fab;--blue-dark:#085e7d;--sky:#e8f5fa;--ink:#12303d;--muted:#5b7a88;--accent:#ffc53d}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#fff;color:var(--ink);line-height:1.7}
+h1,h2,h3{color:var(--ink)}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.sub{color:var(--blue);letter-spacing:3px;font-size:13px;font-weight:700;text-transform:uppercase}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;padding:14px 36px;border-radius:50px;font-size:14px;letter-spacing:1px;border:none;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--blue-dark)}
+.btn.yellow{background:var(--accent);color:var(--ink)}
+.btn.yellow:hover{background:#fff}
+header{position:sticky;top:0;z-index:99;background:rgba(255,255,255,.97);border-bottom:1px solid var(--sky)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{font-size:28px;font-weight:800}
+.logo span{color:var(--blue)}
+nav ul{display:flex;gap:32px;list-style:none}
+nav ul a{font-size:15px;font-weight:600;transition:.3s}
+nav ul a:hover{color:var(--blue)}
+.hamburger{display:none;color:var(--blue);font-size:26px;background:none;border:none;cursor:pointer}
+.hero{background:linear-gradient(120deg,var(--sky),#fff);padding:70px 0 60px}
+.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.hero h1{font-size:52px;line-height:1.15;margin:16px 0}
+.hero h1 em{color:var(--blue);font-style:normal}
+.hero p{color:var(--muted);max-width:470px;margin-bottom:30px}
+.trust{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.trust div{font-size:14px;font-weight:600}
+.trust span{color:var(--blue);margin-right:6px}
+.hero img{border-radius:28px;width:100%;height:500px;object-fit:cover;box-shadow:0 24px 50px rgba(11,127,171,.22)}
+section{padding:80px 0}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 48px}
+.sec-head h2{font-size:40px;margin:12px 0}
+.sec-head p{color:var(--muted)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.svc{background:#fff;border:1px solid var(--sky);border-radius:22px;overflow:hidden;transition:.3s}
+.svc:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(11,127,171,.16)}
+.svc img{height:170px;width:100%;object-fit:cover}
+.svc .body{padding:22px}
+.svc h3{font-size:19px;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.price{font-size:22px;color:var(--blue);font-weight:800}
+.price small{font-size:13px;color:var(--muted);font-weight:500}
+.why{background:var(--blue);color:#dff2f9}
+.why h2{color:#fff}
+.why .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px}
+.why .item{background:rgba(255,255,255,.1);border-radius:20px;padding:30px 24px}
+.why .ic{font-size:34px;margin-bottom:14px}
+.why h3{color:#fff;font-size:19px;margin-bottom:8px}
+.why p{font-size:14px}
+.steps .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{text-align:center;padding:20px}
+.step .n{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--sky);color:var(--blue);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step p{color:var(--muted);font-size:14px}
+.booking{background:var(--sky)}
+.booking .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.booking h2{font-size:40px;margin:12px 0 16px}
+.booking p{color:var(--muted)}
+.booking img{border-radius:24px;height:420px;width:100%;object-fit:cover}
+form{background:#fff;border-radius:24px;padding:36px;box-shadow:0 20px 44px rgba(11,127,171,.15)}
+form h3{font-size:26px;margin-bottom:18px}
+form label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+form input,form select{width:100%;padding:13px 16px;border:1px solid #cfe8f2;border-radius:12px;font-family:inherit;font-size:15px;background:#fbfdff}
+form .btn{width:100%;margin-top:22px}
+.testi{text-align:center}
+.testi-card{max-width:700px;margin:0 auto;background:var(--sky);border-radius:24px;padding:44px}
+.avatar{width:76px;height:76px;border-radius:50%;margin:0 auto;background:var(--blue);color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.stars{color:#f5a623;font-size:20px;margin:14px 0;letter-spacing:3px}
+.testi-nav{margin-top:24px;display:flex;gap:12px;justify-content:center}
+.dot{width:12px;height:12px;border-radius:50%;background:#cfe8f2;cursor:pointer}
+.dot.active{background:var(--blue)}
+footer{background:#0a2e3d;color:#b9d6e2;padding:70px 0 0}
+footer h4{color:#fff;margin-bottom:20px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px}
+footer ul{list-style:none}
+footer ul li{margin-bottom:12px}
+footer a:hover{color:var(--accent)}
+.copyright{border-top:1px solid #17455a;margin-top:50px;padding:22px 0;text-align:center;font-size:14px}
+@media(max-width:900px){
+.hero .grid,.booking .grid{grid-template-columns:1fr}
+.svc-grid,.why .grid{grid-template-columns:1fr 1fr}
+.steps .grid{grid-template-columns:1fr}
+footer .cols{grid-template-columns:1fr}
+.hero h1{font-size:37px}
+.hero img{height:360px}
+nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:24px;gap:18px;border-bottom:1px solid var(--sky)}
+nav ul.open{display:flex}
+.hamburger{display:block}
+}
+@media(max-width:560px){.svc-grid,.why .grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div style="background:#1A7A28;color:#fff;text-align:center;padding:10px 16px;font-family:Arial,sans-serif;font-size:14px;position:relative;z-index:9999">
+  Demo website by <strong>AmirulTech</strong> — Want a cleaning service website like this for your business?
+  <a href="https://wa.me/8801313332061?text=Hi%20Amirul%2C%20I%20saw%20your%20cleaning%20demo%20website%20and%20I%20want%20one%20like%20it" target="_blank" rel="noopener" style="color:#fff;font-weight:bold;text-decoration:underline">Chat on WhatsApp</a>
+  &nbsp;|&nbsp; <a href="https://amirultech.vercel.app/#portfolio" style="color:#fff;text-decoration:underline">Back to portfolio</a>
+</div>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">Sparkle<span>Clean</span></a>
+      <ul id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#booking">Book</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div>
+        <a href="#booking" class="btn" style="padding:11px 28px">GET A QUOTE</a>
+        <button class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('open')">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container grid">
+    <div>
+      <span class="sub">★ Trusted Cleaning Service</span>
+      <h1>A Spotless Home, <em>Without Lifting a Finger</em></h1>
+      <p>Professional home, office and deep cleaning by vetted, friendly cleaners. Book online in one minute — we bring all supplies.</p>
+      <a href="#booking" class="btn">BOOK CLEANING</a>
+      <div class="trust">
+        <div><span>✔</span>Insured &amp; vetted team</div>
+        <div><span>✔</span>Eco products</div>
+        <div><span>✔</span>Same-week slots</div>
+      </div>
+    </div>
+    <img src="images/clean-team.webp" alt="SparkleClean professional cleaning team">
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sub">★ Our Services</span>
+      <h2>Cleaning Services &amp; Prices</h2>
+      <p>Clear prices, no hidden fees. Pick a service and get your exact quote on WhatsApp.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <img src="images/kitchen-clean.webp" alt="Regular home cleaning">
+        <div class="body">
+          <h3>Regular Home Cleaning</h3>
+          <p>Kitchen, bathrooms, floors and dusting — weekly or every two weeks.</p>
+          <div class="price">$19 <small>/ hour</small></div>
+        </div>
+      </div>
+      <div class="svc">
+        <img src="images/clean-team.webp" alt="Deep cleaning">
+        <div class="body">
+          <h3>Deep Cleaning</h3>
+          <p>Top-to-bottom detail: inside appliances, grout, vents and baseboards.</p>
+          <div class="price">from $149</div>
+        </div>
+      </div>
+      <div class="svc">
+        <img src="images/office-clean.webp" alt="Office cleaning">
+        <div class="body">
+          <h3>Office Cleaning</h3>
+          <p>Desks, meeting rooms and restrooms, cleaned after hours.</p>
+          <div class="price">from $99 <small>/ visit</small></div>
+        </div>
+      </div>
+      <div class="svc">
+        <img src="images/window-clean.webp" alt="Window cleaning">
+        <div class="body">
+          <h3>Window Cleaning</h3>
+          <p>Streak-free glass inside and out, frames and tracks included.</p>
+          <div class="price">from $59</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sub" style="color:var(--accent)">★ Why Choose Us</span>
+      <h2>Clean You Can Trust</h2>
+    </div>
+    <div class="grid">
+      <div class="item"><div class="ic">🛡️</div><h3>Vetted &amp; Insured</h3><p>Every cleaner is background-checked, trained and fully insured.</p></div>
+      <div class="item"><div class="ic">🌿</div><h3>Eco Products</h3><p>Safe for kids and pets, tough on dirt. We bring everything.</p></div>
+      <div class="item"><div class="ic">⏰</div><h3>On Time, Every Time</h3><p>Booked slot means booked slot — with a reminder before we arrive.</p></div>
+      <div class="item"><div class="ic">💬</div><h3>Easy Booking</h3><p>Quote and booking on WhatsApp in minutes, no phone tag.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sub">★ How It Works</span>
+      <h2>Booked in 3 Easy Steps</h2>
+    </div>
+    <div class="grid">
+      <div class="step"><div class="n">1</div><h3>Request a Quote</h3><p>Tell us your home size and the service you need.</p></div>
+      <div class="step"><div class="n">2</div><h3>We Confirm on WhatsApp</h3><p>Exact price and time, confirmed within minutes.</p></div>
+      <div class="step"><div class="n">3</div><h3>Relax, We Clean</h3><p>Come home to a spotless space. Pay after the job.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="container grid">
+    <div>
+      <span class="sub">★ Get a Quote</span>
+      <h2>Book Your Cleaning</h2>
+      <p>Fill the form and we confirm your exact price and time on WhatsApp. Same-week slots available.</p>
+      <img src="images/kitchen-clean.webp" alt="Sparkling clean kitchen" style="margin-top:28px">
+    </div>
+    <form id="bookForm">
+      <h3>Request a Quote</h3>
+      <label>Your Name</label>
+      <input type="text" id="bkName" placeholder="e.g. David Smith" required>
+      <label>Service</label>
+      <select id="bkService">
+        <option>Regular Home Cleaning</option>
+        <option>Deep Cleaning</option>
+        <option>Office Cleaning</option>
+        <option>Window Cleaning</option>
+        <option>Move In / Move Out Cleaning</option>
+      </select>
+      <label>Home Size</label>
+      <select id="bkSize">
+        <option>1 Bedroom</option><option>2 Bedrooms</option><option>3 Bedrooms</option>
+        <option>4+ Bedrooms</option><option>Office</option>
+      </select>
+      <label>Preferred Date</label>
+      <input type="date" id="bkDate" required>
+      <button class="btn" type="submit">GET QUOTE ON WHATSAPP</button>
+    </form>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sub">★ Testimonials</span>
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="testi-card" id="testiCard"></div>
+    <div class="testi-nav" id="testiNav"></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#home" style="color:#fff">Sparkle<span>Clean</span></a>
+        <p style="margin-top:16px">Professional home, office and deep cleaning. Vetted team, eco products, easy WhatsApp booking.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#booking">Book Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Home Cleaning</a></li>
+          <li><a href="#services">Deep Cleaning</a></li>
+          <li><a href="#services">Office Cleaning</a></li>
+          <li><a href="#services">Window Cleaning</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get In Touch</h4>
+        <ul>
+          <li>📍 City Center, Main Road</li>
+          <li>📞 <a href="tel:+8801313332061">+880 1313-332061</a></li>
+          <li>✉ <a href="mailto:amirulislamtuhin2005@gmail.com">amirulislamtuhin2005@gmail.com</a></li>
+          <li>🕒 Mon–Sat, 8 AM – 8 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 SparkleClean. All rights reserved. Website by <a href="https://amirultech.vercel.app/" style="color:var(--accent);font-weight:700">Amirul Islam</a></div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('bookForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var msg='Hi SparkleClean! I am '+document.getElementById('bkName').value+'. I want a quote for: '+document.getElementById('bkService').value+' ('+document.getElementById('bkSize').value+') on '+document.getElementById('bkDate').value+'.';
+ window.open('https://wa.me/8801313332061?text='+encodeURIComponent(msg),'_blank');
+});
+const testis=[
+ {name:'David Smith',role:'Weekly Client',text:'Same cleaner every week, always on time. Coming home on Fridays feels like a hotel now.'},
+ {name:'Ayesha Rahman',role:'Deep Clean Client',text:'Booked a deep clean before Eid guests arrived. Kitchen and bathrooms looked brand new.'},
+ {name:'Mark Turner',role:'Office Manager',text:'Our office is cleaned after hours three times a week. Reliable, quiet and thorough.'}
+];
+let ti=0;
+function renderTesti(){
+ const t=testis[ti];
+ const initials=t.name.split(' ').map(w=>w[0]).join('');
+ document.getElementById('testiCard').innerHTML=`<div class="avatar">${initials}</div><div class="stars">★★★★★</div><p style="margin-bottom:18px">"${t.text}"</p><h3>${t.name}</h3><span style="color:var(--blue);font-size:14px">${t.role}</span>`;
+ document.getElementById('testiNav').innerHTML=testis.map((_,i)=>`<div class="dot ${i===ti?'active':''}" onclick="ti=${i};renderTesti()"></div>`).join('');
+}
+renderTesti();
+setInterval(()=>{ti=(ti+1)%testis.length;renderTesti();},5000);
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+ document.getElementById('navMenu').classList.remove('open');
+}));
+</script>
+</body>
+</html>
