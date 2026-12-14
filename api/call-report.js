@@ -17,11 +17,11 @@ export default async function handler(req, res) {
     "Conversation:",
     b.transcript || "(no transcript captured)",
   ];
-  const r = await fetch("https://formsubmit.co/ajax/amirulislamtuhin2005@gmail.com", {
+  const r = await fetch("https://script.google.com/macros/s/AKfycbyCbPz2DlIT1FmPci3IU372pi32zijoa9njb5YuyUEGFMeWEfqzTEijKmXgvetfO6Zihw/exec", {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
-      _subject: "AmirulTech voice call report - " + country,
+      subject: "AmirulTech voice call report - " + country,
       message: lines.join("\n"),
     }),
   });
