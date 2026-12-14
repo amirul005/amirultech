@@ -6,10 +6,10 @@ export default async function handler(req, res) {
   const now = Date.now();
   const body = {
     uses: 1,
-    expireTime: new Date(now + 30 * 60 * 1000).toISOString(),
-    newSessionExpireTime: new Date(now + 2 * 60 * 1000).toISOString(),
+    expire_time: new Date(now + 30 * 60 * 1000).toISOString(),
+    new_session_expire_time: new Date(now + 2 * 60 * 1000).toISOString(),
   };
-  let r = await fetch("https://generativelanguage.googleapis.com/v1alpha/authTokens", {
+  let r = await fetch("https://generativelanguage.googleapis.com/v1alpha/auth_tokens", {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify(body),
@@ -17,7 +17,7 @@ export default async function handler(req, res) {
   let text = await r.text();
   if (!r.ok) {
     // Fallback: key as query parameter
-    r = await fetch("https://generativelanguage.googleapis.com/v1alpha/authTokens?key=" + encodeURIComponent(key), {
+    r = await fetch("https://generativelanguage.googleapis.com/v1alpha/auth_tokens?key=" + encodeURIComponent(key), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
