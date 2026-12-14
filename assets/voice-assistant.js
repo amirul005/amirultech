@@ -21,7 +21,7 @@ var wrap=document.createElement("div");wrap.id="atlv";
 wrap.innerHTML='<div id="atlv-bar"><div id="atlv-ava">🎙️</div><div><div id="atlv-name">AmirulTech Assistant</div><div id="atlv-status">Live Talking — Talk for free</div></div><button id="atlv-call">📞 Call</button></div>';
 document.body.appendChild(wrap);
 var btn=document.getElementById("atlv-call"),status=document.getElementById("atlv-status");
-var ws=null,ctx=null,stream=null,proc=null,playCtx=null,nextPlay=0,active=false;
+var ws=null,ctx=null,stream=null,proc=null,playCtx=null,nextPlay=0,active=false,transcript=[],callStart=0,reported=false;
 function setStatus(t){status.textContent=t;}
 function b64(buf){var b=new Uint8Array(buf),s="";for(var i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);}
 function playPCM16(b64data){try{
@@ -52,7 +52,7 @@ async function start(){
   ws.onopen=function(){
    ws.send(JSON.stringify({setup:{model:d.model||"models/gemini-3.1-flash-live-preview",
     generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:"Kore"}}}},
-    systemInstruction:{parts:[{text:SYSTEM}]},
+    systemInstruction:{parts:[{text:SYSTEM}]},inputAudioTranscription:{},outputAudioTranscription:{},
     tools:[{functionDeclarations:[
      {name:"open_section",description:"Scroll the website to a section the visitor wants to see",parameters:{type:"OBJECT",properties:{section:{type:"STRING",enum:["portfolio","services","samples","articles","reviews","free-audit","contact","about","process","faq"]}},required:["section"]}},
      {name:"open_whatsapp",description:"Open WhatsApp chat with Amirul for a quote or direct talk",parameters:{type:"OBJECT",properties:{}}}
@@ -62,7 +62,7 @@ async function start(){
    var text=typeof ev.data==="string"?ev.data:await ev.data.text();
    var m;try{m=JSON.parse(text);}catch(e){return;}
    if(m.setupComplete){
-     active=true;btn.disabled=false;btn.textContent="End Call";btn.classList.add("end");setStatus("Live Talking…");
+     active=true;callStart=Date.now();transcript=[];reported=false;btn.disabled=false;btn.textContent="End Call";btn.classList.add("end");setStatus("Live Talking…");
      ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});
      var src=ctx.createMediaStreamSource(stream);
      proc=ctx.createScriptProcessor(4096,1,1);
@@ -78,6 +78,8 @@ async function start(){
    if(m.serverContent&&m.serverContent.modelTurn){
      (m.serverContent.modelTurn.parts||[]).forEach(function(p){if(p.inlineData&&p.inlineData.data)playPCM16(p.inlineData.data);});
    }
+   if(m.serverContent&&m.serverContent.inputTranscription&&m.serverContent.inputTranscription.text)transcript.push("Visitor: "+m.serverContent.inputTranscription.text);
+   if(m.serverContent&&m.serverContent.outputTranscription&&m.serverContent.outputTranscription.text)transcript.push("Agent: "+m.serverContent.outputTranscription.text);
    if(m.serverContent&&m.serverContent.interrupted){nextPlay=0;}
    if(m.toolCall&&m.toolCall.functionCalls)m.toolCall.functionCalls.forEach(toolCall);
   };
@@ -85,7 +87,14 @@ async function start(){
   ws.onclose=function(){if(active)setStatus("Call ended");cleanup();};
  }catch(e){setStatus("Could not start call — try again");cleanup();}
 }
+function report(){
+ if(reported||!callStart)return;reported=true;
+ var body=JSON.stringify({startedAt:new Date(callStart).toISOString(),durationSec:Math.round((Date.now()-callStart)/1000),page:location.href,transcript:transcript.join("\n")});
+ try{if(navigator.sendBeacon)navigator.sendBeacon("/api/call-report",new Blob([body],{type:"application/json"}));
+ else fetch("/api/call-report",{method:"POST",headers:{"Content-Type":"application/json"},body:body,keepalive:true});}catch(e){}
+}
 function cleanup(){
+ report();
  active=false;btn.disabled=false;btn.textContent="📞 Call";btn.classList.remove("end");
  if(proc){try{proc.disconnect();}catch(e){}proc=null;}
  if(ctx){try{ctx.close();}catch(e){}ctx=null;}
