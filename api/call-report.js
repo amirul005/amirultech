@@ -25,6 +25,6 @@ export default async function handler(req, res) {
       message: lines.join("\n"),
     }),
   });
-  const ok = r.ok;
-  return res.status(ok ? 200 : 502).json({ ok });
+  const detail = (await r.text()).slice(0, 300);
+  return res.status(r.ok ? 200 : 502).json({ ok: r.ok, status: r.status, detail });
 }
