@@ -1,0 +1,46 @@
+# AmirulTech — Amirul Islam
+
+> Amirul Islam is a Web Developer & AI Automation Specialist based in Rangpur, Bangladesh, working with businesses worldwide. He builds high-performing WordPress websites and intelligent AI automation systems — n8n workflows, AI agents, chatbots, voice assistants and API integrations — that save time, streamline operations and generate more opportunities.
+
+## Services
+
+- WordPress website development, Elementor, WooCommerce stores, landing pages, speed optimization, redesign, migration, maintenance and security
+- AI automation with n8n: workflow automation, AI chatbots, AI voice agents and live call assistants, AI agents, lead generation automation, email automation, document AI, content automation, RAG / knowledge Q&A
+- API and webhook integration
+- SEO: audit, keyword research, on-page, technical, content, off-page / link building, local and e-commerce SEO
+- Digital marketing: paid ads / PPC, social media marketing, content marketing, email marketing, YouTube marketing / SEO, analytics and reporting
+- Graphic design: logo and brand identity, social media design, business cards, flyers, banners, packaging, presentations, infographics, image editing
+- Software development and mobile app development
+
+## Free Services
+
+- [Free Website Audit](https://amirultech.vercel.app/#free-audit): a free audit of an existing website with the problems listed plainly
+- [Free E-commerce Audit](https://amirultech.vercel.app/#free-audit): a free audit of an online store or Facebook shop
+- Small AI automation workflow JSON, provided free
+- Small help tasks, done free
+
+## Blog
+
+- [AI Live Call Assistant for Your Website](https://amirultech.vercel.app/blog/ai-live-call-assistant-website.html)
+- [AI Email Automation for Small Businesses](https://amirultech.vercel.app/blog/ai-email-automation-small-business.html)
+- [AI Automation for Real Estate](https://amirultech.vercel.app/blog/ai-automation-for-real-estate.html)
+- [AI Appointment Booking Automation](https://amirultech.vercel.app/blog/ai-appointment-booking-automation.html)
+- [AI Chatbot for E-commerce](https://amirultech.vercel.app/blog/ai-chatbot-ecommerce.html)
+- [Lead Generation Automation](https://amirultech.vercel.app/blog/lead-generation-automation.html)
+- [AI Voice Receptionist for Businesses](https://amirultech.vercel.app/blog/ai-voice-receptionist-us-businesses.html)
+- [n8n Automation in Bangladesh](https://amirultech.vercel.app/blog/n8n-automation-bangladesh.html)
+- [AI Automation for Small Businesses](https://amirultech.vercel.app/blog/ai-automation-small-business.html)
+- [WordPress Speed Optimization](https://amirultech.vercel.app/blog/wordpress-speed-optimization.html)
+- [WhatsApp AI Sales Agent](https://amirultech.vercel.app/blog/whatsapp-ai-sales-agent.html)
+- [Blog Content Automation](https://amirultech.vercel.app/blog/blog-content-automation.html)
+- [Telegram AI Assistant with n8n](https://amirultech.vercel.app/blog/telegram-ai-assistant-n8n.html)
+- [WordPress Websites for Businesses](https://amirultech.vercel.app/blog/wordpress-business-websites.html)
+- [Gmail PDF Filtering Automation](https://amirultech.vercel.app/blog/gmail-pdf-filtering-automation.html)
+- [n8n Basics: Triggers and Nodes](https://amirultech.vercel.app/blog/n8n-basics-triggers-nodes.html)
+
+## Contact
+
+- Website: https://amirultech.vercel.app
+- WhatsApp: +880 1313-332061
+- Email: amirulislamtuhin2005@gmail.com
+- LinkedIn: https://www.linkedin.com/in/amirul-islam-17106336a/
