@@ -20,7 +20,7 @@ var css="#atlv{position:fixed;left:18px;bottom:18px;z-index:9999;font-family:sys
 "#atlv-bar{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);color:#111;border-radius:999px;padding:8px 8px 8px 8px;box-shadow:0 14px 40px rgba(0,0,0,.35)}"+
 "#atlv-ava{width:46px;height:46px;border-radius:50%;background:#1A7A28;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}"+
 "#atlv-name{font-weight:700;font-size:14px;line-height:1.2}#atlv-status{font-size:12px;color:#7c3aed}"+
-"#atlv-call{background:#16a34a;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:14px}"+
+"#atlv-call{background:#15803d;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:14px}"+
 "#atlv-call.end{background:#dc2626}@media(max-width:560px){#atlv{left:10px;bottom:10px}#atlv-name{font-size:13px}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var wrap=document.createElement("div");wrap.id="atlv";
