@@ -21,7 +21,8 @@
     var q = (search && search.value ? search.value : "").trim().toLowerCase();
     var shown = posts.filter(function (p) {
       var catOk = activeCat === "all" || p.category === activeCat;
-      var qOk = !q || (p.title + " " + p.excerpt + " " + p.category).toLowerCase().indexOf(q) !== -1;
+      var hay = (p.title + " " + p.excerpt + " " + p.category + " " + p.slug.replace(/-/g, " ")).toLowerCase();
+      var qOk = !q || q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
       return catOk && qOk;
     });
     grid.innerHTML = shown.map(function (p) {
