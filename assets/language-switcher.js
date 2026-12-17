@@ -76,7 +76,7 @@
     gtLoaded = true;
     var holder = document.createElement('div');
     holder.id = 'google_translate_element';
-    holder.style.display = 'none';
+    holder.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden';
     document.body.appendChild(holder);
     window.googleTranslateElementInit = function () {
       new google.translate.TranslateElement({
@@ -99,15 +99,7 @@
       return;
     }
     setCookie(lang);
-    if (gtLoaded) {
-      var combo = document.querySelector('.goog-te-combo');
-      if (combo) {
-        combo.value = lang;
-        combo.dispatchEvent(new Event('change'));
-        return;
-      }
-    }
-    loadTranslate();
+    location.reload();
   });
 
   if (savedLang() !== 'en') loadTranslate();
