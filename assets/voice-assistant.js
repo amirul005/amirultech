@@ -27,6 +27,7 @@ var css="#atlv{position:fixed;left:18px;bottom:18px;z-index:9999;font-family:sys
 "@keyframes atlvGlow{0%,100%{box-shadow:0 0 0 4px rgba(9,244,103,.15),0 0 22px rgba(9,244,103,.45),0 14px 40px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 6px rgba(9,244,103,.25),0 0 38px rgba(9,244,103,.75),0 14px 40px rgba(0,0,0,.35)}}"+
 "@media(prefers-reduced-motion:reduce){#atlv-bar,#atlv-ava,#atlv-call{animation:none}}"+
 "@media(max-width:560px){#atlv{left:10px;bottom:10px}#atlv-name{font-size:13px}}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var wrap=document.createElement("div");wrap.id="atlv";
 wrap.innerHTML='<div id="atlv-bar"><div id="atlv-ava">🎙️</div><div><div id="atlv-name">AmirulTech Assistant</div><div id="atlv-status">Live Talking — Talk for free</div></div><button id="atlv-call">📞 Call</button></div>';
 document.body.appendChild(wrap);
