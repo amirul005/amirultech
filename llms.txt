@@ -21,6 +21,7 @@
 
 ## Blog
 
+- [WooCommerce AI Automation](https://amirultech.vercel.app/blog/woocommerce-ai-automation.html)
 - [AI Live Call Assistant for Your Website](https://amirultech.vercel.app/blog/ai-live-call-assistant-website.html)
 - [AI Email Automation for Small Businesses](https://amirultech.vercel.app/blog/ai-email-automation-small-business.html)
 - [AI Automation for Real Estate](https://amirultech.vercel.app/blog/ai-automation-for-real-estate.html)
