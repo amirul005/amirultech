@@ -1,6 +1,7 @@
-/* AmirulTech language switcher — Google Translate, whole-page.
-   The Translate script loads only when a visitor picks a language
-   (or returns with one saved), so default page speed is unchanged. */
+/* AmirulTech language switcher — whole-page translation via Google Translate.
+   Choosing a language opens the same page through Google's translation
+   service, so the full page (menu, headings, articles) changes language
+   and links stay in that language. English returns to the original site. */
 (function () {
   var LANGS = [
     ['en', 'English'], ['bn', 'বাংলা'], ['hi', 'हिन्दी'], ['de', 'Deutsch'],
@@ -12,27 +13,19 @@
     ['ml', 'മലയാളം'], ['kn', 'ಕನ್ನಡ'], ['mr', 'मराठी'], ['gu', 'ગુજરાતી'],
     ['pa', 'ਪੰਜਾਬੀ'], ['ne', 'नेपाली'], ['si', 'සිංහල']
   ];
+  var ORIGIN = 'https://amirultech.vercel.app';
+  var PROXY = 'https://amirultech-vercel-app.translate.goog';
 
-  function savedLang() {
-    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([^;]+)/);
-    return m ? decodeURIComponent(m[1]) : 'en';
-  }
-  function setCookie(lang) {
-    var v = 'googtrans=/en/' + lang + ';path=/;max-age=31536000';
-    document.cookie = v;
-    document.cookie = v + ';domain=' + location.hostname;
-  }
-  function clearCookie() {
-    var v = 'googtrans=;path=/;max-age=0';
-    document.cookie = v;
-    document.cookie = v + ';domain=' + location.hostname;
-    document.cookie = v + ';domain=.' + location.hostname;
+  function currentLang() {
+    if (location.hostname.indexOf('translate.goog') > -1) {
+      var m = location.search.match(/[?&]_x_tr_tl=([^&]+)/);
+      return m ? decodeURIComponent(m[1]) : 'en';
+    }
+    return 'en';
   }
 
   var style = document.createElement('style');
   style.textContent =
-    '.goog-te-banner-frame,.goog-te-gadget-icon{display:none!important}' +
-    'body{top:0!important}' +
     '#at-lang{appearance:none;-webkit-appearance:none;cursor:pointer;' +
     'border:2px solid #16a34a;border-radius:10px;padding:7px 26px 7px 10px;' +
     'font-size:14px;font-weight:600;background:transparent;color:inherit;' +
@@ -54,7 +47,7 @@
     o.textContent = '🌐 ' + l[1];
     sel.appendChild(o);
   });
-  sel.value = savedLang();
+  sel.value = currentLang();
   if (sel.selectedIndex < 0) sel.value = 'en';
   wrap.appendChild(sel);
 
@@ -70,37 +63,14 @@
     document.body.appendChild(wrap);
   }
 
-  var gtLoaded = false;
-  function loadTranslate() {
-    if (gtLoaded) return;
-    gtLoaded = true;
-    var holder = document.createElement('div');
-    holder.id = 'google_translate_element';
-    holder.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden';
-    document.body.appendChild(holder);
-    window.googleTranslateElementInit = function () {
-      new google.translate.TranslateElement({
-        pageLanguage: 'en',
-        includedLanguages: LANGS.map(function (l) { return l[0]; }).join(','),
-        autoDisplay: false
-      }, 'google_translate_element');
-    };
-    var s = document.createElement('script');
-    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-    s.async = true;
-    document.body.appendChild(s);
-  }
-
   sel.addEventListener('change', function () {
     var lang = sel.value;
+    var path = location.pathname + location.hash;
     if (lang === 'en') {
-      clearCookie();
-      location.reload();
-      return;
+      location.href = ORIGIN + path;
+    } else {
+      location.href = PROXY + path +
+        '?_x_tr_sl=en&_x_tr_tl=' + encodeURIComponent(lang) + '&_x_tr_hl=en';
     }
-    setCookie(lang);
-    location.reload();
   });
-
-  if (savedLang() !== 'en') loadTranslate();
 })();
