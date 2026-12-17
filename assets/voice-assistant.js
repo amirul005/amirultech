@@ -17,12 +17,16 @@ var SYSTEM="You are the AI voice assistant of AmirulTech, speaking for Amirul Is
 "When visitor asks to see portfolio, services, samples, articles, reviews, free audit or contact, call the open_section tool with that section. When they want to talk to Amirul or get a quote, call open_whatsapp. "+
 "Greet first when the call starts. Keep answers about AmirulTech only; politely redirect other topics.";
 var css="#atlv{position:fixed;left:18px;bottom:18px;z-index:9999;font-family:system-ui,sans-serif}"+
-"#atlv-bar{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);color:#111;border-radius:999px;padding:8px 8px 8px 8px;box-shadow:0 14px 40px rgba(0,0,0,.35)}"+
-"#atlv-ava{width:46px;height:46px;border-radius:50%;background:#1A7A28;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}"+
-"#atlv-name{font-weight:700;font-size:14px;line-height:1.2}#atlv-status{font-size:12px;color:#7c3aed}"+
-"#atlv-call{background:#15803d;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:14px}"+
-"#atlv-call.end{background:#dc2626}@media(max-width:560px){#atlv{left:10px;bottom:10px}#atlv-name{font-size:13px}}";
-var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+"#atlv-bar{display:flex;align-items:center;gap:10px;color:#052e16;border-radius:999px;padding:8px;border:2px solid transparent;background:linear-gradient(rgba(255,255,255,.97),rgba(255,255,255,.97)) padding-box,linear-gradient(135deg,#09f467,#16a34a) border-box;box-shadow:0 0 0 4px rgba(9,244,103,.18),0 0 28px rgba(9,244,103,.55),0 14px 40px rgba(0,0,0,.35);animation:atlvGlow 2.4s ease-in-out infinite}"+
+"#atlv-ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#09f467,#16a34a);color:#052e16;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;box-shadow:0 0 0 3px rgba(9,244,103,.35),0 0 18px rgba(9,244,103,.8);animation:atlvPulse 1.8s ease-in-out infinite}"+
+"#atlv-name{font-weight:800;font-size:14px;line-height:1.2}#atlv-status{font-size:12px;font-weight:600;color:#15803d}"+
+"#atlv-call{background:linear-gradient(135deg,#16a34a,#14532d);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:14px;box-shadow:0 0 16px rgba(22,163,74,.75),0 6px 18px rgba(22,163,74,.45);animation:atlvPulse 1.8s ease-in-out infinite}"+
+"#atlv-call:hover{filter:brightness(1.12)}"+
+"#atlv-call.end{background:#dc2626;box-shadow:0 0 16px rgba(220,38,38,.7);animation:none}"+
+"@keyframes atlvPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}"+
+"@keyframes atlvGlow{0%,100%{box-shadow:0 0 0 4px rgba(9,244,103,.15),0 0 22px rgba(9,244,103,.45),0 14px 40px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 6px rgba(9,244,103,.25),0 0 38px rgba(9,244,103,.75),0 14px 40px rgba(0,0,0,.35)}}"+
+"@media(prefers-reduced-motion:reduce){#atlv-bar,#atlv-ava,#atlv-call{animation:none}}"+
+"@media(max-width:560px){#atlv{left:10px;bottom:10px}#atlv-name{font-size:13px}}";
 var wrap=document.createElement("div");wrap.id="atlv";
 wrap.innerHTML='<div id="atlv-bar"><div id="atlv-ava">🎙️</div><div><div id="atlv-name">AmirulTech Assistant</div><div id="atlv-status">Live Talking — Talk for free</div></div><button id="atlv-call">📞 Call</button></div>';
 document.body.appendChild(wrap);
