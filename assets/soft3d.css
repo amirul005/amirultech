@@ -1,0 +1,170 @@
+/* ============================================================
+   AmirulTech — Soft 3D design refresh (2026-12-18)
+   CSS only: no text, image or layout content changes.
+   Looks 3D through soft layered shadows; it is not real 3D.
+   To revert: remove the <link> to this file in index.html
+   (or revert the single commit that added it).
+   ============================================================ */
+
+/* ---------- Page background: very light mint-white ---------- */
+body.bg-light{
+  background:linear-gradient(160deg,#f4fbf6 0%,#eaf6ee 45%,#f7fcf8 100%);
+}
+.dark body,.dark body.bg-light{
+  background:linear-gradient(160deg,#0c1626 0%,#0f1d1a 55%,#0f172a 100%);
+}
+/* Alternate section bands get a soft mint tint */
+.bg-slate-50{background-color:#e9f6ed}
+.dark .dark\:bg-slate-900\/40,.dark .dark\:bg-slate-900\/50,.dark .dark\:bg-slate-900\/60{
+  background-color:rgba(13,32,28,.55);
+}
+#stats.bg-white{background-color:#f2faf4}
+.dark #stats{background-color:rgba(13,32,28,.55)}
+
+/* ---------- Puffy raised cards ---------- */
+.bg-white.rounded-2xl,.bg-white.rounded-xl,.bg-white.rounded-3xl,
+.free-card,.faq-item,.portfolio-item{
+  border-radius:1.75rem;
+  border-color:rgba(255,255,255,.9);
+  box-shadow:
+    10px 12px 28px rgba(18,64,38,.12),
+    -8px -8px 22px rgba(255,255,255,.95),
+    inset 0 1px 0 rgba(255,255,255,.9);
+}
+.dark .dark\:bg-slate-800.rounded-2xl,.dark .dark\:bg-slate-800.rounded-xl,
+.dark .dark\:bg-slate-800.rounded-3xl,.dark .free-card,.dark .faq-item,
+.dark .portfolio-item{
+  border-radius:1.75rem;
+  border-color:rgba(255,255,255,.06);
+  box-shadow:
+    10px 14px 30px rgba(0,0,0,.45),
+    -6px -6px 18px rgba(255,255,255,.04),
+    inset 0 1px 0 rgba(255,255,255,.07);
+}
+/* Gentle lift on hover, shadow deepens like a floating card */
+.bg-white.rounded-2xl,.bg-white.rounded-xl,.free-card,.portfolio-item{
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.bg-white.rounded-2xl:hover,.bg-white.rounded-xl:hover,
+.free-card:hover,.portfolio-item:hover{
+  transform:translateY(-4px);
+  box-shadow:
+    14px 20px 38px rgba(18,64,38,.16),
+    -8px -8px 22px rgba(255,255,255,.95),
+    inset 0 1px 0 rgba(255,255,255,.9);
+}
+.dark .dark\:bg-slate-800.rounded-2xl:hover,
+.dark .dark\:bg-slate-800.rounded-xl:hover,
+.dark .free-card:hover,.dark .portfolio-item:hover{
+  box-shadow:
+    14px 22px 40px rgba(0,0,0,.55),
+    -6px -6px 18px rgba(255,255,255,.04),
+    inset 0 1px 0 rgba(255,255,255,.07);
+}
+@media (prefers-reduced-motion:reduce){
+  .bg-white.rounded-2xl:hover,.bg-white.rounded-xl:hover,
+  .free-card:hover,.portfolio-item:hover{transform:none}
+}
+
+/* Small soft chips/badges */
+.bg-primary\/10.rounded-full,.bg-slate-100.rounded-full{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),2px 3px 8px rgba(18,64,38,.10);
+}
+.dark .bg-primary\/10.rounded-full,.dark .bg-slate-100.rounded-full{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),2px 3px 8px rgba(0,0,0,.35);
+}
+/* Icon tiles look like raised soft buttons */
+.w-12.h-12.rounded-xl.bg-primary\/10,.w-11.h-11.rounded-xl.bg-primary\/10{
+  border-radius:1.1rem;
+  box-shadow:
+    5px 6px 14px rgba(18,64,38,.14),
+    -4px -4px 10px rgba(255,255,255,.9),
+    inset 0 1px 0 rgba(255,255,255,.85);
+}
+.dark .w-12.h-12.rounded-xl.bg-primary\/10,
+.dark .w-11.h-11.rounded-xl.bg-primary\/10{
+  box-shadow:
+    5px 6px 14px rgba(0,0,0,.45),
+    -3px -3px 8px rgba(255,255,255,.04),
+    inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* ---------- Glossy green buttons (brand gradient kept) ---------- */
+.bg-primary,button.bg-primary,a.bg-primary{
+  border-radius:9999px;
+  box-shadow:
+    0 10px 22px rgba(22,163,74,.35),
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -2px 4px rgba(5,46,22,.25);
+}
+.bg-primary:hover{
+  box-shadow:
+    0 14px 28px rgba(22,163,74,.42),
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -2px 4px rgba(5,46,22,.25);
+}
+.bg-gradient-to-br.from-primary,.bg-gradient-to-r.from-primary,
+.filter-btn.active,.blog-filter.active{
+  box-shadow:
+    0 10px 24px rgba(22,163,74,.38),
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -2px 5px rgba(5,46,22,.22);
+}
+.filter-btn,.blog-filter{
+  box-shadow:3px 4px 10px rgba(18,64,38,.10),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.dark .filter-btn,.dark .blog-filter{
+  box-shadow:3px 4px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+/* ---------- Soft raised nav bar when scrolled ---------- */
+.navbar-scrolled{
+  background:rgba(247,252,248,.92);
+  border-radius:0 0 1.5rem 1.5rem;
+  box-shadow:0 14px 32px rgba(18,64,38,.14),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.dark .navbar-scrolled{
+  background:rgba(13,24,32,.94);
+  box-shadow:0 14px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.nav-link{border-radius:9999px}
+.nav-link:hover{background:rgba(9,244,103,.12)}
+.dark .nav-link:hover{background:rgba(9,244,103,.10)}
+
+/* ---------- Hero: portrait frame + glow in brand greens ---------- */
+.hero-photo-box{
+  border-radius:2.5rem;
+  box-shadow:
+    18px 24px 48px rgba(18,64,38,.22),
+    -10px -10px 30px rgba(255,255,255,.9),
+    inset 0 1px 0 rgba(255,255,255,.8);
+}
+.dark .hero-photo-box{
+  box-shadow:
+    18px 24px 48px rgba(0,0,0,.55),
+    -8px -8px 24px rgba(255,255,255,.04),
+    inset 0 1px 0 rgba(255,255,255,.08);
+}
+.hero-glow{
+  background:
+    radial-gradient(320px 320px at 88% 10%,rgba(9,244,103,.16),rgba(9,244,103,0) 70%),
+    radial-gradient(420px 420px at 6% 90%,rgba(22,163,74,.14),rgba(22,163,74,0) 70%);
+}
+
+/* ---------- Form fields: soft inset wells ---------- */
+input:not([type="checkbox"]):not([type="radio"]),textarea,select{
+  border-radius:1rem;
+  box-shadow:
+    inset 4px 4px 10px rgba(18,64,38,.08),
+    inset -4px -4px 10px rgba(255,255,255,.9);
+}
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark textarea,.dark select{
+  box-shadow:
+    inset 4px 4px 10px rgba(0,0,0,.45),
+    inset -3px -3px 8px rgba(255,255,255,.04);
+}
+
+/* ---------- Focus stays clearly visible ---------- */
+:focus-visible{outline:3px solid #16a34a;outline-offset:2px}
+.dark :focus-visible{outline-color:#09f467}
