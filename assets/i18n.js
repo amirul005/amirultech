@@ -148,6 +148,14 @@
   });
 
   function buildSelector() {
+    /* Reuse the inline stub selector from index.html when present
+       (it is shown before this file lazy-loads). */
+    var existing = document.getElementById('at-lang');
+    if (existing) {
+      existing.value = current;
+      existing.addEventListener('change', function () { setLanguage(existing.value); });
+      return;
+    }
     var style = document.createElement('style');
     style.textContent =
       '#at-lang{appearance:none;-webkit-appearance:none;cursor:pointer;' +
