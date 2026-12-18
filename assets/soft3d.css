@@ -415,3 +415,236 @@ h1,h2,h3,.text-dark{color:#0f2a1d}
   background-clip:text;
   color:transparent;
 }
+
+/* ============================================================
+   Balanced cool colour harmony + typography (2026-12-18)
+   Amirul: colours across the whole site, balanced, 3D-like
+   beauty kept, good uncommon text colours, cool/calm feel,
+   good text design. CSS only — no text/image/function change.
+   Palette: cool mint-white base, pale aqua/sky tints at low
+   saturation, brand green #09f467 -> #16a34a primary, deep
+   teal headings, emerald/aqua supporting accents, amber only
+   for star ratings. No strong blue blocks.
+   ============================================================ */
+:root{
+  --ink:#0e2a1f;            /* deep green-navy headings */
+  --body:#33473f;           /* cool green-slate body text */
+  --muted:#4c655b;          /* muted, still high contrast */
+  --faint:#5d7a6e;
+  --teal:#0f766e;
+  --emerald:#059669;
+  --aqua:#0d9488;
+  --mint:#e7f6ec;
+  --aqua-tint:#e3f4f1;
+  --sky-tint:#e8f3f2;
+  --card:#ffffff;
+  --shadow-cool:rgba(13,64,48,.13);
+}
+.dark{
+  --ink:#f2fbf5;
+  --body:#c9d8d2;
+  --muted:#a9beb4;
+  --faint:#93a89e;
+}
+
+/* ---------- Cool calm base + harmonious section bands ---------- */
+body.bg-light{
+  background:
+    radial-gradient(900px 520px at 92% -4%,rgba(45,212,191,.10),rgba(45,212,191,0) 65%),
+    radial-gradient(820px 520px at -6% 22%,rgba(9,244,103,.09),rgba(9,244,103,0) 65%),
+    linear-gradient(165deg,#f6fcf8 0%,#ecf7f0 42%,#eef7f4 72%,#f8fdfa 100%);
+  color:var(--body);
+}
+#about{background:linear-gradient(180deg,rgba(227,244,241,.55),rgba(227,244,241,0) 70%)}
+#services{background:linear-gradient(180deg,rgba(231,246,236,.75),rgba(231,246,236,.15) 75%)}
+#process{background:linear-gradient(180deg,#e9f4f1,#f2faf5)}
+#portfolio{background:linear-gradient(180deg,rgba(232,243,242,.5),rgba(232,243,242,0) 70%)}
+#reviews{background:linear-gradient(180deg,#e6f5ef,#f4fbf7)}
+#blog{background:linear-gradient(180deg,#ebf7ee,#f6fcf8)}
+#faq{background:linear-gradient(180deg,#e9f4f1,#f3faf6)}
+#free-audit{background:linear-gradient(180deg,#e2f4e9,#eef8f2)}
+#contact{background:linear-gradient(180deg,#e7f4f0,#f5fbf8)}
+#stats.bg-white{
+  background:linear-gradient(90deg,#eef9f1,#e6f5ef 50%,#eef9f1);
+  border-color:rgba(13,148,136,.14);
+}
+.dark body,.dark body.bg-light{
+  background:
+    radial-gradient(900px 520px at 92% -4%,rgba(45,212,191,.07),rgba(45,212,191,0) 65%),
+    linear-gradient(165deg,#0a1714 0%,#0c1d19 48%,#0a1a20 100%);
+  color:var(--body);
+}
+.dark #about,.dark #services,.dark #process,.dark #portfolio,
+.dark #reviews,.dark #blog,.dark #faq,.dark #free-audit,.dark #contact{
+  background:linear-gradient(180deg,rgba(13,42,36,.5),rgba(13,42,36,.08) 75%);
+}
+.dark #stats{background:linear-gradient(90deg,rgba(13,42,36,.65),rgba(10,36,34,.65));border-color:rgba(45,212,191,.14)}
+
+/* ---------- Text colours: uncommon, cool, high contrast ---------- */
+h1,h2,h3,h4,.text-dark{color:var(--ink)}
+body,p,li{color:inherit}
+.text-slate-800,.text-slate-700{color:#2c4238}
+.text-slate-600{color:var(--muted)}
+.text-slate-500{color:var(--faint)}
+.text-slate-400{color:#6d8a7d}
+.dark .dark\:text-white{color:#f2fbf5}
+.dark .dark\:text-slate-200{color:#dbe9e1}
+.dark .dark\:text-slate-300{color:#c9d8d2}
+.dark .dark\:text-slate-400{color:#a9beb4}
+.dark .dark\:text-slate-500{color:#93a89e}
+.text-primary{color:#128a43}
+.dark .dark\:text-secondary{color:#2ee06f}
+a{transition:color .2s ease}
+a:hover{color:#0f766e}
+.dark a:hover{color:#2ee06f}
+::selection{background:rgba(9,244,103,.35);color:#0e2a1f}
+
+/* ---------- Typography hierarchy (existing fonts only) ---------- */
+body{font-size:1rem;line-height:1.7;letter-spacing:.002em}
+h2.text-3xl,h2[class*="text-4xl"]{
+  font-size:clamp(1.95rem,3.4vw,2.6rem);
+  line-height:1.16;letter-spacing:-.022em;font-weight:800;
+}
+h3{letter-spacing:-.012em;line-height:1.32}
+.text-lg.font-bold{font-size:1.14rem}
+p.text-sm,.faq-answer,.text-sm.leading-relaxed{
+  font-size:.94rem;line-height:1.72;
+}
+.text-base{line-height:1.75}
+.text-xs{line-height:1.55}
+/* Section eyebrow labels: one consistent style */
+.text-primary.uppercase,.dark\:text-secondary.uppercase,
+p.uppercase.tracking-wider,span.uppercase.tracking-wider{
+  color:var(--teal);font-size:.8rem;font-weight:700;
+  letter-spacing:.16em;
+}
+.dark .dark\:text-secondary.uppercase{color:#2dd4bf}
+/* Buttons: weight + spacing polish */
+a.bg-primary,button.bg-primary,.free-service-btn,.filter-btn,.blog-filter{
+  font-weight:700;letter-spacing:.012em;
+}
+/* Bengali / Hindi / Arabic need generous line-height */
+html[lang="bn"] body,html[lang="hi"] body,html[lang="ar"] body{line-height:1.85}
+html[lang="bn"] p,html[lang="hi"] p,html[lang="ar"] p,
+html[lang="bn"] li,html[lang="hi"] li,html[lang="ar"] li{line-height:1.85}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{
+  line-height:1.42;letter-spacing:0;
+}
+html[lang="bn"] .text-sm,html[lang="hi"] .text-sm,html[lang="ar"] .text-sm{line-height:1.8}
+
+/* ---------- Soft-3D cards: cool-tinted shadow language ---------- */
+.bg-white.rounded-2xl,.bg-white.rounded-xl,.bg-white.rounded-3xl,
+.free-card,.faq-item,.portfolio-item{
+  background:linear-gradient(180deg,#ffffff,#fbfefc);
+  border-color:rgba(13,148,136,.12);
+  box-shadow:
+    10px 14px 30px var(--shadow-cool),
+    -8px -8px 22px rgba(255,255,255,.95),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+.bg-white.rounded-2xl:hover,.bg-white.rounded-xl:hover,
+.free-card:hover,.portfolio-item:hover{
+  box-shadow:
+    14px 22px 40px rgba(13,64,48,.17),
+    -8px -8px 22px rgba(255,255,255,.95),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+.dark .dark\:bg-slate-800.rounded-2xl,.dark .dark\:bg-slate-800.rounded-xl,
+.dark .dark\:bg-slate-800.rounded-3xl,.dark .free-card,.dark .faq-item,
+.dark .portfolio-item{
+  background:linear-gradient(180deg,rgba(20,44,38,.92),rgba(15,36,31,.92));
+  border-color:rgba(45,212,191,.12);
+}
+
+/* ---------- Service icon tiles: harmonious cool cycle ---------- */
+#services .w-12.h-12.rounded-xl{
+  background:linear-gradient(145deg,#e7f8ee,#d3f2df);color:#128a43;
+}
+#services .grid>div:nth-child(4n+2) .w-12.h-12.rounded-xl{
+  background:linear-gradient(145deg,#e0f5f1,#c8ece5);color:#0f766e;
+}
+#services .grid>div:nth-child(4n+3) .w-12.h-12.rounded-xl{
+  background:linear-gradient(145deg,#e2f6f4,#c9ede8);color:#0d9488;
+}
+#services .grid>div:nth-child(4n) .w-12.h-12.rounded-xl{
+  background:linear-gradient(145deg,#e9f7e4,#d6efc9);color:#15803d;
+}
+.dark #services .w-12.h-12.rounded-xl{
+  background:linear-gradient(145deg,rgba(9,244,103,.16),rgba(13,148,136,.16));color:#2ee06f;
+}
+.dark #services .grid>div:nth-child(4n+2) .w-12.h-12.rounded-xl{color:#2dd4bf}
+.dark #services .grid>div:nth-child(4n+3) .w-12.h-12.rounded-xl{color:#5eead4}
+
+/* Stats numbers, process numbers, stars */
+#stats .counter,#stats .text-3xl{
+  background:linear-gradient(90deg,#0f766e,#16a34a 55%,#22c55e);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#process .text-3xl.font-extrabold{color:var(--teal)}
+.dark #process .text-3xl.font-extrabold{color:#2dd4bf}
+#process .w-24.h-24{
+  background:linear-gradient(160deg,#ffffff,#eef9f2);
+  border-color:rgba(13,148,136,.28);
+  box-shadow:10px 14px 28px var(--shadow-cool),-6px -6px 18px rgba(255,255,255,.9),inset 0 1px 0 #fff;
+}
+.dark #process .w-24.h-24{
+  background:linear-gradient(160deg,#14332b,#0f2921);
+  border-color:rgba(45,212,191,.3);
+}
+.review-star,.text-yellow-400{color:#f59e0b}
+
+/* Chips, tags, filters in cool tints */
+.bg-slate-100{background-color:#e8f4ee}
+.dark .dark\:bg-slate-800{background-color:rgba(20,44,38,.85)}
+.bg-primary\/10{background-color:rgba(13,148,136,.10)}
+.filter-btn,.blog-filter{background-color:#eaf6ef;color:#2c4238}
+.dark .filter-btn,.dark .blog-filter{background-color:rgba(20,44,38,.9);color:#c9d8d2}
+.filter-btn:hover,.blog-filter:hover{background-color:#d9f2e2;color:#0f766e}
+.dark .filter-btn:hover,.dark .blog-filter:hover{background-color:rgba(13,148,136,.25);color:#2ee06f}
+.filter-btn.active,.blog-filter.active{
+  background:linear-gradient(135deg,#09c95e,#16a34a);color:#ffffff;
+}
+
+/* Gradient buttons that were cyan/blue -> brand green */
+.bg-gradient-to-r.from-cyan-500,.from-cyan-500{
+  background-image:linear-gradient(90deg,#09c95e,#16a34a);
+}
+.hover\:from-cyan-600:hover{
+  background-image:linear-gradient(90deg,#16a34a,#128a43);
+}
+
+/* Form fields keep inset wells, cool tint */
+input:not([type="checkbox"]):not([type="radio"]),textarea,select{
+  background-color:#fbfefc;border-color:rgba(13,148,136,.22);color:var(--ink);
+}
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark textarea,.dark select{
+  background-color:rgba(12,32,27,.9);border-color:rgba(45,212,191,.22);color:#f2fbf5;
+}
+input::placeholder,textarea::placeholder{color:#7d968a}
+.dark input::placeholder,.dark textarea::placeholder{color:#7e968a}
+
+/* ---------- Footer: calm deep green-navy tie-together ---------- */
+footer.bg-dark{
+  background:linear-gradient(165deg,#0b2e23 0%,#0a2530 58%,#081c26 100%);
+  color:#c9d8d2;
+}
+footer h3,footer .font-semibold.text-white{color:#f2fbf5;letter-spacing:.01em}
+footer p,footer li,footer a{color:#b7cdc2}
+footer a:hover{color:#2ee06f}
+footer .text-slate-400{color:#9db8ab}
+footer .bg-slate-800{
+  background:rgba(255,255,255,.07);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),4px 6px 14px rgba(0,0,0,.35);
+  border-radius:.85rem;
+}
+footer .bg-slate-800:hover{background:linear-gradient(135deg,#09c95e,#16a34a);color:#fff}
+footer .text-secondary{color:#2ee06f}
+
+/* Button/link hover text must stay readable on green */
+a.bg-primary:hover,button.bg-primary:hover,
+a[class*="bg-gradient"]:hover,button[class*="bg-gradient"]:hover,
+.filter-btn.active:hover,.blog-filter.active:hover{color:#ffffff}
+.dark a.bg-primary:hover,.dark button.bg-primary:hover{color:#ffffff}
