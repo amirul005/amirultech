@@ -884,21 +884,24 @@ a.contact-info-card:hover .contact-info-value{color:#128a43}
   }
 }
 
-/* Hero portrait bigger on tablet/PC only (2026-12-18); mobile
-   (<768px) size and text-first order unchanged. Base sizes in
-   index.html: 280px, 384px from 640px, 448px from 1024px. */
+/* Hero portrait size on tablet/PC (2026-12-18): Amirul asked
+   for it smaller again after the enlarged version, so back near
+   the original balanced size. Mobile (<768px) size and
+   text-first order unchanged. Base sizes in index.html: 280px,
+   384px from 640px, 448px from 1024px. */
 @media (min-width:768px) and (max-width:1023px){
-  #home .hero-photo-box{width:432px;height:432px}
+  #home .hero-photo-box{width:384px;height:384px}
 }
 @media (min-width:1024px){
-  /* Wider image column so the bigger portrait never overlaps text */
-  #home>div>.grid{grid-template-columns:.94fr 1.06fr;column-gap:3.5rem}
-  #home .hero-photo-box{width:512px;height:512px}
+  /* Even columns; framed portrait (448+24px) sits in the gap
+     margin without overlapping the text column */
+  #home>div>.grid{grid-template-columns:1fr 1fr;column-gap:3.5rem}
+  #home .hero-photo-box{width:448px;height:448px}
   #home .grid>.order-1>.relative::before{width:224px;height:170px;top:-50px;right:-52px}
   #home .grid>.order-1>.relative::after{width:192px;height:192px;bottom:-58px;left:-58px}
 }
 @media (min-width:1280px){
-  #home .hero-photo-box{width:544px;height:544px}
+  #home .hero-photo-box{width:480px;height:480px}
 }
 
 /* ---------- Hero text lighting (2026-12-18) ----------
