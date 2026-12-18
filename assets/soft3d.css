@@ -846,20 +846,20 @@ a.contact-info-card:hover .contact-info-value{color:#128a43}
 #home .grid>.order-1>.relative{
   padding:7px;
   border-radius:3rem;
-  background:linear-gradient(145deg,#09f467,#16a34a 55%,#0f766e);
+  background:linear-gradient(145deg,#2563eb,#7c3aed 55%,#0d9488);
   box-shadow:
-    22px 30px 56px rgba(18,64,38,.28),
-    0 0 0 1px rgba(22,163,74,.25),
-    0 18px 44px rgba(9,244,103,.22),
+    22px 30px 56px rgba(49,46,129,.30),
+    0 0 0 1px rgba(124,58,237,.28),
+    0 18px 44px rgba(124,58,237,.24),
     -12px -12px 32px rgba(255,255,255,.85);
 }
 #home .hero-photo-box{
   position:relative;z-index:1;
-  border:9px solid #ffffff;
+  border:9px solid #e9e4fb;
   border-radius:2.55rem;
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,.8),
-    0 10px 28px rgba(18,64,38,.18);
+    0 10px 28px rgba(49,46,129,.20);
 }
 /* Small balls: dotted grid top-right + soft green blob glow */
 #home .grid>.order-1>.relative::before{
@@ -869,8 +869,8 @@ a.contact-info-card:hover .contact-info-value{color:#128a43}
   width:196px;height:150px;
   border-radius:2rem;
   background:
-    radial-gradient(circle,rgba(22,163,74,.55) 3.2px,transparent 3.8px) 0 0/23px 23px,
-    radial-gradient(closest-side,rgba(9,244,103,.30),rgba(9,244,103,0) 72%);
+    radial-gradient(circle,rgba(124,58,237,.55) 3.2px,transparent 3.8px) 0 0/23px 23px,
+    radial-gradient(closest-side,rgba(59,130,246,.30),rgba(59,130,246,0) 72%);
   pointer-events:none;
   animation:hero-dots-float 7s ease-in-out infinite alternate;
 }
@@ -881,10 +881,10 @@ a.contact-info-card:hover .contact-info-value{color:#128a43}
   bottom:-52px;left:-52px;
   width:168px;height:168px;
   border-radius:9999px;
-  border:2px solid rgba(13,148,136,.35);
+  border:2px solid rgba(124,58,237,.35);
   background:
     radial-gradient(circle,rgba(13,148,136,.5) 3px,transparent 3.6px) 0 0/22px 22px,
-    radial-gradient(closest-side,rgba(45,212,191,.26),rgba(45,212,191,0) 72%);
+    radial-gradient(closest-side,rgba(139,92,246,.26),rgba(139,92,246,0) 72%);
   pointer-events:none;
   animation:hero-dots-float 8.5s ease-in-out infinite alternate-reverse;
 }
@@ -893,23 +893,23 @@ a.contact-info-card:hover .contact-info-value{color:#128a43}
   to{transform:translateY(6px)}
 }
 .dark #home .grid>.order-1>.relative{
-  background:linear-gradient(145deg,#09f467,#128a43 55%,#0b5f56);
+  background:linear-gradient(145deg,#3b82f6,#8b5cf6 55%,#14b8a6);
   box-shadow:
     22px 30px 56px rgba(0,0,0,.6),
-    0 0 0 1px rgba(9,244,103,.3),
-    0 18px 44px rgba(9,244,103,.16);
+    0 0 0 1px rgba(139,92,246,.35),
+    0 18px 44px rgba(139,92,246,.20);
 }
-.dark #home .hero-photo-box{border-color:#e8f5ee}
+.dark #home .hero-photo-box{border-color:#3b3560}
 .dark #home .grid>.order-1>.relative::before{
   background:
-    radial-gradient(circle,rgba(9,244,103,.5) 3.2px,transparent 3.8px) 0 0/23px 23px,
-    radial-gradient(closest-side,rgba(9,244,103,.22),rgba(9,244,103,0) 72%);
+    radial-gradient(circle,rgba(167,139,250,.55) 3.2px,transparent 3.8px) 0 0/23px 23px,
+    radial-gradient(closest-side,rgba(59,130,246,.24),rgba(59,130,246,0) 72%);
 }
 .dark #home .grid>.order-1>.relative::after{
-  border-color:rgba(45,212,191,.4);
+  border-color:rgba(167,139,250,.45);
   background:
     radial-gradient(circle,rgba(45,212,191,.45) 3px,transparent 3.6px) 0 0/22px 22px,
-    radial-gradient(closest-side,rgba(45,212,191,.18),rgba(45,212,191,0) 72%);
+    radial-gradient(closest-side,rgba(139,92,246,.20),rgba(139,92,246,0) 72%);
 }
 @media (max-width:640px){
   #home .grid>.order-1>.relative{padding:5px;border-radius:2.4rem}
@@ -917,17 +917,34 @@ a.contact-info-card:hover .contact-info-value{color:#128a43}
   #home .grid>.order-1>.relative::before{
     top:-30px;right:-26px;width:132px;height:104px;
     background:
-      radial-gradient(circle,rgba(22,163,74,.55) 2.6px,transparent 3.2px) 0 0/19px 19px,
-      radial-gradient(closest-side,rgba(9,244,103,.30),rgba(9,244,103,0) 72%);
+      radial-gradient(circle,rgba(124,58,237,.55) 2.6px,transparent 3.2px) 0 0/19px 19px,
+      radial-gradient(closest-side,rgba(59,130,246,.30),rgba(59,130,246,0) 72%);
   }
   #home .grid>.order-1>.relative::after{
     bottom:-36px;left:-30px;width:116px;height:116px;
     background:
       radial-gradient(circle,rgba(13,148,136,.5) 2.5px,transparent 3.1px) 0 0/18px 18px,
-      radial-gradient(closest-side,rgba(45,212,191,.26),rgba(45,212,191,0) 72%);
+      radial-gradient(closest-side,rgba(139,92,246,.26),rgba(139,92,246,0) 72%);
   }
 }
 @media (prefers-reduced-motion:reduce){
   #home .grid>.order-1>.relative::before,
   #home .grid>.order-1>.relative::after{animation:none}
+}
+
+/* Hero portrait bigger on tablet/PC only (2026-12-18); mobile
+   (<768px) size and text-first order unchanged. Base sizes in
+   index.html: 280px, 384px from 640px, 448px from 1024px. */
+@media (min-width:768px) and (max-width:1023px){
+  #home .hero-photo-box{width:432px;height:432px}
+}
+@media (min-width:1024px){
+  /* Wider image column so the bigger portrait never overlaps text */
+  #home>div>.grid{grid-template-columns:.94fr 1.06fr;column-gap:3.5rem}
+  #home .hero-photo-box{width:512px;height:512px}
+  #home .grid>.order-1>.relative::before{width:224px;height:170px;top:-50px;right:-52px}
+  #home .grid>.order-1>.relative::after{width:192px;height:192px;bottom:-58px;left:-58px}
+}
+@media (min-width:1280px){
+  #home .hero-photo-box{width:544px;height:544px}
 }
