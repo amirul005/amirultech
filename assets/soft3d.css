@@ -715,3 +715,32 @@ input::placeholder,textarea::placeholder{color:#5d7a6e}
   background:linear-gradient(90deg,#0f766e,#128a43 55%,#16a34a);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
+
+/* ---------- Reviews left, form right (lg: classes missing in compiled CSS) ---------- */
+#reviews .max-w-7xl>.grid{
+  display:grid;grid-template-columns:1fr;gap:2rem;align-items:start;
+}
+#reviews .max-w-7xl>.grid>*{min-width:0}
+@media (min-width:1024px){
+  #reviews .max-w-7xl>.grid{grid-template-columns:3fr 2fr;gap:2.5rem}
+  #review-form-card{position:sticky;top:7rem}
+}
+#review-form-card{
+  background:linear-gradient(180deg,#ffffff,#fbfefc);
+  border-color:rgba(13,148,136,.12);
+  border-radius:1.75rem;
+  box-shadow:
+    10px 14px 30px var(--shadow-cool),
+    -8px -8px 22px rgba(255,255,255,.95),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+.dark #review-form-card{
+  background:linear-gradient(180deg,rgba(20,44,38,.92),rgba(15,36,31,.92));
+  border-color:rgba(45,212,191,.12);
+  box-shadow:10px 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.dark #reviews-grid article{
+  background:linear-gradient(180deg,rgba(20,44,38,.92),rgba(15,36,31,.92));
+  border-color:rgba(45,212,191,.12);
+  box-shadow:10px 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);
+}
