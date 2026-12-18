@@ -126,7 +126,30 @@ applyPortfolio();const caseData={havalock:{title:"HavaLock",category:"Service We
         "\nWebsite: " + site.value.trim() +
         "\nName: " + name.value.trim() +
         "\nWhatsApp: " + waInput.value.trim();
+      // Open WhatsApp first, inside the submit gesture, so popup
+      // blockers allow it; the email copy below must never block it.
       window.open("https://wa.me/8801313332061?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      // Also email Amirul a copy, so the request is not lost if the
+      // visitor never presses send in WhatsApp. Fire-and-forget.
+      var hpWa = form.querySelector('[name="website_hp"]');
+      var typedEmail = emailInput ? emailInput.value.trim() : "";
+      try {
+        fetch("/api/contact-form", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            form_type: "free-audit",
+            free_option: service,
+            website_url: site.value.trim(),
+            name: name.value.trim(),
+            email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typedEmail) ? typedEmail : "",
+            contact_method: "WhatsApp",
+            whatsapp: waInput.value.trim(),
+            website_hp: hpWa ? hpWa.value : ""
+          }),
+          keepalive: true
+        }).catch(function () { /* WhatsApp path already opened */ });
+      } catch (e) { /* never break the WhatsApp opening */ }
       form.reset(); applyMethod();
       if (success) { success.textContent = "Thank you! WhatsApp is now open — press send and Amirul will reply soon."; success.classList.remove("hidden"); }
       if (note) note.textContent = "Your request opens in WhatsApp — press send to message Amirul directly.";

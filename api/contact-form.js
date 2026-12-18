@@ -21,7 +21,16 @@ export default async function handler(req, res) {
   const formType = clean(b.form_type, 30) || "contact";
   const name = clean(b.name, 120);
   const email = clean(b.email, 200);
-  if (!name || !EMAIL_RE.test(email)) {
+  const contactMethod = clean(b.contact_method, 40) || "Email";
+  const whatsapp = clean(b.whatsapp, 40);
+  // Free Audit via WhatsApp: the visitor may not have given an email.
+  // Allow it empty when a WhatsApp number (≥7 digits) is present, so
+  // Amirul still gets an email copy of the request.
+  const whatsappAudit =
+    formType === "free-audit" &&
+    contactMethod.toLowerCase() === "whatsapp" &&
+    whatsapp.replace(/\D/g, "").length >= 7;
+  if (!name || (!EMAIL_RE.test(email) && !(whatsappAudit && !email))) {
     return res.status(400).json({ success: false, error: "Name and a valid email are required." });
   }
 
@@ -35,7 +44,8 @@ export default async function handler(req, res) {
       email,
       free_option: clean(b.free_option, 120) || "Free Website Audit",
       website_url: website,
-      contact_method: clean(b.contact_method, 40) || "Email",
+      contact_method: contactMethod,
+      whatsapp,
     };
   } else {
     const projectType = clean(b.project_type, 120);
