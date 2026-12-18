@@ -836,100 +836,52 @@ a.contact-info-card:hover .contact-info-value{color:#128a43}
   .contact-available-dot::after{animation:none;opacity:0}
 }
 
-/* ---------- Hero portrait: thicker frame + dotted background (2026-12-18) ----------
-   Amirul: bigger border, small balls/dots behind the image, good
-   background design. CSS only; image and text unchanged.
-   Wrapper = #home .grid>.order-1>.relative (the div around
-   .hero-photo-box). Its pseudo-elements paint the decoration
-   behind the portrait; the hero section is overflow-hidden, so
-   nothing can cause horizontal scroll. */
+/* ---------- Hero portrait: clean white frame (2026-12-18) ----------
+   Amirul: remove the blue/violet border colours, white only --
+   the colours hurt the eyes and the text beside the image was
+   hard to read. Thick white frame, soft neutral shadow, and
+   only very pale mint dots at the top-right corner (away from
+   the text column). No coloured glow, no float animation.
+   CSS only; image, text and sizes unchanged. */
 #home .grid>.order-1>.relative{
-  padding:7px;
+  padding:12px;
   border-radius:3rem;
-  background:linear-gradient(145deg,#2563eb,#7c3aed 55%,#0d9488);
+  background:#ffffff;
   box-shadow:
-    22px 30px 56px rgba(49,46,129,.30),
-    0 0 0 1px rgba(124,58,237,.28),
-    0 18px 44px rgba(124,58,237,.24),
-    -12px -12px 32px rgba(255,255,255,.85);
+    18px 24px 48px rgba(18,64,38,.16),
+    -10px -10px 30px rgba(255,255,255,.9);
 }
 #home .hero-photo-box{
   position:relative;z-index:1;
-  border:9px solid #e9e4fb;
-  border-radius:2.55rem;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.8),
-    0 10px 28px rgba(49,46,129,.20);
+  border:none;
+  border-radius:2.45rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
 }
-/* Small balls: dotted grid top-right + soft green blob glow */
+/* Very pale mint dots, top-right only, away from the text */
 #home .grid>.order-1>.relative::before{
   content:"";
   position:absolute;z-index:0;
-  top:-44px;right:-46px;
-  width:196px;height:150px;
+  top:-40px;right:-42px;
+  width:180px;height:138px;
   border-radius:2rem;
-  background:
-    radial-gradient(circle,rgba(124,58,237,.55) 3.2px,transparent 3.8px) 0 0/23px 23px,
-    radial-gradient(closest-side,rgba(59,130,246,.30),rgba(59,130,246,0) 72%);
+  background:radial-gradient(circle,rgba(22,163,74,.14) 2.6px,transparent 3.2px) 0 0/23px 23px;
   pointer-events:none;
-  animation:hero-dots-float 7s ease-in-out infinite alternate;
 }
-/* Small balls bottom-left inside a thin ring + aqua blob glow */
-#home .grid>.order-1>.relative::after{
-  content:"";
-  position:absolute;z-index:0;
-  bottom:-52px;left:-52px;
-  width:168px;height:168px;
-  border-radius:9999px;
-  border:2px solid rgba(124,58,237,.35);
-  background:
-    radial-gradient(circle,rgba(13,148,136,.5) 3px,transparent 3.6px) 0 0/22px 22px,
-    radial-gradient(closest-side,rgba(139,92,246,.26),rgba(139,92,246,0) 72%);
-  pointer-events:none;
-  animation:hero-dots-float 8.5s ease-in-out infinite alternate-reverse;
-}
-@keyframes hero-dots-float{
-  from{transform:translateY(-5px)}
-  to{transform:translateY(6px)}
-}
+#home .grid>.order-1>.relative::after{content:none}
 .dark #home .grid>.order-1>.relative{
-  background:linear-gradient(145deg,#3b82f6,#8b5cf6 55%,#14b8a6);
-  box-shadow:
-    22px 30px 56px rgba(0,0,0,.6),
-    0 0 0 1px rgba(139,92,246,.35),
-    0 18px 44px rgba(139,92,246,.20);
+  background:#e6eae7;
+  box-shadow:18px 24px 48px rgba(0,0,0,.55);
 }
-.dark #home .hero-photo-box{border-color:#3b3560}
 .dark #home .grid>.order-1>.relative::before{
-  background:
-    radial-gradient(circle,rgba(167,139,250,.55) 3.2px,transparent 3.8px) 0 0/23px 23px,
-    radial-gradient(closest-side,rgba(59,130,246,.24),rgba(59,130,246,0) 72%);
-}
-.dark #home .grid>.order-1>.relative::after{
-  border-color:rgba(167,139,250,.45);
-  background:
-    radial-gradient(circle,rgba(45,212,191,.45) 3px,transparent 3.6px) 0 0/22px 22px,
-    radial-gradient(closest-side,rgba(139,92,246,.20),rgba(139,92,246,0) 72%);
+  background:radial-gradient(circle,rgba(134,239,172,.12) 2.6px,transparent 3.2px) 0 0/23px 23px;
 }
 @media (max-width:640px){
-  #home .grid>.order-1>.relative{padding:5px;border-radius:2.4rem}
-  #home .hero-photo-box{border-width:6px;border-radius:2.05rem}
+  #home .grid>.order-1>.relative{padding:8px;border-radius:2.4rem}
+  #home .hero-photo-box{border-radius:2rem}
   #home .grid>.order-1>.relative::before{
-    top:-30px;right:-26px;width:132px;height:104px;
-    background:
-      radial-gradient(circle,rgba(124,58,237,.55) 2.6px,transparent 3.2px) 0 0/19px 19px,
-      radial-gradient(closest-side,rgba(59,130,246,.30),rgba(59,130,246,0) 72%);
+    top:-28px;right:-24px;width:124px;height:96px;
+    background:radial-gradient(circle,rgba(22,163,74,.14) 2.2px,transparent 2.8px) 0 0/19px 19px;
   }
-  #home .grid>.order-1>.relative::after{
-    bottom:-36px;left:-30px;width:116px;height:116px;
-    background:
-      radial-gradient(circle,rgba(13,148,136,.5) 2.5px,transparent 3.1px) 0 0/18px 18px,
-      radial-gradient(closest-side,rgba(139,92,246,.26),rgba(139,92,246,0) 72%);
-  }
-}
-@media (prefers-reduced-motion:reduce){
-  #home .grid>.order-1>.relative::before,
-  #home .grid>.order-1>.relative::after{animation:none}
 }
 
 /* Hero portrait bigger on tablet/PC only (2026-12-18); mobile
