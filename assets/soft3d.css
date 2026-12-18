@@ -391,3 +391,27 @@ h1,h2,h3,.text-dark{color:#0f2a1d}
   .hero-badge{font-size:.82rem;padding:.5rem .9rem;border-radius:1.4rem}
   .hero-badge-icon{width:1rem;height:1rem}
 }
+
+/* Hero headline (preview style: navy, green swoosh, green Business.) */
+#home .hero-headline{
+  color:#12263a;
+  letter-spacing:-.02em;
+  line-height:1.08;
+}
+.dark #home .hero-headline{color:#f8fafc}
+.hero-swoosh{position:relative;display:inline-block}
+.hero-swoosh::after{
+  content:"";
+  position:absolute;
+  left:-1%;right:-1%;
+  bottom:-.1em;
+  height:.2em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9 Q 50 1 98 6' fill='none' stroke='%2322c55e' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;
+  pointer-events:none;
+}
+.hero-business{
+  background:linear-gradient(90deg,#16a34a,#09f467);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
