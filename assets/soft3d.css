@@ -593,7 +593,10 @@ html[lang="bn"] .text-sm,html[lang="hi"] .text-sm,html[lang="ar"] .text-sm{line-
   background:linear-gradient(160deg,#14332b,#0f2921);
   border-color:rgba(45,212,191,.3);
 }
-.review-star,.text-yellow-400{color:#f59e0b}
+.text-yellow-400{color:#f59e0b}
+.review-star.text-yellow-400{color:#f59e0b}
+.review-star.text-slate-300{color:#cbd5e1}
+.dark .review-star.text-slate-300{color:#475569}
 
 /* Chips, tags, filters in cool tints */
 .bg-slate-100{background-color:#e8f4ee}
