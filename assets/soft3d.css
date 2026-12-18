@@ -900,3 +900,40 @@ a.contact-info-card:hover .contact-info-value{color:#128a43}
 @media (min-width:1280px){
   #home .hero-photo-box{width:544px;height:544px}
 }
+
+/* ---------- Hero text lighting (2026-12-18) ----------
+   Amirul: text wording and colours must not change; only a
+   little more "lighting" for clarity. Soft white glow behind
+   the text block + gentle text-shadow depth. No colour,
+   wording or layout change. */
+#home .grid>.order-2{position:relative;isolation:isolate}
+#home .grid>.order-2::before{
+  content:"";
+  position:absolute;z-index:-1;
+  inset:-7% -6%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0) 78%);
+  pointer-events:none;
+}
+#home .hero-headline{
+  text-shadow:0 1px 0 rgba(255,255,255,.65),0 12px 32px rgba(18,64,38,.10);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+#home .hero-business{
+  text-shadow:none;
+  filter:drop-shadow(0 2px 10px rgba(22,163,74,.18));
+}
+#home .grid>.order-2>p,
+#home #typed-text{
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+}
+.dark #home .grid>.order-2::before{
+  background:radial-gradient(closest-side,rgba(255,255,255,.07),rgba(255,255,255,0) 78%);
+}
+.dark #home .hero-headline{
+  text-shadow:0 1px 0 rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+}
+.dark #home .grid>.order-2>p,
+.dark #home #typed-text{
+  text-shadow:0 1px 0 rgba(0,0,0,.3);
+}
