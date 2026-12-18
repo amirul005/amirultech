@@ -744,3 +744,9 @@ input::placeholder,textarea::placeholder{color:#5d7a6e}
   border-color:rgba(45,212,191,.12);
   box-shadow:10px 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);
 }
+
+/* ---------- Mobile hero: text first, portrait below ---------- */
+@media (max-width:1023px){
+  #home .grid>.order-2{order:1}
+  #home .grid>.order-1{order:2}
+}
