@@ -168,3 +168,49 @@ input:not([type="checkbox"]):not([type="radio"]),textarea,select{
 /* ---------- Focus stays clearly visible ---------- */
 :focus-visible{outline:3px solid #16a34a;outline-offset:2px}
 .dark :focus-visible{outline-color:#09f467}
+
+/* ---------- Hero floating stat cards ---------- */
+.hero-float-card{
+  position:absolute;z-index:20;display:flex;align-items:center;gap:.65rem;
+  padding:.65rem .9rem;border-radius:1.25rem;pointer-events:none;
+  background:rgba(255,255,255,.96);color:#0f172a;
+  box-shadow:10px 14px 30px rgba(18,64,38,.18),-6px -6px 18px rgba(255,255,255,.95),inset 0 1px 0 rgba(255,255,255,.95);
+  animation:hero-float 5s ease-in-out infinite;
+}
+.dark .hero-float-card{
+  background:rgba(30,41,59,.96);color:#f1f5f9;
+  box-shadow:10px 14px 30px rgba(0,0,0,.5),-5px -5px 16px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.hero-float-icon{
+  display:flex;align-items:center;justify-content:center;flex:none;
+  width:2.5rem;height:2.5rem;border-radius:.9rem;color:#fff;
+  background:linear-gradient(135deg,#09f467,#16a34a);
+  box-shadow:4px 6px 14px rgba(22,163,74,.4),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.hero-float-icon svg{width:1.3rem;height:1.3rem}
+.hero-float-text{display:flex;flex-direction:column;line-height:1.15}
+.hero-float-text strong{font-size:1.25rem;font-weight:800}
+.hero-float-text span{font-size:.78rem;font-weight:600;color:#475569;white-space:nowrap}
+.dark .hero-float-text span{color:#cbd5e1}
+.hero-float-services{top:6%;left:-3.5rem}
+.hero-float-guides{bottom:9%;left:-3rem;animation-delay:-1.6s}
+.hero-float-demos{bottom:4%;right:-3rem;animation-delay:-3.2s}
+@keyframes hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.hero-float-card{animation:none}}
+/* Tablet: pull cards closer to the photo */
+@media (max-width:1100px){
+  .hero-float-services{left:-1.25rem}
+  .hero-float-guides{left:-1rem}
+  .hero-float-demos{right:-1rem}
+}
+/* Small screens: compact cards tucked at the photo corners, no overflow */
+@media (max-width:640px){
+  .hero-float-card{gap:.45rem;padding:.45rem .6rem;border-radius:1rem}
+  .hero-float-icon{width:1.9rem;height:1.9rem;border-radius:.65rem}
+  .hero-float-icon svg{width:1rem;height:1rem}
+  .hero-float-text strong{font-size:1rem}
+  .hero-float-text span{font-size:.65rem}
+  .hero-float-services{top:-.9rem;left:-.4rem}
+  .hero-float-guides{bottom:-.9rem;left:-.4rem}
+  .hero-float-demos{bottom:-.9rem;right:-.4rem}
+}
