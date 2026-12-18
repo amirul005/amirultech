@@ -317,3 +317,51 @@ h1,h2,h3,.text-dark{color:#0f2a1d}
 @media (prefers-reduced-motion:reduce){
   #navbar .nav-link::after{transition:none}
 }
+
+/* ---------- Pill nav polish: no tagline, single-line buttons (2026-12-18) ---------- */
+#navbar .flex.items-center.justify-between{gap:1rem}
+.nav-logo{align-items:center;gap:.65rem}
+.nav-logo-img{width:2.75rem;height:2.75rem;border-radius:1rem;flex:none}
+.nav-logo-name{font-size:1.45rem;line-height:1;white-space:nowrap}
+#navbar nav[aria-label="Main navigation"]{gap:.15rem;flex:none}
+#navbar .nav-link{white-space:nowrap;transition:background .2s ease,color .2s ease}
+#navbar .max-w-7xl .flex.items-center.gap-3{gap:.6rem;flex:none}
+#navbar #theme-toggle,#navbar #mobile-menu-btn{
+  width:2.6rem;height:2.6rem;padding:0;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .2s ease;
+}
+#navbar #at-lang{height:2.6rem;flex:none;white-space:nowrap}
+#navbar .max-w-7xl a[href="#free-audit"],
+#navbar .max-w-7xl a[href="#contact"].bg-primary{
+  white-space:nowrap;flex:none;height:2.6rem;
+  padding:.55rem 1.05rem;font-size:.875rem;line-height:1;
+  align-items:center;justify-content:center;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#navbar .max-w-7xl a[href="#free-audit"]:hover,
+#navbar .max-w-7xl a[href="#contact"].bg-primary:hover{transform:translateY(-1px)}
+/* Medium widths: tighten before anything wraps */
+@media (min-width:1024px) and (max-width:1330px){
+  #navbar>.max-w-7xl{padding-left:.9rem;padding-right:.9rem}
+  #navbar .flex.items-center.justify-between{gap:.55rem}
+  .nav-logo{gap:.5rem}
+  .nav-logo-img{width:2.4rem;height:2.4rem}
+  .nav-logo-name{font-size:1.18rem}
+  #navbar .nav-link{padding:.45rem .55rem;font-size:.82rem}
+  #navbar .max-w-7xl .flex.items-center.gap-3{gap:.45rem}
+  #navbar .max-w-7xl a[href="#free-audit"],
+  #navbar .max-w-7xl a[href="#contact"].bg-primary{padding:.5rem .8rem;font-size:.82rem}
+  #navbar #at-lang{font-size:.82rem}
+}
+/* Small screens */
+@media (max-width:640px){
+  .nav-logo-img{width:2.35rem;height:2.35rem;border-radius:.8rem}
+  .nav-logo-name{font-size:1.18rem}
+  #navbar #theme-toggle,#navbar #mobile-menu-btn{width:2.45rem;height:2.45rem}
+  #navbar #at-lang{height:2.45rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #navbar .max-w-7xl a[href="#free-audit"],
+  #navbar .max-w-7xl a[href="#contact"].bg-primary{transition:none}
+}
