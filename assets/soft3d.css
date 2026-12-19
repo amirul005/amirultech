@@ -943,3 +943,9 @@ a.contact-info-card:hover .contact-info-value{color:#128a43}
 .dark #home #typed-text{
   text-shadow:0 1px 0 rgba(0,0,0,.3);
 }
+
+/* Hamburger button + mobile menu: mobile only, never on PC */
+@media (min-width:1024px){
+  #mobile-menu-btn{display:none!important}
+  #mobile-menu{display:none!important}
+}
