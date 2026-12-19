@@ -21,6 +21,7 @@
 
 ## Blog
 
+- [Document AI Automation](https://amirultech.vercel.app/blog/document-ai-automation.html)
 - [AI Automation for Clinics & Dentists](https://amirultech.vercel.app/blog/ai-automation-for-clinics-dentists.html)
 - [WooCommerce AI Automation](https://amirultech.vercel.app/blog/woocommerce-ai-automation.html)
 - [AI Live Call Assistant for Your Website](https://amirultech.vercel.app/blog/ai-live-call-assistant-website.html)
