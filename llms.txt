@@ -21,6 +21,7 @@
 
 ## Blog
 
+- [Google Review Automation](https://amirultech.vercel.app/blog/google-review-automation.html)
 - [Document AI Automation](https://amirultech.vercel.app/blog/document-ai-automation.html)
 - [AI Automation for Clinics & Dentists](https://amirultech.vercel.app/blog/ai-automation-for-clinics-dentists.html)
 - [WooCommerce AI Automation](https://amirultech.vercel.app/blog/woocommerce-ai-automation.html)
