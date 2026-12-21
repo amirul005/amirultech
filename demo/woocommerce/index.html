@@ -14,7 +14,7 @@
 body{font-family:'Poppins',Arial,sans-serif;background:var(--mint2);color:var(--ink);line-height:1.6}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
-.container{max-width:1180px;margin:0 auto;padding:0 22px}
+.container{max-width:1420px;margin:0 auto;padding:0 34px}
 header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:26px;padding:14px 0}
 .logo{font-size:26px;font-weight:800;color:var(--deep);display:flex;align-items:center;gap:9px}
@@ -29,18 +29,18 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdro
 .cart-btn:hover{background:var(--green)}
 .cart-count{background:var(--green2);color:var(--deep);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:800;padding:0 5px}
 .hero{background:linear-gradient(120deg,#e8f7ee 0%,#d3f2df 55%,#eaf6ff 100%);overflow:hidden}
-.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 58px}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;padding:88px 0 80px}
 .eyebrow{color:var(--green);font-weight:700;letter-spacing:3px;font-size:12px;text-transform:uppercase}
-.hero h1{font-size:52px;line-height:1.12;margin:14px 0;color:var(--deep)}
+.hero h1{font-size:64px;line-height:1.12;margin:14px 0;color:var(--deep)}
 .hero h1 em{font-style:normal;color:var(--green)}
-.hero p{color:var(--muted);max-width:470px;margin-bottom:28px}
+.hero p{color:var(--muted);max-width:560px;margin-bottom:32px;font-size:18px}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;font-weight:700;padding:14px 34px;border-radius:999px;border:none;font-size:15px;box-shadow:0 12px 26px rgba(22,163,74,.28);transition:.25s}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:#fff;color:var(--deep);border:2px solid var(--line);box-shadow:none}
-.hero-art{position:relative;min-height:340px}
-.hero-card{position:absolute;background:#fff;border-radius:24px;box-shadow:0 24px 50px rgba(20,83,45,.16);padding:22px;width:250px}
-.hero-card .tile{height:150px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
-.hero-card h3{font-size:16px}
+.hero-art{position:relative;min-height:460px}
+.hero-card{position:absolute;background:#fff;border-radius:26px;box-shadow:0 24px 50px rgba(20,83,45,.16);padding:20px;width:320px}
+.hero-card .tile{height:240px;border-radius:18px;overflow:hidden;margin-bottom:16px}.hero-card .tile img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-card h3{font-size:18px}
 .hero-card .p{color:var(--green);font-weight:800;font-size:19px}
 .hc1{top:0;left:6%;transform:rotate(-4deg)}
 .hc2{bottom:0;right:2%;transform:rotate(3deg)}
@@ -51,9 +51,9 @@ header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdro
 .perk .ic{width:46px;height:46px;border-radius:14px;background:var(--mint);display:grid;place-items:center;color:var(--green);flex-shrink:0}
 .perk b{display:block;font-size:14px}
 .perk small{color:var(--muted);font-size:12.5px}
-section{padding:66px 0}
+section{padding:88px 0}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.sec-head h2{font-size:36px;color:var(--deep)}
+.sec-head h2{font-size:44px;color:var(--deep)}
 .sec-head p{color:var(--muted)}
 .chips{display:flex;gap:10px;flex-wrap:wrap}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;font-weight:600;font-size:14px;color:var(--muted);transition:.2s}
@@ -62,25 +62,25 @@ section{padding:66px 0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:12px}
 .toolbar .count{color:var(--muted);font-size:14px}
 select{font-family:inherit;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;background:#fff;font-size:14px;font-weight:500}
-.grid-products{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.grid-products{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(20,83,45,.14)}
-.tile-wrap{position:relative;height:190px;display:grid;place-items:center}
+.tile-wrap{position:relative;height:300px;overflow:hidden}.tile-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}.card:hover .tile-wrap img{transform:scale(1.05)}
 .sale{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px}
 .quick{position:absolute;bottom:14px;left:50%;transform:translate(-50%,8px);background:rgba(255,255,255,.95);border:none;border-radius:999px;padding:8px 20px;font-weight:600;font-size:13px;opacity:0;transition:.25s;box-shadow:0 8px 20px rgba(0,0,0,.12)}
 .card:hover .quick{opacity:1;transform:translate(-50%,0)}
-.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.card .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 .cat{font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green)}
-.card h3{font-size:16.5px;margin:5px 0 4px}
+.card h3{font-size:18px;margin:5px 0 4px}
 .stars{color:var(--amber);font-size:14px;letter-spacing:2px}
 .stars small{color:var(--muted);letter-spacing:0}
 .price-row{display:flex;align-items:baseline;gap:9px;margin:10px 0 14px}
-.price{font-size:21px;font-weight:800;color:var(--deep)}
+.price{font-size:24px;font-weight:800;color:var(--deep)}
 .old{color:#a3b3a9;text-decoration:line-through;font-size:14px}
 .add{margin-top:auto;background:var(--mint);color:var(--deep);border:none;border-radius:999px;padding:12px;font-weight:700;font-size:14px;transition:.2s;width:100%}
 .add:hover{background:var(--green);color:#fff}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}
-.banner{background:linear-gradient(120deg,var(--deep),var(--green));border-radius:28px;color:#fff;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.banner{background:linear-gradient(120deg,var(--deep),var(--green));border-radius:32px;color:#fff;padding:64px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
 .banner h2{font-size:32px;margin-bottom:8px}
 .banner p{opacity:.85;max-width:520px}
 .banner .btn{background:#fff;color:var(--deep);box-shadow:none}
@@ -103,7 +103,7 @@ footer a:hover{color:var(--green2)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px;transition:.4s}
 .cart-items{flex:1;overflow-y:auto;padding:8px 22px}
 .ci{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
-.ci .thumb{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.ci .thumb{width:72px;height:72px;border-radius:14px;overflow:hidden;flex-shrink:0}.ci .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .ci h4{font-size:14.5px}
 .ci .cp{color:var(--green);font-weight:700;font-size:14px}
 .qty{display:flex;align-items:center;gap:10px;margin-top:6px}
@@ -115,10 +115,10 @@ footer a:hover{color:var(--green2)}
 .cart-foot .btn{width:100%;margin-top:10px}
 .modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:18px}
 .modal.open{display:grid}
-.modal-box{background:#fff;border-radius:26px;max-width:760px;width:100%;max-height:92dvh;overflow-y:auto;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.modal-box{background:#fff;border-radius:26px;max-width:920px;width:100%;max-height:92dvh;overflow-y:auto;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.25)}
 .modal-box .x{position:absolute;top:16px;right:16px;z-index:2}
 .qv{display:grid;grid-template-columns:1fr 1fr}
-.qv-art{min-height:340px;display:grid;place-items:center;border-radius:26px 0 0 26px}
+.qv-art{min-height:440px;border-radius:26px 0 0 26px;overflow:hidden}.qv-art img{width:100%;height:100%;object-fit:cover;display:block}
 .qv-body{padding:34px}
 .qv-body h3{font-size:26px;color:var(--deep);margin:6px 0}
 .qv-body p{color:var(--muted);font-size:14.5px;margin:12px 0 18px}
@@ -139,7 +139,7 @@ input:focus,textarea:focus{border-color:var(--green)}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--deep);color:#fff;border-radius:999px;padding:13px 26px;font-weight:600;font-size:14px;z-index:120;transition:.35s;box-shadow:0 16px 36px rgba(0,0,0,.25)}
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:980px){.grid-products{grid-template-columns:repeat(3,1fr)}.perks .row{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}.nav ul{display:none}}
-@media(max-width:720px){.hero .grid{grid-template-columns:1fr;padding:44px 0}.hero h1{font-size:38px}.hero-art{min-height:300px}.grid-products{grid-template-columns:repeat(2,1fr);gap:14px}.search{display:none}.qv{grid-template-columns:1fr}.qv-art{min-height:220px;border-radius:26px 26px 0 0}.fgrid{grid-template-columns:1fr}.banner{padding:32px}}
+@media(max-width:720px){.container{padding:0 18px}.hero .grid{grid-template-columns:1fr;padding:48px 0}.hero h1{font-size:40px}.hero-art{min-height:380px}.hero-card{width:230px}.hero-card .tile{height:170px}.grid-products{grid-template-columns:repeat(2,1fr);gap:14px}.tile-wrap{height:190px}.search{display:none}.qv{grid-template-columns:1fr}.qv-art{min-height:220px;border-radius:26px 26px 0 0}.fgrid{grid-template-columns:1fr}.banner{padding:32px}}
 </style>
 </head>
 <body>
@@ -181,8 +181,8 @@ input:focus,textarea:focus{border-color:var(--green)}
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="badge-float">Free delivery over $50</div>
-      <div class="hero-card hc1"><div class="tile" style="background:linear-gradient(135deg,#d9f5e3,#b7e9c9)"><svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/></svg></div><h3>Wireless Headphones</h3><div class="p">$49.00</div></div>
-      <div class="hero-card hc2"><div class="tile" style="background:linear-gradient(135deg,#e3f0ff,#c9e2ff)"><svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 8.5V12l2.5 1.5M9 2.8h6M9 21.2h6"/></svg></div><h3>Minimal Watch</h3><div class="p">$79.00</div></div>
+      <div class="hero-card hc1"><div class="tile"><img src="img/wireless-headphones.svg" alt="Wireless Headphones"></div><h3>Wireless Headphones</h3><div class="p">$49.00</div></div>
+      <div class="hero-card hc2"><div class="tile"><img src="img/minimal-leather-watch.svg" alt="Minimal Leather Watch"></div><h3>Minimal Watch</h3><div class="p">$79.00</div></div>
     </div>
   </div>
 </div>
@@ -306,18 +306,18 @@ cream:'<path d="M7 9h10v11H7z"/><path d="M9 9V6h6v3M10 14h4"/>',
 speaker:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><circle cx="12" cy="14.5" r="3"/><circle cx="12" cy="7.5" r="1"/>'
 };
 const PRODUCTS=[
-{id:1,name:'Wireless Headphones',cat:'Electronics',price:49,old:79,rating:5,reviews:128,icon:'headphones',bg:'linear-gradient(135deg,#d9f5e3,#b7e9c9)',ink:'#14532d',desc:'Bluetooth over-ear headphones with deep bass, soft cushions and up to 30 hours of battery for music and calls.'},
-{id:2,name:'Minimal Leather Watch',cat:'Fashion',price:79,old:0,rating:5,reviews:86,icon:'watch',bg:'linear-gradient(135deg,#e3f0ff,#c9e2ff)',ink:'#1e40af',desc:'Clean dial, genuine leather strap and Japanese movement. A timeless everyday watch for any outfit.'},
-{id:3,name:'Canvas Tote Bag',cat:'Fashion',price:24,old:35,rating:4,reviews:64,icon:'bag',bg:'linear-gradient(135deg,#fff3d9,#ffe3ae)',ink:'#92400e',desc:'Strong canvas tote with inner pocket — perfect for shopping, books and daily carry.'},
-{id:4,name:'Running Shoes',cat:'Fashion',price:69,old:99,rating:5,reviews:203,icon:'shoes',bg:'linear-gradient(135deg,#ffe4e6,#ffc9d1)',ink:'#9f1239',desc:'Lightweight breathable running shoes with cushioned sole for comfort on every step.'},
-{id:5,name:'Polarized Sunglasses',cat:'Fashion',price:29,old:0,rating:4,reviews:47,icon:'glasses',bg:'linear-gradient(135deg,#e0f2fe,#bae6fd)',ink:'#075985',desc:'UV400 polarized lenses in a light, durable frame. Includes a hard case and cleaning cloth.'},
-{id:6,name:'Steel Water Bottle 1L',cat:'Home & Living',price:18,old:26,rating:5,reviews:312,icon:'bottle',bg:'linear-gradient(135deg,#ccfbf1,#99f6e4)',ink:'#115e59',desc:'Keeps drinks cold for 24 hours or hot for 12. Leak-proof cap, fits car cup holders.'},
-{id:7,name:'Indoor Plant Pot Set',cat:'Home & Living',price:34,old:0,rating:4,reviews:58,icon:'plant',bg:'linear-gradient(135deg,#dcfce7,#bbf7d0)',ink:'#166534',desc:'Set of three ceramic pots with drainage — bring calm green corners to any room.'},
-{id:8,name:'Scented Soy Candle',cat:'Home & Living',price:14,old:20,rating:5,reviews:176,icon:'candle',bg:'linear-gradient(135deg,#fef3c7,#fde68a)',ink:'#92400e',desc:'Hand-poured soy candle with a soft vanilla and sandalwood scent. Burns up to 40 hours.'},
-{id:9,name:'Modern Table Lamp',cat:'Home & Living',price:45,old:65,rating:4,reviews:39,icon:'lamp',bg:'linear-gradient(135deg,#ede9fe,#ddd6fe)',ink:'#5b21b6',desc:'Warm LED table lamp with touch dimmer — reading light for bedside or desk.'},
-{id:10,name:'Everyday Backpack',cat:'Fashion',price:54,old:0,rating:5,reviews:149,icon:'backpack',bg:'linear-gradient(135deg,#e2e8f0,#cbd5e1)',ink:'#334155',desc:'Water-resistant backpack with padded 15-inch laptop sleeve and hidden pocket.'},
-{id:11,name:'Natural Face Cream',cat:'Beauty',price:21,old:30,rating:5,reviews:224,icon:'cream',bg:'linear-gradient(135deg,#fce7f3,#fbcfe8)',ink:'#9d174d',desc:'Gentle daily moisturizer with aloe and vitamin E for soft, healthy-looking skin.'},
-{id:12,name:'Portable Bluetooth Speaker',cat:'Electronics',price:39,old:59,rating:4,reviews:97,icon:'speaker',bg:'linear-gradient(135deg,#dbeafe,#bfdbfe)',ink:'#1d4ed8',desc:'Room-filling sound in a pocket size, splash-proof with 12 hours of playtime.'}
+{id:1,name:'Wireless Headphones',cat:'Electronics',img:'img/wireless-headphones.svg',price:49,old:79,rating:5,reviews:128,icon:'headphones',bg:'linear-gradient(135deg,#d9f5e3,#b7e9c9)',ink:'#14532d',desc:'Bluetooth over-ear headphones with deep bass, soft cushions and up to 30 hours of battery for music and calls.'},
+{id:2,name:'Minimal Leather Watch',cat:'Fashion',img:'img/minimal-leather-watch.svg',price:79,old:0,rating:5,reviews:86,icon:'watch',bg:'linear-gradient(135deg,#e3f0ff,#c9e2ff)',ink:'#1e40af',desc:'Clean dial, genuine leather strap and Japanese movement. A timeless everyday watch for any outfit.'},
+{id:3,name:'Canvas Tote Bag',cat:'Fashion',img:'img/canvas-tote-bag.svg',price:24,old:35,rating:4,reviews:64,icon:'bag',bg:'linear-gradient(135deg,#fff3d9,#ffe3ae)',ink:'#92400e',desc:'Strong canvas tote with inner pocket — perfect for shopping, books and daily carry.'},
+{id:4,name:'Running Shoes',cat:'Fashion',img:'img/running-shoes.svg',price:69,old:99,rating:5,reviews:203,icon:'shoes',bg:'linear-gradient(135deg,#ffe4e6,#ffc9d1)',ink:'#9f1239',desc:'Lightweight breathable running shoes with cushioned sole for comfort on every step.'},
+{id:5,name:'Polarized Sunglasses',cat:'Fashion',img:'img/polarized-sunglasses.svg',price:29,old:0,rating:4,reviews:47,icon:'glasses',bg:'linear-gradient(135deg,#e0f2fe,#bae6fd)',ink:'#075985',desc:'UV400 polarized lenses in a light, durable frame. Includes a hard case and cleaning cloth.'},
+{id:6,name:'Steel Water Bottle 1L',cat:'Home & Living',img:'img/steel-water-bottle.svg',price:18,old:26,rating:5,reviews:312,icon:'bottle',bg:'linear-gradient(135deg,#ccfbf1,#99f6e4)',ink:'#115e59',desc:'Keeps drinks cold for 24 hours or hot for 12. Leak-proof cap, fits car cup holders.'},
+{id:7,name:'Indoor Plant Pot Set',cat:'Home & Living',img:'img/indoor-plant-pot-set.svg',price:34,old:0,rating:4,reviews:58,icon:'plant',bg:'linear-gradient(135deg,#dcfce7,#bbf7d0)',ink:'#166534',desc:'Set of three ceramic pots with drainage — bring calm green corners to any room.'},
+{id:8,name:'Scented Soy Candle',cat:'Home & Living',img:'img/scented-soy-candle.svg',price:14,old:20,rating:5,reviews:176,icon:'candle',bg:'linear-gradient(135deg,#fef3c7,#fde68a)',ink:'#92400e',desc:'Hand-poured soy candle with a soft vanilla and sandalwood scent. Burns up to 40 hours.'},
+{id:9,name:'Modern Table Lamp',cat:'Home & Living',img:'img/modern-table-lamp.svg',price:45,old:65,rating:4,reviews:39,icon:'lamp',bg:'linear-gradient(135deg,#ede9fe,#ddd6fe)',ink:'#5b21b6',desc:'Warm LED table lamp with touch dimmer — reading light for bedside or desk.'},
+{id:10,name:'Everyday Backpack',cat:'Fashion',img:'img/everyday-backpack.svg',price:54,old:0,rating:5,reviews:149,icon:'backpack',bg:'linear-gradient(135deg,#e2e8f0,#cbd5e1)',ink:'#334155',desc:'Water-resistant backpack with padded 15-inch laptop sleeve and hidden pocket.'},
+{id:11,name:'Natural Face Cream',cat:'Beauty',img:'img/natural-face-cream.svg',price:21,old:30,rating:5,reviews:224,icon:'cream',bg:'linear-gradient(135deg,#fce7f3,#fbcfe8)',ink:'#9d174d',desc:'Gentle daily moisturizer with aloe and vitamin E for soft, healthy-looking skin.'},
+{id:12,name:'Portable Bluetooth Speaker',cat:'Electronics',img:'img/portable-bluetooth-speaker.svg',price:39,old:59,rating:4,reviews:97,icon:'speaker',bg:'linear-gradient(135deg,#dbeafe,#bfdbfe)',ink:'#1d4ed8',desc:'Room-filling sound in a pocket size, splash-proof with 12 hours of playtime.'}
 ];
 let cart={},activeCat='All',query='',sort='featured';
 const money=n=>'$'+n.toFixed(2);
@@ -341,7 +341,7 @@ function render(){
   document.getElementById('resultCount').textContent=list.length+' product'+(list.length===1?'':'s')+(activeCat!=='All'?' in '+activeCat:'');
   document.getElementById('productGrid').innerHTML=list.length?list.map(p=>`
   <article class="card">
-    <div class="tile-wrap" style="background:${p.bg}">${p.old?`<span class="sale">-${Math.round((1-p.price/p.old)*100)}%</span>`:''}${svg(p.icon,p.ink,96)}
+    <div class="tile-wrap">${p.old?`<span class="sale">-${Math.round((1-p.price/p.old)*100)}%</span>`:''}<img src="${p.img}" alt="${p.name}" loading="lazy">
       <button class="quick" onclick="quickView(${p.id})">Quick View</button></div>
     <div class="body">
       <span class="cat">${p.cat}</span><h3>${p.name}</h3>
@@ -360,7 +360,7 @@ function updateCart(){
   document.getElementById('cartCount').textContent=t.count;
   const items=cartList();
   document.getElementById('cartItems').innerHTML=items.length?items.map(({p,q})=>`
-    <div class="ci"><div class="thumb" style="background:${p.bg}">${svg(p.icon,p.ink,34)}</div>
+    <div class="ci"><div class="thumb"><img src="${p.img}" alt="${p.name}"></div>
       <div><h4>${p.name}</h4><div class="cp">${money(p.price)}</div>
       <div class="qty"><button onclick="setQty(${p.id},${q-1})" aria-label="Decrease">−</button><b>${q}</b><button onclick="setQty(${p.id},${q+1})" aria-label="Increase">+</button></div></div>
       <button class="remove" onclick="setQty(${p.id},0)">Remove</button></div>`).join('')
@@ -376,7 +376,7 @@ function closeAll(){document.querySelectorAll('.drawer,.modal,.overlay').forEach
 function quickView(id){
   const p=PRODUCTS.find(x=>x.id===id);
   document.getElementById('quickBody').innerHTML=`
-  <div class="qv"><div class="qv-art" style="background:${p.bg}">${svg(p.icon,p.ink,150)}</div>
+  <div class="qv"><div class="qv-art"><img src="${p.img}" alt="${p.name}"></div>
   <div class="qv-body"><span class="cat">${p.cat}</span><h3>${p.name}</h3>
     <div class="stars">${stars(p.rating)} <small>${p.reviews} reviews</small></div>
     <p>${p.desc}</p>
