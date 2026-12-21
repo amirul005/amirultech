@@ -217,29 +217,6 @@ input:focus,textarea:focus{border-color:var(--green)}
   </div>
 </section>
 
-<section style="padding-top:0" id="sample-video">
-  <div class="container">
-    <div class="video-wrap">
-      <div class="eyebrow">Sample Video</div>
-      <h2>Watch this shop in 39 seconds</h2>
-      <p>See how customers browse, add to cart and check out — with cash on delivery, card and WhatsApp order.</p>
-      <video id="sampleVideo" controls preload="none" poster="sample-video-poster.svg" playsinline></video>
-      <script>
-      (function(){var v=document.getElementById('sampleVideo');var loading=false;
-      function load(){if(v.src||loading)return;loading=true;
-
-      var s=document.createElement('script');s.src='sample-video-data.js';
-      s.onload=function(){var b=atob(window.__SAMPLE_VIDEO_B64);var u=new Uint8Array(b.length);
-      for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
-      v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.play();};
-      document.body.appendChild(s);}
-      v.addEventListener('click',load);v.addEventListener('play',load);
-      if(location.hash==='#sample-video'){setTimeout(load,400);}})();
-      </script>
-    </div>
-  </div>
-</section>
-
 <section style="padding-top:0">
   <div class="container">
     <div class="banner">

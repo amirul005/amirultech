@@ -1328,26 +1328,6 @@
           </div>
         </div>
       </section>
-
-      <section id="sample-video" style="background:linear-gradient(180deg,#eefaf1,#ffffff);padding:64px 16px">
-        <div style="max-width:900px;margin:0 auto;text-align:center;font-family:Arial,sans-serif">
-          <div style="display:inline-block;background:#dcf5e3;color:#146c2e;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:999px">Sample Video</div>
-          <h2 style="color:#123524;font-size:34px;font-weight:800;margin:16px 0 8px">Watch this restaurant website in 42 seconds</h2>
-          <p style="color:#476355;font-size:16px;margin:0 auto 24px;max-width:640px">See the menu, chef gallery and online table reservation — the kind of website I build for restaurants and cafes.</p>
-          <video id="sampleVideo" controls preload="none" poster="sample-video-poster.svg" playsinline style="width:100%;border-radius:20px;box-shadow:0 24px 60px rgba(18,53,36,.22);background:#0c2418"></video>
-          <script>
-          (function(){var v=document.getElementById('sampleVideo');var loading=false;
-          function load(){if(v.src||loading)return;loading=true;
-          var sc=document.createElement('script');sc.src='sample-video-data.js';
-          sc.onload=function(){var b=atob(window.__SAMPLE_VIDEO_B64);var u=new Uint8Array(b.length);
-          for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
-          v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.play();};
-          document.body.appendChild(sc);}
-          v.addEventListener('click',load);v.addEventListener('play',load);
-          if(location.hash==='#sample-video'){setTimeout(load,400);}})();
-          </script>
-        </div>
-      </section>
     </main>
     
 
