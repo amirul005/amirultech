@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Live demo of a WooCommerce online shop with products, cart and checkout, built by AmirulTech.">
+<title>MintMart — WooCommerce Shop Demo by AmirulTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#16a34a;--green2:#09f467;--deep:#14532d;--mint:#e8f7ee;--mint2:#f4fbf6;--ink:#1c2b21;--muted:#64756a;--line:#dcebe1;--amber:#f59e0b;--red:#e05252}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',Arial,sans-serif;background:var(--mint2);color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{max-width:1180px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:26px;padding:14px 0}
+.logo{font-size:26px;font-weight:800;color:var(--deep);display:flex;align-items:center;gap:9px}
+.logo .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--green2),var(--green));display:grid;place-items:center;color:#fff}
+.logo span{color:var(--green)}
+.nav ul{display:flex;gap:24px;list-style:none;margin-left:8px}
+.nav ul a{font-size:15px;font-weight:500}
+.nav ul a:hover{color:var(--green)}
+.search{margin-left:auto;display:flex;align-items:center;background:var(--mint);border:1px solid var(--line);border-radius:999px;padding:8px 16px;gap:8px;min-width:210px}
+.search input{border:none;background:none;outline:none;font-family:inherit;font-size:14px;width:100%}
+.cart-btn{position:relative;background:var(--deep);color:#fff;border:none;border-radius:999px;padding:11px 20px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+.cart-btn:hover{background:var(--green)}
+.cart-count{background:var(--green2);color:var(--deep);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:800;padding:0 5px}
+.hero{background:linear-gradient(120deg,#e8f7ee 0%,#d3f2df 55%,#eaf6ff 100%);overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 58px}
+.eyebrow{color:var(--green);font-weight:700;letter-spacing:3px;font-size:12px;text-transform:uppercase}
+.hero h1{font-size:52px;line-height:1.12;margin:14px 0;color:var(--deep)}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p{color:var(--muted);max-width:470px;margin-bottom:28px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;font-weight:700;padding:14px 34px;border-radius:999px;border:none;font-size:15px;box-shadow:0 12px 26px rgba(22,163,74,.28);transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--deep);border:2px solid var(--line);box-shadow:none}
+.hero-art{position:relative;min-height:340px}
+.hero-card{position:absolute;background:#fff;border-radius:24px;box-shadow:0 24px 50px rgba(20,83,45,.16);padding:22px;width:250px}
+.hero-card .tile{height:150px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.hero-card h3{font-size:16px}
+.hero-card .p{color:var(--green);font-weight:800;font-size:19px}
+.hc1{top:0;left:6%;transform:rotate(-4deg)}
+.hc2{bottom:0;right:2%;transform:rotate(3deg)}
+.badge-float{position:absolute;top:14px;right:16%;background:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:13px;color:var(--deep);box-shadow:0 12px 28px rgba(20,83,45,.16)}
+.perks{background:#fff;border-bottom:1px solid var(--line)}
+.perks .row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:24px 0}
+.perk{display:flex;gap:13px;align-items:center}
+.perk .ic{width:46px;height:46px;border-radius:14px;background:var(--mint);display:grid;place-items:center;color:var(--green);flex-shrink:0}
+.perk b{display:block;font-size:14px}
+.perk small{color:var(--muted);font-size:12.5px}
+section{padding:66px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:36px;color:var(--deep)}
+.sec-head p{color:var(--muted)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;font-weight:600;font-size:14px;color:var(--muted);transition:.2s}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.active{background:var(--deep);border-color:var(--deep);color:#fff}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.toolbar .count{color:var(--muted);font-size:14px}
+select{font-family:inherit;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;background:#fff;font-size:14px;font-weight:500}
+.grid-products{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(20,83,45,.14)}
+.tile-wrap{position:relative;height:190px;display:grid;place-items:center}
+.sale{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px}
+.quick{position:absolute;bottom:14px;left:50%;transform:translate(-50%,8px);background:rgba(255,255,255,.95);border:none;border-radius:999px;padding:8px 20px;font-weight:600;font-size:13px;opacity:0;transition:.25s;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.card:hover .quick{opacity:1;transform:translate(-50%,0)}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.cat{font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green)}
+.card h3{font-size:16.5px;margin:5px 0 4px}
+.stars{color:var(--amber);font-size:14px;letter-spacing:2px}
+.stars small{color:var(--muted);letter-spacing:0}
+.price-row{display:flex;align-items:baseline;gap:9px;margin:10px 0 14px}
+.price{font-size:21px;font-weight:800;color:var(--deep)}
+.old{color:#a3b3a9;text-decoration:line-through;font-size:14px}
+.add{margin-top:auto;background:var(--mint);color:var(--deep);border:none;border-radius:999px;padding:12px;font-weight:700;font-size:14px;transition:.2s;width:100%}
+.add:hover{background:var(--green);color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px 0}
+.banner{background:linear-gradient(120deg,var(--deep),var(--green));border-radius:28px;color:#fff;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.banner h2{font-size:32px;margin-bottom:8px}
+.banner p{opacity:.85;max-width:520px}
+.banner .btn{background:#fff;color:var(--deep);box-shadow:none}
+footer{background:var(--deep);color:#d7ecdd;padding:58px 0 0;margin-top:10px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:42px}
+footer h4{color:#fff;margin-bottom:16px;font-size:16px}
+footer ul{list-style:none}
+footer li{margin-bottom:10px;font-size:14px}
+footer a:hover{color:var(--green2)}
+.copyright{border-top:1px solid rgba(255,255,255,.14);padding:20px 0;text-align:center;font-size:13.5px}
+.overlay{position:fixed;inset:0;background:rgba(16,36,23,.5);opacity:0;pointer-events:none;transition:.3s;z-index:80}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:-430px;width:min(420px,94vw);height:100dvh;background:#fff;z-index:90;transition:.35s;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.18)}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:20px;color:var(--deep)}
+.x{background:var(--mint);border:none;width:36px;height:36px;border-radius:50%;font-size:17px;font-weight:700;color:var(--deep)}
+.ship{padding:16px 22px;background:var(--mint2);border-bottom:1px solid var(--line);font-size:13.5px}
+.bar{height:8px;background:#dcebe1;border-radius:99px;margin-top:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px;transition:.4s}
+.cart-items{flex:1;overflow-y:auto;padding:8px 22px}
+.ci{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.ci .thumb{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.ci h4{font-size:14.5px}
+.ci .cp{color:var(--green);font-weight:700;font-size:14px}
+.qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:700}
+.remove{background:none;border:none;color:var(--red);font-size:12.5px;font-weight:600;margin-left:auto}
+.cart-foot{padding:20px 22px;border-top:1px solid var(--line)}
+.row-line{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:8px;color:var(--muted)}
+.row-line.total{font-size:18px;font-weight:800;color:var(--deep)}
+.cart-foot .btn{width:100%;margin-top:10px}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modal-box{background:#fff;border-radius:26px;max-width:760px;width:100%;max-height:92dvh;overflow-y:auto;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.modal-box .x{position:absolute;top:16px;right:16px;z-index:2}
+.qv{display:grid;grid-template-columns:1fr 1fr}
+.qv-art{min-height:340px;display:grid;place-items:center;border-radius:26px 0 0 26px}
+.qv-body{padding:34px}
+.qv-body h3{font-size:26px;color:var(--deep);margin:6px 0}
+.qv-body p{color:var(--muted);font-size:14.5px;margin:12px 0 18px}
+.co{padding:36px}
+.co h3{font-size:24px;color:var(--deep);margin-bottom:6px}
+.co p{color:var(--muted);font-size:14px;margin-bottom:20px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid .full{grid-column:1/-1}
+label{font-size:13px;font-weight:600;display:block;margin-bottom:5px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;outline:none}
+input:focus,textarea:focus{border-color:var(--green)}
+.pay{display:flex;gap:10px;margin:18px 0}
+.pay label{flex:1;border:1.5px solid var(--line);border-radius:14px;padding:13px;text-align:center;cursor:pointer;font-weight:600}
+.pay input{display:none}
+.pay label:has(input:checked){border-color:var(--green);background:var(--mint)}
+.success{text-align:center;padding:48px 36px}
+.success .tick{width:84px;height:84px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;margin:0 auto 20px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:var(--deep);color:#fff;border-radius:999px;padding:13px 26px;font-weight:600;font-size:14px;z-index:120;transition:.35s;box-shadow:0 16px 36px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:980px){.grid-products{grid-template-columns:repeat(3,1fr)}.perks .row{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}.nav ul{display:none}}
+@media(max-width:720px){.hero .grid{grid-template-columns:1fr;padding:44px 0}.hero h1{font-size:38px}.hero-art{min-height:300px}.grid-products{grid-template-columns:repeat(2,1fr);gap:14px}.search{display:none}.qv{grid-template-columns:1fr}.qv-art{min-height:220px;border-radius:26px 26px 0 0}.fgrid{grid-template-columns:1fr}.banner{padding:32px}}
+</style>
+</head>
+<body>
+<div style="background:#1A7A28;color:#fff;text-align:center;padding:10px 16px;font-family:Arial,sans-serif;font-size:14px;position:relative;z-index:9999">
+  Demo website by <strong>AmirulTech</strong> — Want a WooCommerce shop like this for your business?
+  <a href="https://wa.me/8801313332061?text=Hi%20Amirul%2C%20I%20saw%20your%20WooCommerce%20shop%20demo%20and%20I%20want%20one%20like%20it" target="_blank" rel="noopener" style="color:#fff;font-weight:bold;text-decoration:underline">Chat on WhatsApp</a>
+  &nbsp;|&nbsp; <a href="https://amirultech.vercel.app/#portfolio" style="color:#fff;text-decoration:underline">Back to portfolio</a>
+</div>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></span>Mint<span>Mart</span></a>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#shop" data-cat-link="Fashion">Fashion</a></li>
+      <li><a href="#shop" data-cat-link="Home &amp; Living">Home &amp; Living</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64756a" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="Search products..." aria-label="Search products">
+    </div>
+    <button class="cart-btn" onclick="openCart()" aria-label="Open cart">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero" id="home">
+  <div class="container grid">
+    <div>
+      <div class="eyebrow">New Season Collection</div>
+      <h1>Shop fresh. <em>Live light.</em><br>Delivered fast.</h1>
+      <p>Everyday essentials, fashion and home goods — clear prices, easy ordering and cash on delivery. This is a demo WooCommerce shop: try adding products to the cart and checking out.</p>
+      <a class="btn" href="#shop">Shop Now</a>
+      <a class="btn ghost" href="#shop" data-cat-link="Sale" style="margin-left:10px">View Sale</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="badge-float">Free delivery over $50</div>
+      <div class="hero-card hc1"><div class="tile" style="background:linear-gradient(135deg,#d9f5e3,#b7e9c9)"><svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/></svg></div><h3>Wireless Headphones</h3><div class="p">$49.00</div></div>
+      <div class="hero-card hc2"><div class="tile" style="background:linear-gradient(135deg,#e3f0ff,#c9e2ff)"><svg width="86" height="86" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 8.5V12l2.5 1.5M9 2.8h6M9 21.2h6"/></svg></div><h3>Minimal Watch</h3><div class="p">$79.00</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="perks"><div class="container row">
+  <div class="perk"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.8"/><circle cx="17.5" cy="19" r="1.8"/></svg></span><div><b>Fast Delivery</b><small>2–4 working days</small></div></div>
+  <div class="perk"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Secure Checkout</b><small>Card &amp; cash on delivery</small></div></div>
+  <div class="perk"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></span><div><b>Easy Returns</b><small>7-day return policy</small></div></div>
+  <div class="perk"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.2-6.5L21 8"/><path d="M21 3v5h-5"/></svg></span><div><b>WhatsApp Support</b><small>Order help anytime</small></div></div>
+</div></div>
+
+<section id="shop">
+  <div class="container">
+    <div class="sec-head">
+      <div><div class="eyebrow">Our Products</div><h2>Shop by category</h2><p>Filter, search, quick-view and add to cart — just like a real WooCommerce store.</p></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="toolbar">
+      <span class="count" id="resultCount"></span>
+      <select id="sortSel" aria-label="Sort products">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+    <div class="grid-products" id="productGrid"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container">
+    <div class="banner">
+      <div><h2>Want a shop like this for your business?</h2><p>Products, cart, checkout, WhatsApp order confirmation and review requests — built with WordPress &amp; WooCommerce, ready to sell.</p></div>
+      <a class="btn" href="https://wa.me/8801313332061?text=Hi%20Amirul%2C%20I%20want%20a%20WooCommerce%20shop%20like%20your%20demo" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#home" style="color:#fff;margin-bottom:14px">Mint<span>Mart</span></a>
+        <p style="font-size:14px;max-width:300px">A demo WooCommerce storefront. Products and prices shown are sample content for demonstration.</p>
+      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="#shop" data-cat-link="Fashion">Fashion</a></li>
+        <li><a href="#shop" data-cat-link="Electronics">Electronics</a></li>
+        <li><a href="#shop" data-cat-link="Home &amp; Living">Home &amp; Living</a></li>
+        <li><a href="#shop" data-cat-link="Beauty">Beauty</a></li>
+      </ul></div>
+      <div><h4>Help</h4><ul>
+        <li><a href="#shop">Delivery Info</a></li>
+        <li><a href="#shop">Returns</a></li>
+        <li><a href="#shop">Payment Options</a></li>
+        <li><a href="#shop">Track Order</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li>WhatsApp: <a href="https://wa.me/8801313332061" target="_blank" rel="noopener">+880 1313-332061</a></li>
+        <li>Email: <a href="mailto:amirulislamtuhin2005@gmail.com">amirulislamtuhin2005@gmail.com</a></li>
+        <li>Open 7 days a week</li>
+      </ul></div>
+    </div>
+    <div class="copyright">© 2026 MintMart (Demo Store). All rights reserved. Website by <a href="https://amirultech.vercel.app/" style="color:#09f467;font-weight:700">Amirul Islam</a></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="x" onclick="closeAll()" aria-label="Close cart">✕</button></div>
+  <div class="ship"><span id="shipMsg"></span><div class="bar"><i id="shipBar" style="width:0%"></i></div></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="row-line"><span>Subtotal</span><span id="subTotal">$0.00</span></div>
+    <div class="row-line"><span>Delivery</span><span id="shipCost">—</span></div>
+    <div class="row-line total"><span>Total</span><span id="grandTotal">$0.00</span></div>
+    <button class="btn" onclick="openCheckout()">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<div class="modal" id="quickModal"><div class="modal-box"><button class="x" onclick="closeAll()" aria-label="Close">✕</button><div id="quickBody"></div></div></div>
+
+<div class="modal" id="checkoutModal"><div class="modal-box"><button class="x" onclick="closeAll()" aria-label="Close">✕</button>
+  <div class="co" id="checkoutBody">
+    <h3>Checkout</h3><p>Demo checkout — no real payment is taken. In a live WooCommerce shop this connects to card payment and cash on delivery.</p>
+    <form id="checkoutForm">
+      <div class="fgrid">
+        <div><label for="coName">Full name</label><input type="text" id="coName" required placeholder="Your name"></div>
+        <div><label for="coPhone">Phone / WhatsApp</label><input type="tel" id="coPhone" required placeholder="+880 ..."></div>
+        <div class="full"><label for="coEmail">Email</label><input type="email" id="coEmail" placeholder="you@example.com"></div>
+        <div class="full"><label for="coAddr">Delivery address</label><textarea id="coAddr" rows="2" required placeholder="House, road, area, city"></textarea></div>
+      </div>
+      <div class="pay">
+        <label><input type="radio" name="pay" value="Cash on Delivery" checked>Cash on Delivery</label>
+        <label><input type="radio" name="pay" value="Card">Card Payment</label>
+        <label><input type="radio" name="pay" value="WhatsApp Order">WhatsApp Order</label>
+      </div>
+      <div class="row-line total"><span>Order total</span><span id="coTotal">$0.00</span></div>
+      <button class="btn" type="submit" style="width:100%;margin-top:12px">Place Order</button>
+    </form>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ICONS={
+headphones:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/>',
+watch:'<circle cx="12" cy="12" r="6.5"/><path d="M12 8.5V12l2.5 1.5M9 2.8h6M9 21.2h6"/>',
+bag:'<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+shoes:'<path d="M3 16c4 0 6-1 8-3l2-2 3 3c2 .6 5 1 5 2.4V18H3z"/><path d="M3 18v2h18v-2"/>',
+glasses:'<circle cx="7" cy="14" r="3.4"/><circle cx="17" cy="14" r="3.4"/><path d="M10.4 14h3.2M3.6 13L2 8M20.4 13L22 8"/>',
+bottle:'<path d="M10 3h4M10.5 3v4L8 10v10a1.5 1.5 0 0 0 1.5 1.5h5A1.5 1.5 0 0 0 16 20V10l-2.5-3V3"/>',
+plant:'<path d="M12 21v-8"/><path d="M12 13C12 9 9 6.5 5 6.5c0 4 2.5 6.5 7 6.5zM12 10c0-3.6 2.6-6 6.5-6 0 3.8-2.3 6-6.5 6z"/><path d="M7 21h10"/>',
+candle:'<path d="M8 10h8v10H8z"/><path d="M12 10V7"/><path d="M12 3c1.2 1.4 1.2 2.8 0 4-1.2-1.2-1.2-2.6 0-4z"/>',
+lamp:'<path d="M9 3h6l3 8H6z"/><path d="M12 11v8M8 21h8M12 19v2"/>',
+backpack:'<path d="M7 21V9a5 5 0 0 1 10 0v12z"/><path d="M9.5 21v-5h5v5M10 5.5A2.5 2.5 0 0 1 14 5.5"/>',
+cream:'<path d="M7 9h10v11H7z"/><path d="M9 9V6h6v3M10 14h4"/>',
+speaker:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><circle cx="12" cy="14.5" r="3"/><circle cx="12" cy="7.5" r="1"/>'
+};
+const PRODUCTS=[
+{id:1,name:'Wireless Headphones',cat:'Electronics',price:49,old:79,rating:5,reviews:128,icon:'headphones',bg:'linear-gradient(135deg,#d9f5e3,#b7e9c9)',ink:'#14532d',desc:'Bluetooth over-ear headphones with deep bass, soft cushions and up to 30 hours of battery for music and calls.'},
+{id:2,name:'Minimal Leather Watch',cat:'Fashion',price:79,old:0,rating:5,reviews:86,icon:'watch',bg:'linear-gradient(135deg,#e3f0ff,#c9e2ff)',ink:'#1e40af',desc:'Clean dial, genuine leather strap and Japanese movement. A timeless everyday watch for any outfit.'},
+{id:3,name:'Canvas Tote Bag',cat:'Fashion',price:24,old:35,rating:4,reviews:64,icon:'bag',bg:'linear-gradient(135deg,#fff3d9,#ffe3ae)',ink:'#92400e',desc:'Strong canvas tote with inner pocket — perfect for shopping, books and daily carry.'},
+{id:4,name:'Running Shoes',cat:'Fashion',price:69,old:99,rating:5,reviews:203,icon:'shoes',bg:'linear-gradient(135deg,#ffe4e6,#ffc9d1)',ink:'#9f1239',desc:'Lightweight breathable running shoes with cushioned sole for comfort on every step.'},
+{id:5,name:'Polarized Sunglasses',cat:'Fashion',price:29,old:0,rating:4,reviews:47,icon:'glasses',bg:'linear-gradient(135deg,#e0f2fe,#bae6fd)',ink:'#075985',desc:'UV400 polarized lenses in a light, durable frame. Includes a hard case and cleaning cloth.'},
+{id:6,name:'Steel Water Bottle 1L',cat:'Home & Living',price:18,old:26,rating:5,reviews:312,icon:'bottle',bg:'linear-gradient(135deg,#ccfbf1,#99f6e4)',ink:'#115e59',desc:'Keeps drinks cold for 24 hours or hot for 12. Leak-proof cap, fits car cup holders.'},
+{id:7,name:'Indoor Plant Pot Set',cat:'Home & Living',price:34,old:0,rating:4,reviews:58,icon:'plant',bg:'linear-gradient(135deg,#dcfce7,#bbf7d0)',ink:'#166534',desc:'Set of three ceramic pots with drainage — bring calm green corners to any room.'},
+{id:8,name:'Scented Soy Candle',cat:'Home & Living',price:14,old:20,rating:5,reviews:176,icon:'candle',bg:'linear-gradient(135deg,#fef3c7,#fde68a)',ink:'#92400e',desc:'Hand-poured soy candle with a soft vanilla and sandalwood scent. Burns up to 40 hours.'},
+{id:9,name:'Modern Table Lamp',cat:'Home & Living',price:45,old:65,rating:4,reviews:39,icon:'lamp',bg:'linear-gradient(135deg,#ede9fe,#ddd6fe)',ink:'#5b21b6',desc:'Warm LED table lamp with touch dimmer — reading light for bedside or desk.'},
+{id:10,name:'Everyday Backpack',cat:'Fashion',price:54,old:0,rating:5,reviews:149,icon:'backpack',bg:'linear-gradient(135deg,#e2e8f0,#cbd5e1)',ink:'#334155',desc:'Water-resistant backpack with padded 15-inch laptop sleeve and hidden pocket.'},
+{id:11,name:'Natural Face Cream',cat:'Beauty',price:21,old:30,rating:5,reviews:224,icon:'cream',bg:'linear-gradient(135deg,#fce7f3,#fbcfe8)',ink:'#9d174d',desc:'Gentle daily moisturizer with aloe and vitamin E for soft, healthy-looking skin.'},
+{id:12,name:'Portable Bluetooth Speaker',cat:'Electronics',price:39,old:59,rating:4,reviews:97,icon:'speaker',bg:'linear-gradient(135deg,#dbeafe,#bfdbfe)',ink:'#1d4ed8',desc:'Room-filling sound in a pocket size, splash-proof with 12 hours of playtime.'}
+];
+let cart={},activeCat='All',query='',sort='featured';
+const money=n=>'$'+n.toFixed(2);
+const svg=(icon,ink,size)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${ink}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon]}</svg>`;
+const stars=r=>'★'.repeat(r)+'☆'.repeat(5-r);
+const cats=['All','Fashion','Electronics','Home & Living','Beauty','Sale'];
+document.getElementById('chips').innerHTML=cats.map(c=>`<button class="chip${c==='All'?' active':''}" data-cat="${c}" onclick="setCat('${c}')">${c}</button>`).join('');
+function setCat(c){activeCat=c;document.querySelectorAll('.chip').forEach(el=>el.classList.toggle('active',el.dataset.cat===c));render();}
+document.querySelectorAll('[data-cat-link]').forEach(a=>a.addEventListener('click',()=>setCat(a.dataset.catLink)));
+document.getElementById('searchInput').addEventListener('input',e=>{query=e.target.value.toLowerCase();render();});
+document.getElementById('sortSel').addEventListener('change',e=>{sort=e.target.value;render();});
+function visible(){
+  let list=PRODUCTS.filter(p=>(activeCat==='All'||(activeCat==='Sale'?p.old>0:p.cat===activeCat))&&p.name.toLowerCase().includes(query));
+  if(sort==='low')list=[...list].sort((a,b)=>a.price-b.price);
+  if(sort==='high')list=[...list].sort((a,b)=>b.price-a.price);
+  if(sort==='rating')list=[...list].sort((a,b)=>b.rating-a.rating||b.reviews-a.reviews);
+  return list;
+}
+function render(){
+  const list=visible();
+  document.getElementById('resultCount').textContent=list.length+' product'+(list.length===1?'':'s')+(activeCat!=='All'?' in '+activeCat:'');
+  document.getElementById('productGrid').innerHTML=list.length?list.map(p=>`
+  <article class="card">
+    <div class="tile-wrap" style="background:${p.bg}">${p.old?`<span class="sale">-${Math.round((1-p.price/p.old)*100)}%</span>`:''}${svg(p.icon,p.ink,96)}
+      <button class="quick" onclick="quickView(${p.id})">Quick View</button></div>
+    <div class="body">
+      <span class="cat">${p.cat}</span><h3>${p.name}</h3>
+      <div class="stars">${stars(p.rating)} <small>(${p.reviews})</small></div>
+      <div class="price-row"><span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:''}</div>
+      <button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
+    </div>
+  </article>`).join(''):'<div class="empty">No products found. Try another search or category.</div>';
+}
+function cartList(){return Object.entries(cart).map(([id,q])=>({p:PRODUCTS.find(x=>x.id==id),q}));}
+function totals(){const items=cartList();const sub=items.reduce((s,{p,q})=>s+p.price*q,0);const ship=sub===0?0:(sub>=50?0:5);return{sub,ship,total:sub+ship,count:items.reduce((s,{q})=>s+q,0)};}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();toast(PRODUCTS.find(p=>p.id===id).name+' added to cart');}
+function setQty(id,q){if(q<=0)delete cart[id];else cart[id]=q;updateCart();}
+function updateCart(){
+  const t=totals();
+  document.getElementById('cartCount').textContent=t.count;
+  const items=cartList();
+  document.getElementById('cartItems').innerHTML=items.length?items.map(({p,q})=>`
+    <div class="ci"><div class="thumb" style="background:${p.bg}">${svg(p.icon,p.ink,34)}</div>
+      <div><h4>${p.name}</h4><div class="cp">${money(p.price)}</div>
+      <div class="qty"><button onclick="setQty(${p.id},${q-1})" aria-label="Decrease">−</button><b>${q}</b><button onclick="setQty(${p.id},${q+1})" aria-label="Increase">+</button></div></div>
+      <button class="remove" onclick="setQty(${p.id},0)">Remove</button></div>`).join('')
+    :'<p style="text-align:center;color:var(--muted);padding:44px 0">Your cart is empty.<br>Add a product to get started.</p>';
+  document.getElementById('subTotal').textContent=money(t.sub);
+  document.getElementById('shipCost').textContent=t.sub===0?'—':(t.ship===0?'FREE':money(t.ship));
+  document.getElementById('grandTotal').textContent=money(t.total);
+  document.getElementById('shipBar').style.width=Math.min(100,t.sub/50*100)+'%';
+  document.getElementById('shipMsg').innerHTML=t.sub>=50?'You unlocked <b>FREE delivery</b>':'Add <b>'+money(50-t.sub)+'</b> more for FREE delivery';
+}
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('overlay').classList.add('open');}
+function closeAll(){document.querySelectorAll('.drawer,.modal,.overlay').forEach(el=>el.classList.remove('open'));}
+function quickView(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  document.getElementById('quickBody').innerHTML=`
+  <div class="qv"><div class="qv-art" style="background:${p.bg}">${svg(p.icon,p.ink,150)}</div>
+  <div class="qv-body"><span class="cat">${p.cat}</span><h3>${p.name}</h3>
+    <div class="stars">${stars(p.rating)} <small>${p.reviews} reviews</small></div>
+    <p>${p.desc}</p>
+    <div class="price-row"><span class="price" style="font-size:28px">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span><span class="sale" style="position:static">Save ${Math.round((1-p.price/p.old)*100)}%</span>`:''}</div>
+    <button class="btn" style="width:100%" onclick="addToCart(${p.id});closeAll();openCart()">Add to Cart</button>
+    <p style="font-size:13px;margin-top:14px">In stock · Ships in 24 hours · Cash on delivery available</p>
+  </div></div>`;
+  document.getElementById('quickModal').classList.add('open');document.getElementById('overlay').classList.add('open');
+}
+function openCheckout(){
+  if(!cartList().length){toast('Your cart is empty');return;}
+  closeAll();
+  document.getElementById('coTotal').textContent=money(totals().total);
+  document.getElementById('checkoutModal').classList.add('open');document.getElementById('overlay').classList.add('open');
+}
+document.getElementById('checkoutForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const name=document.getElementById('coName').value;
+  const pay=document.querySelector('input[name=pay]:checked').value;
+  const t=totals();
+  const lines=cartList().map(({p,q})=>q+' × '+p.name+' — '+money(p.price*q)).join('\n');
+  const msg='Hi MintMart! I am '+name+'. I want to order:\n'+lines+'\nTotal: '+money(t.total)+' ('+pay+')';
+  document.getElementById('checkoutBody').innerHTML=`
+  <div class="success"><div class="tick"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+  <h3 style="font-size:26px;color:var(--deep);margin-bottom:8px">Order placed — thank you, ${name}!</h3>
+  <p style="color:var(--muted);margin-bottom:22px">Demo order total <b>${money(t.total)}</b> via ${pay}. In a live shop, you would now get a WhatsApp order confirmation automatically.</p>
+  <a class="btn" href="https://wa.me/8801313332061?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send this order on WhatsApp</a>
+  <div style="margin-top:16px"><button class="chip" onclick="closeAll()">Continue Shopping</button></div></div>`;
+  cart={};updateCart();
+});
+let toastTimer;
+function toast(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200);}
+render();updateCart();
+</script>
+</body>
+</html>
