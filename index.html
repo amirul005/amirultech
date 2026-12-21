@@ -733,6 +733,7 @@ footer .text-secondary{color:#34d399!important}
         <article class="portfolio-item rounded-2xl overflow-hidden bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="wordpress medical">
           <div class="relative aspect-video overflow-hidden bg-slate-200 dark:bg-slate-700 shrink-0">
             <img src="assets/clinic-demo.svg" alt="Clinic website demo with departments, doctors and appointment booking" class="absolute inset-0 w-full h-full object-cover" width="800" height="450" loading="lazy" decoding="async">
+            <a href="demo/clinic/video.html" data-sample-video="clinic" aria-haspopup="dialog" aria-label="Watch clinic website sample video" style="position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;background:rgba(10,40,24,.88);color:#fff;font-weight:700;font-size:13px;padding:8px 14px 8px 8px;border-radius:9999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28)"><span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#22c55e;color:#fff;font-size:12px">&#9654;</span>Watch sample video &middot; 44s</a>
           </div>
           <div class="p-5 flex flex-col flex-1">
             <h3 class="text-lg font-bold text-dark dark:text-white leading-snug mb-1.5">Clinic Website — Live Demo</h3>
@@ -743,7 +744,7 @@ footer .text-secondary{color:#34d399!important}
               <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Live Demo</span>
               <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Appointment Booking</span>
             </div>
-            <a href="demo/clinic/" target="_blank" rel="noopener" aria-label="View Live Demo — CarePoint Clinic website" style="display:inline-block;margin-top:auto;background:#1A7A28;color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:9999px;text-align:center;text-decoration:none">View Live Demo</a>
+            <div style="display:flex;gap:10px;margin-top:auto"><a href="demo/clinic/" target="_blank" rel="noopener" aria-label="View Live Demo — CarePoint Clinic website" style="display:inline-block;flex:1;background:#1A7A28;color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:9999px;text-align:center;text-decoration:none">View Live Demo</a><a href="demo/clinic/video.html" data-sample-video="clinic" aria-haspopup="dialog" aria-label="Watch Clinic sample video" style="flex:1;display:inline-block;background:#e8f7ee;color:#146c2e;border:2px solid #22c55e;font-weight:700;font-size:14px;padding:8px 14px;border-radius:9999px;text-align:center;text-decoration:none">&#9654; Watch Video</a></div>
           </div>
         </article>
 
@@ -2289,7 +2290,8 @@ if(saved&&saved!=='en'){sel.value=saved;load()}
   (function(){
     var VIDEOS={
       woocommerce:{title:'WooCommerce Shop — Sample Video (39s)',data:'demo/woocommerce/sample-video-data.js',poster:'demo/woocommerce/sample-video-poster.svg'},
-      restaurant:{title:'Restaurant Website — Sample Video (42s)',data:'demo/restaurant/sample-video-data.js',poster:'demo/restaurant/sample-video-poster.svg'}
+      restaurant:{title:'Restaurant Website — Sample Video (42s)',data:'demo/restaurant/sample-video-data.js',poster:'demo/restaurant/sample-video-poster.svg'},
+      clinic:{title:'Clinic Website — Sample Video (44s)',data:'demo/clinic/sample-video-data.js',poster:'demo/clinic/sample-video-poster.svg'}
     };
     var modal=document.getElementById('sample-video-modal');
     var player=document.getElementById('sample-video-player');
