@@ -233,7 +233,8 @@ input:focus,textarea:focus{border-color:var(--green)}
       for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
       v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.play();};
       document.body.appendChild(s);}
-      v.addEventListener('click',load);v.addEventListener('play',load);})();
+      v.addEventListener('click',load);v.addEventListener('play',load);
+      if(location.hash==='#sample-video'){setTimeout(load,400);}})();
       </script>
     </div>
   </div>
