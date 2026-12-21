@@ -140,6 +140,10 @@ input:focus,textarea:focus{border-color:var(--green)}
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:980px){.grid-products{grid-template-columns:repeat(3,1fr)}.perks .row{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}.nav ul{display:none}}
 @media(max-width:720px){.container{padding:0 18px}.hero .grid{grid-template-columns:1fr;padding:40px 0}.hero h1{font-size:36px}.hero-art{min-height:330px}.hero-card{width:210px}.hero-card .tile{height:150px}.grid-products{grid-template-columns:repeat(2,1fr);gap:14px}.tile-wrap{height:160px}.search{display:none}.qv{grid-template-columns:1fr}.qv-art{min-height:220px;border-radius:26px 26px 0 0}.fgrid{grid-template-columns:1fr}.banner{padding:28px}}
+.video-wrap{max-width:860px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:0 24px 50px rgba(20,83,45,.10);text-align:center}
+.video-wrap h2{font-size:32px;color:var(--deep);margin:8px 0}
+.video-wrap p{color:var(--muted);margin-bottom:20px}
+.video-wrap video{width:100%;border-radius:18px;display:block;background:#000}
 </style>
 </head>
 <body>
@@ -210,6 +214,28 @@ input:focus,textarea:focus{border-color:var(--green)}
       </select>
     </div>
     <div class="grid-products" id="productGrid"></div>
+  </div>
+</section>
+
+<section style="padding-top:0" id="sample-video">
+  <div class="container">
+    <div class="video-wrap">
+      <div class="eyebrow">Sample Video</div>
+      <h2>Watch this shop in 39 seconds</h2>
+      <p>See how customers browse, add to cart and check out — with cash on delivery, card and WhatsApp order.</p>
+      <video id="sampleVideo" controls preload="none" poster="sample-video-poster.svg" playsinline></video>
+      <script>
+      (function(){var v=document.getElementById('sampleVideo');var loading=false;
+      function load(){if(v.src||loading)return;loading=true;
+
+      var s=document.createElement('script');s.src='sample-video-data.js';
+      s.onload=function(){var b=atob(window.__SAMPLE_VIDEO_B64);var u=new Uint8Array(b.length);
+      for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+      v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.play();};
+      document.body.appendChild(s);}
+      v.addEventListener('click',load);v.addEventListener('play',load);})();
+      </script>
+    </div>
   </div>
 </section>
 
