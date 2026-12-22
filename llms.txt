@@ -21,6 +21,7 @@
 
 ## Blog
 
+- [AI Voice Agent for Dental Clinics](https://amirultech.vercel.app/blog/ai-voice-agent-for-dental-clinics.html)
 - [Instagram DM Automation](https://amirultech.vercel.app/blog/instagram-dm-automation.html)
 - [Google Review Automation](https://amirultech.vercel.app/blog/google-review-automation.html)
 - [Document AI Automation](https://amirultech.vercel.app/blog/document-ai-automation.html)
