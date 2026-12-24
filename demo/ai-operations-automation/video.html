@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AI Operations Automation System Sample Video | AmirulTech</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#eefaf1,#ffffff);color:#123524;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:28px 16px 48px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin-bottom:22px}
+.brand span{color:#16a34a}
+.badge{display:inline-block;background:#dcf5e3;color:#146c2e;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+h1{font-size:clamp(26px,4vw,38px);margin:14px 0 8px;line-height:1.15}
+p{color:#476355;font-size:16px;margin:0 0 22px;max-width:680px}
+video{width:100%;aspect-ratio:16/9;border-radius:20px;box-shadow:0 24px 60px rgba(18,53,36,.22);background:#0c2418;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta a{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none}
+.primary{background:#1A7A28;color:#fff}
+.secondary{background:#e8f7ee;color:#146c2e;border:2px solid #22c55e}
+.status{color:#476355;font-size:13px;text-align:center;padding:10px 4px 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">Amirul<span>Tech</span></div>
+  <span class="badge">Sample Video</span>
+  <h1>Watch this AI operations demo setup in 53 seconds</h1>
+  <p>See a demo operations flow connecting nine AI engine stages in sequence, with persistent state, a human approval gate before anything is published, sent or spent, a Notion-ready record and a full run log. This is a demo setup built by AmirulTech, with demo adapters ready to connect to real engine APIs.</p>
+  <video id="sampleVideo" controls preload="none" poster="sample-video-poster.svg" playsinline autoplay></video>
+  <div class="status" id="status" aria-live="polite">Loading video…</div>
+  <div class="cta">
+    <a class="primary" href="https://wa.me/8801313332061" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <a class="secondary" href="../../#portfolio">Back to Samples</a>
+  </div>
+</main>
+<script>
+(function(){var v=document.getElementById('sampleVideo');var st=document.getElementById('status');
+var s=document.createElement('script');s.src='sample-video-data.js';
+s.onload=function(){try{var b=atob(window.__SAMPLE_VIDEO_B64);var u=new Uint8Array(b.length);
+for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));st.textContent='';
+v.play().catch(function(){st.textContent='Press play to watch with sound.';});}catch(e){st.textContent='Video could not load. Please refresh.';}};
+s.onerror=function(){st.textContent='Video could not load. Please check your connection and refresh.';};
+document.body.appendChild(s);})();
+</script>
+</body>
+</html>
