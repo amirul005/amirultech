@@ -21,6 +21,7 @@
 
 ## Blog
 
+- [AI Chatbot for Restaurants](https://amirultech.vercel.app/blog/ai-chatbot-for-restaurants.html)
 - [AI Automation for Gyms](https://amirultech.vercel.app/blog/ai-automation-for-gyms.html)
 - [AI Appointment Booking for Salons](https://amirultech.vercel.app/blog/ai-appointment-booking-for-salons.html)
 - [AI Voice Agent for Dental Clinics](https://amirultech.vercel.app/blog/ai-voice-agent-for-dental-clinics.html)
