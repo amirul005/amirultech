@@ -21,6 +21,7 @@
 
 ## Blog
 
+- [AI Chatbot for Law Firms](https://amirultech.vercel.app/blog/ai-chatbot-for-law-firms.html)
 - [AI Automation for HVAC Companies](https://amirultech.vercel.app/blog/ai-automation-for-hvac-companies.html)
 - [AI Chatbot for Restaurants](https://amirultech.vercel.app/blog/ai-chatbot-for-restaurants.html)
 - [AI Automation for Gyms](https://amirultech.vercel.app/blog/ai-automation-for-gyms.html)
